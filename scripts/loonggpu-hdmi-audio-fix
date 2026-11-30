@@ -1,0 +1,28 @@
+#!/bin/bash
+# Loongnix 25 / loonggpu 1.0.2 workaround:
+# the driver does not enable HDMI audio on the active LS7A2000 link
+# (the active port is reported as VGA-1), so re-apply the audio registers.
+set -euo pipefail
+
+RES="/sys/bus/pci/devices/0000:00:06.1/resource0"
+[ -e "$RES" ] || exit 0
+
+exec python3 - "$RES" <<'PY'
+import mmap
+import struct
+import sys
+
+path = sys.argv[1]
+with open(path, "r+b", buffering=0) as f:
+    mm = mmap.mmap(f.fileno(), 0x10000, access=mmap.ACCESS_WRITE)
+    try:
+        ctrl_off = 0x1720  # DI_HDMI_CTRL_REG, interface 0
+        ctrl = struct.unpack_from("<I", mm, ctrl_off)[0]
+        struct.pack_into("<I", mm, ctrl_off, ctrl | 0x4)  # HDMI_CTRL_AUDIO_ENABLE
+        struct.pack_into("<I", mm, 0x1760, 6272)          # Audio N, 44.1kHz * 4
+        struct.pack_into("<I", mm, 0x1780, 0x80000000)    # Send CTS
+        struct.pack_into("<I", mm, 0x17C0, 0x15)          # Audio infoframe
+        struct.pack_into("<I", mm, 0x17E0, 0x1)           # Audio sample packet
+    finally:
+        mm.close()
+PY
