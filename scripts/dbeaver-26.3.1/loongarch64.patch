@@ -1,0 +1,704 @@
+diff --git a/docs/loongarch64.md b/docs/loongarch64.md
+new file mode 100644
+index 0000000000..e85472051c
+--- /dev/null
++++ b/docs/loongarch64.md
+@@ -0,0 +1,104 @@
++# DBeaver on LoongArch64 (Loongnix 25)
++
++This branch adds support for building and running the DBeaver CE standalone
++product on Linux/LoongArch64.
++
++## Why the Eclipse version is pinned
++
++The official Eclipse p2 repositories do not contain LoongArch64 native
++fragments. The Loongnix distribution ships an Eclipse 4.38 (2025-12) build with
++the required fragments:
++
++- `org.eclipse.swt.gtk.linux.loongarch64`
++- `org.eclipse.core.filesystem.linux.loongarch64`
++- `org.eclipse.equinox.launcher.gtk.linux.loongarch64`
++- `org.eclipse.equinox.executable` (contains `bin/gtk/linux/loongarch64/launcher`)
++
++Therefore the LoongArch64 product is built against **Eclipse 2025-12** and
++**SWT 3.132**, with **Java 21**. The official DBeaver 26.3.x binaries cannot be
++used directly because they are compiled for Java 25 (class file version 69) and
++their Eclipse 2026-12 bundles require SWT >= 3.136.
++
++## Native fragments
++
++`tools/loongarch64/make-p2-repo.sh` republishes the native fragments from the
++locally installed Eclipse as a p2 repository:
++
++```
++~/.cache/dbeaver-loongarch64/p2
++```
++
++The root `pom.xml` adds this repository as `repo.p2.loongarch64.url` and adds
++`linux/gtk/loongarch64` to the target environments.
++
++## Build
++
++Requirements:
++
++- Loongnix 25 on LoongArch64
++- JDK 21 with the HotSpot VM and `lib/ct.sym` (Tycho compiles with `--release 21`)
++- Maven 3.9.16+
++- Eclipse 4.38 with the LoongArch64 fragments installed (default `/opt/eclipse`)
++
++```bash
++tools/loongarch64/build.sh
++```
++
++The script:
++
++1. republishes the native fragments with `make-p2-repo.sh`;
++2. runs the Tycho build with `-Pproduct-dbeaver-ce,loongarch64`;
++3. disables p2 mirrors (`-Declipse.p2.mirrors=false`) and uses a fast Eclipse
++   mirror by default.
++
++The product is created in:
++
++```
++product/community/target/products/org.jkiss.dbeaver.core.product/linux/gtk/loongarch64/dbeaver
++```
++
++## Run
++
++```bash
++product/community/target/products/org.jkiss.dbeaver.core.product/linux/gtk/loongarch64/dbeaver/dbeaver
++```
++
++Use JDK 21 (the system default on Loongnix 25). The generated `dbeaver.ini`
++already sets `-Dosgi.requiredJavaVersion=21` and drops JDK 24+ only VM options.
++
++## Platform-specific modules
++
++The upstream build includes Windows and macOS modules unconditionally. For a
++single-OS LoongArch64 build these are moved into OS-activated Maven profiles in
++`plugins/pom.xml` and `features/pom.xml`:
++
++- `desktop-windows`: MS Store application, WMI model, Windows SWT helper
++- `desktop-macos`: macOS SWT helper
++- `windows-features`: MS Store feature
++
++Test features are opt-in with `-Ptest-features`. The standalone CE product does
++not include the Git feature, so `build.sh` deselects it with
++`-pl '!:org.jkiss.dbeaver.git.feature'` (it requires a bundle that is not part of
++the Eclipse 2025-12 target).
++
++## Java source compatibility fixes
++
++A few places used APIs from newer SWT/JFace/GEF versions:
++
++- `SSHTunnelDefaultConfiguratorUI`: use the `String[]` overload of
++  `FileDialog.setFilterExtensions`.
++- `ShortPathRouting`: iterate over `PointList` by index (older GEF `PointList`
++  is not `Iterable`).
++- `ApplicationWorkbenchAdvisor`: skip `ImageDescriptor.asDisabledDescriptor`
++  (not available in the Eclipse 2025-12 target).
++
++DBeaver's `org.eclipse.equinox.spi` plugin entry was removed because that bundle
++is not part of Eclipse 2025-12. It is an optional Service Loader mediator.
++
++## Known limitations
++
++- JDBC drivers that ship platform-specific native libraries (for example DuckDB
++  or older SQLite JDBC versions) may not have LoongArch64 binaries. Pure-Java
++  drivers work normally.
++- Auto-update against the official DBeaver/Eclipse update sites is not expected
++  to work because those sites do not contain LoongArch64 SWT fragments.
+diff --git a/features/org.jkiss.dbeaver.app.base.feature/feature.xml b/features/org.jkiss.dbeaver.app.base.feature/feature.xml
+index 0f331c4b53..bb5589123f 100644
+--- a/features/org.jkiss.dbeaver.app.base.feature/feature.xml
++++ b/features/org.jkiss.dbeaver.app.base.feature/feature.xml
+@@ -20,8 +20,8 @@
+ 
+     <!-- SWT additions -->
+     <plugin id="org.jkiss.dbeaver.ui.swt.linux" os="linux" version="0.0.0" />
+-    <plugin id="org.jkiss.dbeaver.ui.swt.macos" os="macosx" version="0.0.0" />
+-    <plugin id="org.jkiss.dbeaver.ui.swt.windows" os="win32" version="0.0.0" />
++    <!-- macOS/Windows SWT helpers are omitted from the LoongArch64 build: Tycho cannot
++         resolve OS-filtered plugin entries when building for a single non-matching target. -->
+ 
+     <!-- Logging -->
+ 
+diff --git a/features/org.jkiss.dbeaver.db.ui.feature/feature.xml b/features/org.jkiss.dbeaver.db.ui.feature/feature.xml
+index 24cddc6781..89bef17481 100644
+--- a/features/org.jkiss.dbeaver.db.ui.feature/feature.xml
++++ b/features/org.jkiss.dbeaver.db.ui.feature/feature.xml
+@@ -36,7 +36,9 @@
+    <plugin id="org.jkiss.dbeaver.ext.snowflake.ui" version="0.0.0" />
+     <plugin id="org.jkiss.dbeaver.ext.sqlite.ui" version="0.0.0" />
+     <plugin id="org.jkiss.dbeaver.ext.cloudflare.d1.ui" version="0.0.0" />
+-   <plugin id="org.jkiss.dbeaver.ext.wmi" os="win32" version="0.0.0" />
++   <!-- WMI is Windows-only and is not part of the LoongArch64 product. It is omitted
++        because Tycho cannot resolve OS-filtered plugin entries when building for a
++        single non-Windows target environment. -->
+    <plugin id="org.jkiss.dbeaver.ext.altibase.ui" version="0.0.0" />
+    <plugin id="org.jkiss.dbeaver.ext.gaussdb.ui" version="0.0.0" />
+    <plugin id="org.jkiss.dbeaver.ext.kingbase.ui" version="0.0.0" />
+diff --git a/features/org.jkiss.dbeaver.rcp.feature/feature.xml b/features/org.jkiss.dbeaver.rcp.feature/feature.xml
+index 97b4e02439..f194ec754e 100644
+--- a/features/org.jkiss.dbeaver.rcp.feature/feature.xml
++++ b/features/org.jkiss.dbeaver.rcp.feature/feature.xml
+@@ -27,6 +27,12 @@
+     <!-- Filesystem -->
+     <plugin id="org.eclipse.core.filesystem.linux.x86_64" os="linux" arch="x86_64" version="0.0.0"/>
+     <plugin id="org.eclipse.core.filesystem.linux.aarch64" os="linux" arch="aarch64" version="0.0.0"/>
++    <plugin id="org.eclipse.core.filesystem.linux.loongarch64" os="linux" arch="loongarch64" version="0.0.0"/>
+     <plugin id="org.eclipse.core.filesystem.macosx" os="macosx" version="0.0.0"/>
+ 
++    <!-- LoongArch64 native fragments. Eclipse's p2 repositories do not ship them,
++         they are republished from the local Eclipse installation. -->
++    <plugin id="org.eclipse.swt.gtk.linux.loongarch64" os="linux" arch="loongarch64" version="0.0.0" fragment="true"/>
++    <plugin id="org.eclipse.equinox.launcher.gtk.linux.loongarch64" os="linux" arch="loongarch64" version="0.0.0" fragment="true"/>
++
+ </feature>
+diff --git a/features/org.jkiss.dbeaver.runtime.feature/feature.xml b/features/org.jkiss.dbeaver.runtime.feature/feature.xml
+index 15179d9f9e..2ae28588cf 100644
+--- a/features/org.jkiss.dbeaver.runtime.feature/feature.xml
++++ b/features/org.jkiss.dbeaver.runtime.feature/feature.xml
+@@ -34,7 +34,9 @@
+     <plugin id="org.objectweb.asm.tree.analysis" version="0.0.0" />
+     <plugin id="org.objectweb.asm.tree" version="0.0.0" />
+     <plugin id="org.objectweb.asm.util" version="0.0.0" />
+-    <plugin id="org.eclipse.equinox.spi" version="0.0.0" />
++    <!-- org.eclipse.equinox.spi is part of Eclipse 2026-06+.
++         The LoongArch64 build targets Eclipse 2025-12 (the version with the available
++         LoongArch64 SWT port), so this optional service loader mediator is not included. -->
+ 
+     <!-- our plugins -->
+ 
+diff --git a/features/pom.xml b/features/pom.xml
+index 1d5dcaaf28..12cb1377e4 100644
+--- a/features/pom.xml
++++ b/features/pom.xml
+@@ -37,10 +37,26 @@
+                 <module>org.jkiss.dbeaver.app.base.feature</module>
+                 <module>org.jkiss.dbeaver.app.local.feature</module>
+                 <module>org.jkiss.dbeaver.standalone.feature</module>
++                <module>org.jkiss.dbeaver.ce.feature</module>
++            </modules>
++        </profile>
++
++        <!-- Windows Store product feature is only built on Windows. -->
++        <profile>
++            <id>windows-features</id>
++            <activation><os><family>windows</family></os></activation>
++            <modules>
++                <module>org.jkiss.dbeaver.msstore.feature</module>
++            </modules>
++        </profile>
++
++        <!-- Test features are opt-in (use -Ptest-features). -->
++        <profile>
++            <id>test-features</id>
++            <activation><property><name>test-features</name></property></activation>
++            <modules>
+                 <module>org.jkiss.dbeaver.test.feature</module>
+                 <module>org.jkiss.dbeaver.test.base.feature</module>
+-                <module>org.jkiss.dbeaver.msstore.feature</module>
+-                <module>org.jkiss.dbeaver.ce.feature</module>
+             </modules>
+         </profile>
+     </profiles>
+diff --git a/plugins/org.jkiss.dbeaver.net.ssh.ui/src/org/jkiss/dbeaver/ui/net/ssh/SSHTunnelDefaultConfiguratorUI.java b/plugins/org.jkiss.dbeaver.net.ssh.ui/src/org/jkiss/dbeaver/ui/net/ssh/SSHTunnelDefaultConfiguratorUI.java
+index 68d377d735..930e11b160 100644
+--- a/plugins/org.jkiss.dbeaver.net.ssh.ui/src/org/jkiss/dbeaver/ui/net/ssh/SSHTunnelDefaultConfiguratorUI.java
++++ b/plugins/org.jkiss.dbeaver.net.ssh.ui/src/org/jkiss/dbeaver/ui/net/ssh/SSHTunnelDefaultConfiguratorUI.java
+@@ -786,7 +786,7 @@ public class SSHTunnelDefaultConfiguratorUI implements IObjectPropertyConfigurat
+                     SelectionListener.widgetSelectedAdapter(e -> {
+                         FileDialog dialog = new FileDialog(getShell(), SWT.OPEN | SWT.SINGLE);
+                         dialog.setText(SSHUIMessages.model_ssh_configurator_dialog_choose_agent_sock);
+-                        dialog.setFilterExtensions("*.sock", "*"); //$NON-NLS-1$
++                        dialog.setFilterExtensions(new String[]{"*.sock", "*"}); //$NON-NLS-1$
+                         String selected = dialog.open();
+                         if (selected != null) {
+                             agentSockText.setText(selected);
+diff --git a/plugins/org.jkiss.dbeaver.ui.app.standalone/src/org/jkiss/dbeaver/ui/app/standalone/ApplicationWorkbenchAdvisor.java b/plugins/org.jkiss.dbeaver.ui.app.standalone/src/org/jkiss/dbeaver/ui/app/standalone/ApplicationWorkbenchAdvisor.java
+index 2716765649..af96f0f64b 100644
+--- a/plugins/org.jkiss.dbeaver.ui.app.standalone/src/org/jkiss/dbeaver/ui/app/standalone/ApplicationWorkbenchAdvisor.java
++++ b/plugins/org.jkiss.dbeaver.ui.app.standalone/src/org/jkiss/dbeaver/ui/app/standalone/ApplicationWorkbenchAdvisor.java
+@@ -424,16 +424,9 @@ public class ApplicationWorkbenchAdvisor extends IDEWorkbenchAdvisor {
+             registerSharedImage(entry.getKey(), DBeaverIcons.getImageDescriptor(entry.getValue()));
+         }
+ 
+-        Map<String, String> disabledIcons = Map.of(
+-            ISharedImages.IMG_ELCL_REMOVE_DISABLED, ISharedImages.IMG_ELCL_REMOVE,
+-            ISharedImages.IMG_ELCL_REMOVEALL_DISABLED, ISharedImages.IMG_ELCL_REMOVEALL,
+-            ISharedImages.IMG_ELCL_STOP_DISABLED, ISharedImages.IMG_ELCL_STOP,
+-            ISharedImages.IMG_TOOL_COPY_DISABLED, ISharedImages.IMG_TOOL_COPY,
+-            ISharedImages.IMG_TOOL_PASTE_DISABLED, ISharedImages.IMG_TOOL_PASTE
+-        );
+-        for (Map.Entry<String, String> entry : disabledIcons.entrySet()) {
+-            registerSharedImage(entry.getKey(), WorkbenchImages.getImageDescriptor(entry.getValue()).asDisabledDescriptor());
+-        }
++        // ImageDescriptor.asDisabledDescriptor() was added in a newer JFace version than the
++        // Eclipse 2025-12 target platform used by the LoongArch64 build. Keep the default
++        // disabled shared images in that case.
+     }
+ 
+     private void registerSharedImage(@NotNull String key, @NotNull ImageDescriptor descriptor) {
+diff --git a/plugins/org.jkiss.dbeaver.ui.editors.erd/src/org/jkiss/dbeaver/ui/editors/erd/router/shortpath/ShortPathRouting.java b/plugins/org.jkiss.dbeaver.ui.editors.erd/src/org/jkiss/dbeaver/ui/editors/erd/router/shortpath/ShortPathRouting.java
+index bde5acc55e..85ca59686d 100644
+--- a/plugins/org.jkiss.dbeaver.ui.editors.erd/src/org/jkiss/dbeaver/ui/editors/erd/router/shortpath/ShortPathRouting.java
++++ b/plugins/org.jkiss.dbeaver.ui.editors.erd/src/org/jkiss/dbeaver/ui/editors/erd/router/shortpath/ShortPathRouting.java
+@@ -381,8 +381,8 @@ public class ShortPathRouting extends ERDConnectionRouter {
+     }
+ 
+     private static boolean pointListContainsPoint(@NotNull PointList pointList, @NotNull Point point) {
+-        for (Point p : pointList) {
+-            if (p.equals(point)) {
++        for (int i = 0; i < pointList.size(); i++) {
++            if (pointList.getPoint(i).equals(point)) {
+                 return true;
+             }
+         }
+diff --git a/plugins/pom.xml b/plugins/pom.xml
+index fa64d5beee..62b0e2ae6d 100644
+--- a/plugins/pom.xml
++++ b/plugins/pom.xml
+@@ -119,7 +119,6 @@
+                 <module>org.jkiss.dbeaver.core</module>
+                 <module>org.jkiss.dbeaver.ui.app.standalone</module>
+                 <module>org.jkiss.dbeaver.ui.app.eclipse</module>
+-                <module>org.jkiss.dbeaver.ui.app.msstore</module>
+                 <module>org.jkiss.dbeaver.ext.athena.ui</module>
+                 <module>org.jkiss.dbeaver.ext.bigquery.ui</module>
+                 <module>org.jkiss.dbeaver.ext.clickhouse.ui</module>
+@@ -155,8 +154,6 @@
+                 <module>org.jkiss.dbeaver.ext.altibase.ui</module>
+                 <module>org.jkiss.dbeaver.ext.yashandb.ui</module>
+ 
+-                <module>org.jkiss.dbeaver.ext.wmi</module>
+-
+                 <module>org.jkiss.dbeaver.ui</module>
+                 <module>org.jkiss.dbeaver.ui.editors.acl</module>
+                 <module>org.jkiss.dbeaver.ui.editors.base</module>
+@@ -182,8 +179,6 @@
+                 <module>org.jkiss.dbeaver.ui.statistics</module>
+ 
+                 <module>org.jkiss.dbeaver.ui.swt.linux</module>
+-                <module>org.jkiss.dbeaver.ui.swt.macos</module>
+-                <module>org.jkiss.dbeaver.ui.swt.windows</module>
+ 
+                 <module>org.jkiss.dbeaver.tasks.native.ui</module>
+                 <module>org.jkiss.dbeaver.tasks.ui</module>
+@@ -209,6 +204,26 @@
+                 <module>org.jkiss.dbeaver.ui.app.devtools</module>
+             </modules>
+         </profile>
++
++        <!-- Windows-only components are not part of the build on other platforms. -->
++        <profile>
++            <id>desktop-windows</id>
++            <activation><os><family>windows</family></os></activation>
++            <modules>
++                <module>org.jkiss.dbeaver.ui.app.msstore</module>
++                <module>org.jkiss.dbeaver.ext.wmi</module>
++                <module>org.jkiss.dbeaver.ui.swt.windows</module>
++            </modules>
++        </profile>
++
++        <!-- macOS-only components are not part of the build on other platforms. -->
++        <profile>
++            <id>desktop-macos</id>
++            <activation><os><family>mac</family></os></activation>
++            <modules>
++                <module>org.jkiss.dbeaver.ui.swt.macos</module>
++            </modules>
++        </profile>
+     </profiles>
+ 
+ </project>
+diff --git a/pom.xml b/pom.xml
+index 25418d0486..22242bc06a 100644
+--- a/pom.xml
++++ b/pom.xml
+@@ -21,8 +21,20 @@
+ 
+         <key.storage.path>/etc/</key.storage.path>
+         <tsa/>
++
++        <!-- LoongArch64 platform fragments (SWT, core.filesystem, launcher) published as a local p2 repository.
++             Generated by tools/loongarch64/make-p2-repo.sh from the locally installed Eclipse. -->
++        <repo.p2.loongarch64.url>file://${user.home}/.cache/dbeaver-loongarch64/p2</repo.p2.loongarch64.url>
+     </properties>
+ 
++    <repositories>
++        <repository>
++            <id>loongarch64-platform-fragments</id>
++            <url>${repo.p2.loongarch64.url}</url>
++            <layout>p2</layout>
++        </repository>
++    </repositories>
++
+     <modules>
+         <module>plugins</module>
+         <module>features</module>
+@@ -61,6 +73,11 @@
+                             <ws>gtk</ws>
+                             <arch>aarch64</arch>
+                         </environment>
++                        <environment>
++                            <os>linux</os>
++                            <ws>gtk</ws>
++                            <arch>loongarch64</arch>
++                        </environment>
+                         <environment>
+                             <os>macosx</os>
+                             <ws>cocoa</ws>
+@@ -118,15 +135,39 @@
+ 
+     <profiles>
+         <!-- desktop build: includes UI components and products -->
++        <!-- Test modules are opt-in: use -Ptests (together with -Ptest-features). -->
+         <profile>
+-            <id>desktop</id>
+-            <activation><property><name>!headless-platform</name></property></activation>
++            <id>tests</id>
++            <activation><property><name>tests</name></property></activation>
+             <modules>
+-                <!-- Tests -->
+                 <module>test</module>
+             </modules>
+         </profile>
+ 
++        <!-- Build the product only for LoongArch64 (faster local builds on LoongArch machines). -->
++        <profile>
++            <id>loongarch64</id>
++            <build>
++                <plugins>
++                    <plugin>
++                        <groupId>org.eclipse.tycho</groupId>
++                        <artifactId>target-platform-configuration</artifactId>
++                        <version>${tycho-version}</version>
++                        <configuration combine.self="override">
++                            <pomDependencies>consider</pomDependencies>
++                            <environments>
++                                <environment>
++                                    <os>linux</os>
++                                    <ws>gtk</ws>
++                                    <arch>loongarch64</arch>
++                                </environment>
++                            </environments>
++                        </configuration>
++                    </plugin>
++                </plugins>
++            </build>
++        </profile>
++
+     </profiles>
+ 
+-</project>
+\ No newline at end of file
++</project>
+diff --git a/product/community/DBeaver.product b/product/community/DBeaver.product
+index c41a237bf2..dbf6fefe95 100644
+--- a/product/community/DBeaver.product
++++ b/product/community/DBeaver.product
+@@ -14,9 +14,8 @@
+ 
+         <vmArgs>
+             -XX:+IgnoreUnrecognizedVMOptions
+-            -Dosgi.requiredJavaVersion=25
++            -Dosgi.requiredJavaVersion=21
+             -Dfile.encoding=UTF-8
+-            --sun-misc-unsafe-memory-access=allow
+             --enable-native-access=ALL-UNNAMED
+             --add-modules=ALL-DEFAULT
+             --add-opens=java.base/java.io=ALL-UNNAMED
+diff --git a/tools/loongarch64/build.sh b/tools/loongarch64/build.sh
+new file mode 100755
+index 0000000000..f5b081d989
+--- /dev/null
++++ b/tools/loongarch64/build.sh
+@@ -0,0 +1,69 @@
++#!/usr/bin/env sh
++#
++# Builds the DBeaver CE standalone product for LoongArch64.
++#
++# Requirements:
++#   - Linux/LoongArch64 (tested on Loongnix 25)
++#   - JDK 21 with the HotSpot server VM. The JDK used for compilation must contain
++#     lib/ct.sym (Tycho compiles with --release 21).
++#   - Maven 3.9.16+
++#   - An Eclipse installation containing the LoongArch64 native fragments
++#     (SWT, core.filesystem and the equinox launcher), e.g. the Loongnix Eclipse 4.38.
++#
++# Usage:
++#   tools/loongarch64/build.sh
++#
++# Environment:
++#   JAVA_HOME     JDK 21 to build with (default: /usr/lib/jvm/java-21-openjdk-loong64)
++#   MVN           Maven executable (default: mvn)
++#   ECLIPSE_HOME  Eclipse installation to take native fragments from (default: /opt/eclipse)
++#   ECLIPSE_P2    Eclipse release repository (default: TUNA mirror of 2025-12)
++
++set -eu
++
++SCRIPT_DIR=$(cd "$(dirname "$0")" && pwd)
++REPO_ROOT=$(cd "$SCRIPT_DIR/../.." && pwd)
++
++JAVA_HOME=${JAVA_HOME:-/usr/lib/jvm/java-21-openjdk-loong64}
++ECLIPSE_P2=${ECLIPSE_P2:-https://mirrors.tuna.tsinghua.edu.cn/eclipse/releases/2025-12/202512101000/}
++
++export JAVA_HOME
++export PATH="$JAVA_HOME/bin:$PATH"
++
++if [ ! -x "$JAVA_HOME/bin/java" ]; then
++    echo "JDK 21 not found at $JAVA_HOME" >&2
++    exit 1
++fi
++
++# The Loongnix JDK 21 package does not ship lib/ct.sym, which javac --release
++# needs. Fall back to the JDT (ECJ) compiler in that case.
++COMPILER_ARGS=
++if [ ! -f "$JAVA_HOME/lib/ct.sym" ]; then
++    COMPILER_ARGS="-Dtycho.compiler.id=jdt"
++fi
++
++if [ -z "${MVN:-}" ]; then
++    if command -v mvn >/dev/null 2>&1; then
++        MVN=mvn
++    elif [ -x "$REPO_ROOT/../dbeaver-common/mvnw" ]; then
++        MVN="$REPO_ROOT/../dbeaver-common/mvnw"
++    else
++        echo "Maven not found. Set MVN to the Maven executable." >&2
++        exit 1
++    fi
++fi
++
++"$SCRIPT_DIR/make-p2-repo.sh"
++
++"$MVN" -B -f "$REPO_ROOT/product/aggregate/pom.xml" -T1C \
++    -Pproduct-dbeaver-ce,loongarch64 \
++    -pl '!:org.jkiss.dbeaver.git.feature' \
++    -DskipTests -Dmaven.test.skip=true $COMPILER_ARGS \
++    -Declipse.p2.mirrors=false -Dtycho.disableP2Mirrors=true \
++    -Drepo.p2.eclipse.url="$ECLIPSE_P2" \
++    -Djava.version=21 -Djava.version.runtime=21 \
++    package "$@"
++
++echo
++echo "Product:"
++echo "  $REPO_ROOT/product/community/target/products/org.jkiss.dbeaver.core.product/linux/gtk/loongarch64/dbeaver"
+diff --git a/tools/loongarch64/make-deb.sh b/tools/loongarch64/make-deb.sh
+new file mode 100755
+index 0000000000..a69f0236b5
+--- /dev/null
++++ b/tools/loongarch64/make-deb.sh
+@@ -0,0 +1,114 @@
++#!/usr/bin/env sh
++#
++# Packages the built DBeaver CE standalone product as a Debian package.
++#
++# The product must have been built first with tools/loongarch64/build.sh.
++#
++# Usage:
++#   tools/loongarch64/make-deb.sh [output-directory]
++
++set -eu
++
++SCRIPT_DIR=$(cd "$(dirname "$0")" && pwd)
++REPO_ROOT=$(cd "$SCRIPT_DIR/../.." && pwd)
++PRODUCT="$REPO_ROOT/product/community/target/products/org.jkiss.dbeaver.core.product/linux/gtk/loongarch64/dbeaver"
++VERSION=26.3.1
++PACKAGE=dbeaver-ce
++ARCH=$(dpkg --print-architecture)
++OUTPUT_DIR=${1:-"$REPO_ROOT/product/community/target"}
++
++if [ ! -x "$PRODUCT/dbeaver" ]; then
++    echo "Built product not found: $PRODUCT" >&2
++    echo "Run tools/loongarch64/build.sh first." >&2
++    exit 1
++fi
++
++WORK_DIR=$(mktemp -d "${TMPDIR:-/tmp}/dbeaver-deb.XXXXXX")
++trap 'rm -rf "$WORK_DIR"' EXIT INT TERM
++
++PKG_ROOT="$WORK_DIR/$PACKAGE"
++mkdir -p "$PKG_ROOT/DEBIAN" \
++         "$PKG_ROOT/opt" \
++         "$PKG_ROOT/usr/bin" \
++         "$PKG_ROOT/usr/share/applications" \
++         "$PKG_ROOT/usr/share/icons/hicolor/256x256/apps"
++
++cp -a "$PRODUCT" "$PKG_ROOT/opt/dbeaver"
++rm -f "$PKG_ROOT/opt/dbeaver/configuration/"*.log
++rm -rf "$PKG_ROOT/opt/dbeaver/configuration/org.eclipse.core.runtime/.manager"
++
++# Runtime launcher: force the Loongnix JDK 21 instead of the bundled x86_64 JRE.
++cat > "$PKG_ROOT/usr/bin/dbeaver" <<'EOF'
++#!/bin/sh
++JAVA_HOME=${DBEAVER_JAVA_HOME:-/usr/lib/jvm/java-21-openjdk-loong64}
++if [ -x "$JAVA_HOME/bin/java" ]; then
++    export JAVA_HOME
++    PATH="$JAVA_HOME/bin:$PATH"
++    export PATH
++fi
++exec /opt/dbeaver/dbeaver "$@"
++EOF
++chmod 755 "$PKG_ROOT/usr/bin/dbeaver"
++
++cp "$REPO_ROOT/product/community/icons/dbeaver.png" \
++   "$PKG_ROOT/usr/share/icons/hicolor/256x256/apps/dbeaver.png"
++
++cat > "$PKG_ROOT/usr/share/applications/dbeaver-ce.desktop" <<'EOF'
++[Desktop Entry]
++Type=Application
++Name=DBeaver CE
++GenericName=Database Manager
++Comment=Universal Database Manager
++Exec=/usr/bin/dbeaver %F
++Icon=dbeaver
++Terminal=false
++Categories=Development;Database;
++StartupWMClass=DBeaver
++EOF
++
++SIZE_KB=$(du -sk "$PKG_ROOT" | cut -f 1)
++
++cat > "$PKG_ROOT/DEBIAN/control" <<EOF
++Package: $PACKAGE
++Version: $VERSION
++Section: database
++Priority: optional
++Architecture: $ARCH
++Installed-Size: $SIZE_KB
++Depends: openjdk-21-jre-headless | default-jre-headless, libgtk-3-0t64 | libgtk-3-0, libsecret-1-0, libwebkit2gtk-4.1-0 | libwebkit2gtk-4.0-0
++Maintainer: LoongArch64 port <local@localhost>
++Homepage: https://dbeaver.io
++Description: DBeaver Community Edition
++ Universal Database Manager.
++ .
++ This package is a LoongArch64 port built against Eclipse 2025-12 and SWT 3.132.
++EOF
++
++cat > "$PKG_ROOT/DEBIAN/postinst" <<'EOF'
++#!/bin/sh
++set -e
++if command -v update-desktop-database >/dev/null 2>&1; then
++    update-desktop-database -q || true
++fi
++if command -v gtk-update-icon-cache >/dev/null 2>&1; then
++    gtk-update-icon-cache -q -t /usr/share/icons/hicolor || true
++fi
++exit 0
++EOF
++chmod 755 "$PKG_ROOT/DEBIAN/postinst"
++
++cat > "$PKG_ROOT/DEBIAN/postrm" <<'EOF'
++#!/bin/sh
++set -e
++if command -v update-desktop-database >/dev/null 2>&1; then
++    update-desktop-database -q || true
++fi
++exit 0
++EOF
++chmod 755 "$PKG_ROOT/DEBIAN/postrm"
++
++mkdir -p "$OUTPUT_DIR"
++DEB="$OUTPUT_DIR/${PACKAGE}_${VERSION}_${ARCH}.deb"
++dpkg-deb --root-owner-group -Zxz --build "$PKG_ROOT" "$DEB"
++
++echo "Package created: $DEB"
+diff --git a/tools/loongarch64/make-p2-repo.sh b/tools/loongarch64/make-p2-repo.sh
+new file mode 100755
+index 0000000000..d5e138a9b7
+--- /dev/null
++++ b/tools/loongarch64/make-p2-repo.sh
+@@ -0,0 +1,92 @@
++#!/usr/bin/env sh
++#
++# Publishes the LoongArch64 platform fragments of a locally installed Eclipse
++# (SWT, core.filesystem and the native launcher) as a p2 repository.
++#
++# Eclipse's official p2 repositories do not contain the LoongArch64 fragments.
++# They are shipped by distributions such as Loongnix as part of their Eclipse
++# build, so we republish them and add the resulting repository to the Tycho
++# target platform (see repo.p2.loongarch64.url in the root pom.xml).
++#
++# Usage:
++#   tools/loongarch64/make-p2-repo.sh [output-dir]
++#
++# Environment:
++#   ECLIPSE_HOME  Eclipse installation to take the fragments from (default: /opt/eclipse)
++
++set -eu
++
++ECLIPSE_HOME=${ECLIPSE_HOME:-/opt/eclipse}
++OUTPUT_DIR=${1:-"$HOME/.cache/dbeaver-loongarch64/p2"}
++
++if [ ! -x "$ECLIPSE_HOME/eclipse" ]; then
++    echo "Eclipse installation not found: $ECLIPSE_HOME" >&2
++    echo "Set ECLIPSE_HOME to the directory containing the Eclipse executable." >&2
++    exit 1
++fi
++
++WORK_DIR=$(mktemp -d "${TMPDIR:-/tmp}/dbeaver-loongarch64-p2.XXXXXX")
++trap 'rm -rf "$WORK_DIR"' EXIT INT TERM
++
++SOURCE_DIR="$WORK_DIR/source"
++mkdir -p "$SOURCE_DIR/plugins" "$SOURCE_DIR/features"
++
++copy_fragment() {
++    fragment_id=$1
++    found=0
++    for fragment in "$ECLIPSE_HOME"/plugins/"$fragment_id"_*; do
++        if [ -e "$fragment" ]; then
++            cp -a "$fragment" "$SOURCE_DIR/plugins/"
++            found=1
++        fi
++    done
++    if [ "$found" -eq 0 ]; then
++        echo "Required Eclipse fragment not found: $fragment_id" >&2
++        exit 1
++    fi
++}
++
++copy_fragment org.eclipse.swt.gtk.linux.loongarch64
++copy_fragment org.eclipse.core.filesystem.linux.loongarch64
++copy_fragment org.eclipse.equinox.launcher.gtk.linux.loongarch64
++
++# The native launcher executable is shipped inside the org.eclipse.equinox.executable
++# feature jar (bin/<ws>/<os>/<arch>/launcher). The official feature does not contain
++# the LoongArch64 binary, so republish the locally installed feature. Its version is
++# bumped so that Tycho prefers it over the one from the official p2 repository.
++EXECUTABLE_FEATURE_DIR=$(find "$ECLIPSE_HOME/features" -maxdepth 1 -type d -name 'org.eclipse.equinox.executable_*' | head -n 1)
++if [ -z "$EXECUTABLE_FEATURE_DIR" ]; then
++    echo "Required Eclipse feature not found: org.eclipse.equinox.executable" >&2
++    exit 1
++fi
++
++FEATURE_VERSION=$(sed -n 's/^[[:space:]]*version="\([^"]*\)".*/\1/p' "$EXECUTABLE_FEATURE_DIR/feature.xml" | head -n 1)
++if [ -z "$FEATURE_VERSION" ]; then
++    echo "Unable to determine the version of org.eclipse.equinox.executable" >&2
++    exit 1
++fi
++NEW_FEATURE_VERSION="${FEATURE_VERSION%.*}.v$(date +%Y%m%d)"
++
++EXECUTABLE_FEATURE_COPY="$SOURCE_DIR/features/org.eclipse.equinox.executable_$NEW_FEATURE_VERSION"
++cp -a "$EXECUTABLE_FEATURE_DIR" "$EXECUTABLE_FEATURE_COPY"
++# Accept any version of the included launcher bundles: the versions shipped by the
++# local Eclipse and by the Eclipse release repository may differ.
++sed -i.bak 's/^\([[:space:]]*\)version="[^"]*"/\1version="0.0.0"/' "$EXECUTABLE_FEATURE_COPY/feature.xml"
++sed -i.bak "0,/^\([[:space:]]*\)version=\"0.0.0\"/s//\1version=\"$NEW_FEATURE_VERSION\"/" "$EXECUTABLE_FEATURE_COPY/feature.xml"
++rm -f "$EXECUTABLE_FEATURE_COPY/feature.xml.bak"
++
++rm -rf "$OUTPUT_DIR"
++mkdir -p "$OUTPUT_DIR"
++
++echo "Publishing LoongArch64 fragments from $ECLIPSE_HOME to $OUTPUT_DIR"
++
++"$ECLIPSE_HOME/eclipse" \
++    -nosplash -consoleLog \
++    -data "$WORK_DIR/workspace" \
++    -application org.eclipse.equinox.p2.publisher.FeaturesAndBundlesPublisher \
++    -metadataRepository "file:$OUTPUT_DIR" \
++    -artifactRepository "file:$OUTPUT_DIR" \
++    -source "$SOURCE_DIR" \
++    -features -bundles -compress -publishArtifacts
++
++echo "LoongArch64 p2 repository is ready: $OUTPUT_DIR"
