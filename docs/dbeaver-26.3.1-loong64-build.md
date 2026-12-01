@@ -29,8 +29,11 @@
 | SWT | `3.132`（本机 Eclipse 自带 loongarch64 原生片段） |
 | 产物 | `dbeaver-ce_26.3.1_loong64.deb` |
 | deb SHA256 | `0d80346b2e97044d8cce67793e11a1df49919829158a4bbc5a75cc087b4e8b1d` |
+| SQLite 驱动 | `sqlite-jdbc 3.54.1.0` + LoongArch64 native（单独发布） |
+| SQLite 驱动包 SHA256 | `b24e566e1cea302adbef2a3bc527a52d19b69d0f52394d98fcde435565aeab70` |
 | Release | <https://github.com/forgequanta/dbeaver/releases/tag/26.3.1-loongarch64> |
 | deb 直链 | <https://github.com/forgequanta/dbeaver/releases/download/26.3.1-loongarch64/dbeaver-ce_26.3.1_loong64.deb> |
+| SQLite 驱动直链 | <https://github.com/forgequanta/dbeaver/releases/download/26.3.1-loongarch64/sqlite-jdbc-3.54.1.0-loongarch64.tar.gz> |
 
 安装：
 
@@ -249,6 +252,8 @@ Depends: openjdk-21-jre-headless | default-jre-headless,
 ```bash
 sudo apt remove dbeaver-ce
 ```
+
+> SQLite 驱动不包含在 deb 中，需要额外下载安装，见第 8 节。
 
 ---
 
@@ -611,7 +616,145 @@ sudo apt remove dbeaver-ce
 
 ---
 
-## 8. 发布到 GitHub Release
+## 8. SQLite 驱动（可选）
+
+### 8.1 为什么需要单独处理
+
+SQLite 本身是 C 库，没有成熟、完整的纯 Java 实现。DBeaver 默认使用
+Xerial `org.xerial:sqlite-jdbc`，它通过 JNI 调用原生 SQLite。
+
+`sqlite-jdbc 3.54.1.0` 的 jar 里包含：
+
+```text
+org/sqlite/native/Linux/x86_64/
+org/sqlite/native/Linux/aarch64/
+org/sqlite/native/Linux/arm/
+org/sqlite/native/Linux/ppc64/
+org/sqlite/native/Linux/riscv64/
+...
+```
+
+但**没有** `Linux/loongarch64`。在 LoongArch64 上连接 SQLite 会报：
+
+```text
+No native library found for os.name=Linux, os.arch=loongarch64
+```
+
+因此本项目额外编译了 loongarch64 原生库，并提供了打过补丁的驱动包。
+
+### 8.2 下载和安装
+
+驱动包在同一个 Release 中：
+
+```text
+https://github.com/forgequanta/dbeaver/releases/download/26.3.1-loongarch64/sqlite-jdbc-3.54.1.0-loongarch64.tar.gz
+```
+
+如果 GitHub 直连不可用，请通过代理下载。
+
+```bash
+wget https://github.com/forgequanta/dbeaver/releases/download/26.3.1-loongarch64/sqlite-jdbc-3.54.1.0-loongarch64.tar.gz
+tar -xzf sqlite-jdbc-3.54.1.0-loongarch64.tar.gz
+cd sqlite-jdbc-3.54.1.0-loongarch64
+./install.sh
+```
+
+`install.sh` 会安装到 DBeaver 的驱动缓存：
+
+```text
+~/.local/share/DBeaverData/drivers/maven/maven-central/org.xerial/sqlite-jdbc-3.54.1.0.jar
+```
+
+并保留原 jar 的备份：
+
+```text
+sqlite-jdbc-3.54.1.0.jar.before-loongarch64
+```
+
+如果 DBeaver 使用了非默认数据目录：
+
+```bash
+DBEAVER_DATA=/path/to/DBeaverData ./install.sh
+```
+
+安装完成后重启 DBeaver，新建 SQLite 连接，选择 `.db` 文件即可。
+
+### 8.3 手动安装
+
+```bash
+cp sqlite-jdbc-3.54.1.0.jar \
+  ~/.local/share/DBeaverData/drivers/maven/maven-central/org.xerial/sqlite-jdbc-3.54.1.0.jar
+```
+
+或者只使用独立的原生库：
+
+```text
+-Dorg.sqlite.lib.path=/path/to/libsqlitejdbc.so
+```
+
+### 8.4 驱动包内容
+
+```text
+sqlite-jdbc-3.54.1.0-loongarch64/
+├── sqlite-jdbc-3.54.1.0.jar
+│   └── org/sqlite/native/Linux/loongarch64/libsqlitejdbc.so
+├── libsqlitejdbc.so
+├── install.sh
+└── README.md
+```
+
+验证原生库：
+
+```bash
+file libsqlitejdbc.so
+# ELF 64-bit LSB shared object, LoongArch ...
+```
+
+### 8.5 从源码重新编译原生库
+
+如果以后升级 `sqlite-jdbc` 版本，可以按下面步骤重新生成 loongarch64 库：
+
+```bash
+git clone --depth 1 --branch 3.54.1.0 https://github.com/xerial/sqlite-jdbc.git
+cd sqlite-jdbc
+
+export JAVA_HOME=/usr/lib/jvm/java-21-openjdk-loong64
+make clean-native
+make native OS_NAME=Linux OS_ARCH=loongarch64 \
+    Default_CCFLAGS="-I$JAVA_HOME/include -Ilib/inc_linux -Os -fPIC \
+    -fvisibility=hidden -Wno-error=implicit-function-declaration"
+```
+
+生成：
+
+```text
+src/main/resources/org/sqlite/native/Linux/loongarch64/libsqlitejdbc.so
+```
+
+把它加入驱动 jar：
+
+```bash
+mkdir -p /tmp/sqlite-patch/org/sqlite/native/Linux
+cp -a src/main/resources/org/sqlite/native/Linux/loongarch64 \
+      /tmp/sqlite-patch/org/sqlite/native/Linux/
+cd /tmp/sqlite-patch
+jar uf /path/to/sqlite-jdbc-3.54.1.0.jar \
+      org/sqlite/native/Linux/loongarch64/libsqlitejdbc.so
+```
+
+> GCC 14 默认把隐式函数声明当作错误，Xerial 的 native 代码需要
+> `-Wno-error=implicit-function-declaration`。
+>
+> 编译 JNI 头文件需要完整的 JDK（`javac` 和 `include/jni.h`），只装 JRE 会失败。
+
+### 8.6 注意事项
+
+- 这个驱动包是**独立于 deb** 的，deb 安装本身不会修改 DBeaver 的 Maven 驱动缓存。
+- 如果 DBeaver 以后重新下载驱动，可能会覆盖 patched jar，重新执行 `install.sh` 即可。
+- 没有把驱动直接塞进 deb 的 `maven-local`，是因为 DBeaver 默认先查远程 Maven 仓库、最后才查本地仓库；要让它开箱即用还需要改 DBeaver 的驱动仓库优先级，改动更大。
+- 纯 Java 的 SQLJet 等实现只支持 SQLite 文件格式子集且停更多年，不适合作为 DBeaver 的完整 SQLite 驱动。
+
+## 9. 发布到 GitHub Release
 
 ```bash
 cd ~/workspace/dbeaver
@@ -628,7 +771,7 @@ gh release create 26.3.1-loongarch64 \
   --notes "LoongArch64 build of DBeaver CE 26.3.1 ..."
 ```
 
-如果 `gh` 通过代理上传大文件失败（常见错误 `proxyconnect tcp: connect: connection refused`），可绕过代理直接上传：
+如果 `gh` 通过代理上传大文件失败（常见错误 `proxyconnect tcp: connect: connection refused`），并且本机**可以直连** GitHub，可临时绕过代理上传：
 
 ```bash
 TOKEN=$(gh auth token)
@@ -648,7 +791,7 @@ gh api -X PATCH repos/<owner>/dbeaver/releases/$RELEASE_ID -F draft=false
 
 ---
 
-## 9. 验收清单
+## 10. 验收清单
 
 静态检查：
 
@@ -692,7 +835,7 @@ WITH_GUI=1 scripts/dbeaver-26.3.1/verify-dbeaver.sh /path/to/dbeaver
 
 ---
 
-## 10. 常见问题
+## 11. 常见问题
 
 | 现象 | 原因 | 处理 |
 | --- | --- | --- |
@@ -706,12 +849,13 @@ WITH_GUI=1 scripts/dbeaver-26.3.1/verify-dbeaver.sh /path/to/dbeaver
 | `setFilterExtensions` 参数不匹配 | 2026 SWT 增加了可变参数重载 | 改为 `new String[]{...}`；补丁已处理 |
 | Tycho 卡在 `mirror.csclub.uwaterloo.ca` | p2 镜像慢/不可达 | 加 `-Declipse.p2.mirrors=false` |
 | 启动报 Java 25 / class version 69 | 用了官方 Java 25 包 | 使用 Java 21 源码构建；不要直接替换官方 jar |
+| SQLite 报 `No native library found ... os.arch=loongarch64` | 上游 sqlite-jdbc 没有 loongarch64 native | 安装第 8 节的 SQLite 驱动包 |
 
 ---
 
-## 11. 已知限制
+## 12. 已知限制
 
-- 需要平台原生库的 JDBC 驱动可能没有 loongarch64 版本，例如 DuckDB、部分 SQLite JDBC 版本。纯 Java 驱动正常。
+- 需要平台原生库的 JDBC 驱动可能没有 loongarch64 版本。SQLite 已通过额外驱动包解决，见第 8 节；DuckDB 等驱动仍需单独编译原生库。
 - 自动更新到官方 DBeaver/Eclipse 更新站点预计不可用，因为官方站点没有 loongarch64 SWT 片段。
 - 当前构建基于 Eclipse 2025-12/SWT 3.132。如果未来 Loongnix 提供更新的 loongarch64 SWT，可以同步升级 `<eclipse-version>`，并重新验证 SWT/JFace API。
 - 本文的 `.deb` 是本地测试包，没有 GPG 签名。
@@ -741,5 +885,14 @@ loong-apps/
 tools/loongarch64/build.sh
 tools/loongarch64/make-deb.sh
 ```
+
+Release 中同时提供：
+
+```text
+dbeaver-ce_26.3.1_loong64.deb
+sqlite-jdbc-3.54.1.0-loongarch64.tar.gz
+```
+
+SQLite 驱动包的安装方式见第 8 节。
 
 即可完成从源码到 deb 的全部流程。
