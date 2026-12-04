@@ -13,3 +13,4 @@
 - [安装 AOSC loong64 版 VSCodium（解包运行）](docs/vscodium-aosc-loong64-install.md)
 - [构建并打包 SourceGit 2026.25（loong64）](docs/sourcegit-loong64-build.md)
 - [移植并打包 DBeaver CE 26.3.1（loong64）](docs/dbeaver-26.3.1-loong64-build.md)
+- [移植并打包 IntelliJ IDEA 2026.3.1（loong64）](docs/intellij-idea-2026.3.1-loong64-build.md)
