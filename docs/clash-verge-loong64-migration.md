@@ -259,6 +259,77 @@ chmod 0755 /opt/clash-verge/bin/clash-verge
 | `WEBKIT_DISABLE_DMABUF_RENDERER=1` | 禁用 dmabuf 渲染器 |
 | `GDK_BACKEND=x11` | 使用 X11 后端 |
 
+### 6.3 开机自启动后仍然白屏
+
+现象：手动从应用菜单启动正常，但登录后自启动的实例窗口白屏。
+
+原因：Clash Verge 的“开机自启”由 Tauri autostart 插件写入
+`~/.config/autostart/Clash Verge.desktop`，其 `Exec` 取的是应用自身的
+`current_exe`，即原始二进制 `/opt/clash-verge/usr/bin/clash-verge`，
+绕过了 6.2 创建的启动器，因此没有修复用的 EGL/GBM 环境变量。
+
+检查：
+
+```bash
+cat ~/.config/autostart/Clash\ Verge.desktop
+```
+
+若看到 `Exec=/opt/clash-verge/usr/bin/clash-verge` 即可确认。
+
+临时修复：直接改自启动项。
+
+```bash
+sed -i 's|^Exec=.*|Exec=/opt/clash-verge/bin/clash-verge|' ~/.config/autostart/Clash\ Verge.desktop
+
+grep '^Exec=' ~/.config/autostart/Clash\ Verge.desktop
+# 预期：Exec=/opt/clash-verge/bin/clash-verge
+```
+
+但这不是长久之计：应用在 GUI 里切换“开机自启”开关时会重新生成该文件，
+`Exec` 会再次变回原始二进制。
+
+彻底修复：让应用自己把启动器路径写进自启动项。Clash Verge 使用的
+`tauri-plugin-autostart` 在 Linux 上会优先取 `APPIMAGE` 环境变量作为应用路径，
+没有时才回退到 `current_exe`；`tauri-plugin-deep-link` 生成协议处理器时也一样。
+因此只要启动器导出 `APPIMAGE`，应用无论何时重写自启动项或深链处理器，
+都会写回启动器路径。
+
+在 `/opt/clash-verge/bin/clash-verge` 的 `exec` 行之前加入：
+
+```sh
+export APPIMAGE="/opt/clash-verge/bin/clash-verge"
+```
+
+或执行：
+
+```bash
+grep -q '^export APPIMAGE=' /opt/clash-verge/bin/clash-verge || \
+  sudo sed -i '/^exec \/opt\/clash-verge\/usr\/bin\/clash-verge/i export APPIMAGE="/opt/clash-verge/bin/clash-verge"' \
+  /opt/clash-verge/bin/clash-verge
+```
+
+修改后必须通过启动器重新启动一次应用，使 `APPIMAGE` 生效。之后可以在 GUI 里
+反复关闭/开启“开机自启”验证：
+
+```bash
+grep '^Exec=' ~/.config/autostart/Clash\ Verge.desktop
+# 应始终为：Exec=/opt/clash-verge/bin/clash-verge
+
+grep '^Exec=' ~/.local/share/applications/clash-verge-handler.desktop
+# 也应指向启动器
+```
+
+注意：
+
+- 应用会在日志里多出一条
+  `` `APPDIR` or `APPIMAGE` environment variable found but this application was not detected as an AppImage ``
+  警告，这是 Tauri 的常规检查，不影响使用。
+- 该方案要求应用通过启动器启动；如果直接执行原始二进制
+  `/opt/clash-verge/usr/bin/clash-verge`，仍然会写回原始路径。
+- 上述机制依赖当前使用的 Tauri 插件版本（`tauri-plugin-autostart 2.5.1`、
+  `tauri-plugin-deep-link 2.4.9`）。升级 Clash Verge 后建议重新检查一次
+  `~/.config/autostart/Clash Verge.desktop` 的 `Exec`。
+
 ---
 
 ## 7. 桌面入口
@@ -394,6 +465,7 @@ Tray: Failed to update tray menu: tray not found   # 启动瞬间一次，随后
 | 现象 | 原因 | 处理 |
 | --- | --- | --- |
 | 窗口白屏，`WebKitWebProcess` 不存在 | EGL 初始化失败后渲染进程 abort | 使用 `/opt/clash-verge/bin/clash-verge` 启动器 |
+| 手动启动正常，开机自启动后白屏 | 自启动项 `Exec` 指向原始二进制，绕过启动器 | 把 `~/.config/autostart/Clash Verge.desktop` 的 `Exec` 改为 `/opt/clash-verge/bin/clash-verge`（见 6.3） |
 | `gsgpu_gbm.so` 段错误 | loonggpu/gsgpu EGL vendor 崩溃 | 确认 `GBM_BACKEND=dri`、`__EGL_VENDOR_LIBRARY_DIRS=...` |
 | 提示缺 `Country.mmdb` / `geoip.dat` | `/usr/share/mihomo-rules-dat` 未链接 | 重建 `/usr/share/mihomo-rules-dat` 符号链接 |
 | 提示找不到 `mihomo` | 内核不在 PATH 或 `/usr/bin/mihomo` 缺失 | 重建 `/usr/bin/mihomo` 符号链接 |
