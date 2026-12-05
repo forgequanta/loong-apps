@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=企业微信
+Name[zh_CN]=企业微信
+GenericName=WeCom
+Comment=WeCom 5.x (Windows) via LATX + Wine
+Exec=/usr/local/bin/wecom
+Icon=wecom
+Terminal=false
+Categories=Network;InstantMessaging;
+StartupNotify=true
+StartupWMClass=wxwork.exe

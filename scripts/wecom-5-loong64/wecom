@@ -1,0 +1,27 @@
+#!/bin/sh
+# 企业微信 5.x (Windows x86) 启动器
+# 由 install.sh 安装到 ~/.local/bin/wecom，也可手工使用。
+set -e
+
+command -v wine >/dev/null 2>&1 || {
+    echo "找不到 wine" >&2
+    exit 1
+}
+
+export WINEPREFIX="${WINEPREFIX:-$HOME/.wine-wecom}"
+export WINEDEBUG="${WINEDEBUG:--all}"
+export LANG="${LANG:-zh_CN.UTF-8}"
+export XMODIFIERS="${XMODIFIERS:-@im=fcitx}"
+export GTK_IM_MODULE="${GTK_IM_MODULE:-fcitx}"
+export QT_IM_MODULE="${QT_IM_MODULE:-fcitx}"
+
+if [ -f "$WINEPREFIX/drive_c/Program Files (x86)/WXWork/WXWork.exe" ]; then
+    APP_WIN='C:\Program Files (x86)\WXWork\WXWork.exe'
+elif [ -f "$WINEPREFIX/drive_c/Program Files/WXWork/WXWork.exe" ]; then
+    APP_WIN='C:\Program Files\WXWork\WXWork.exe'
+else
+    echo "找不到企业微信：$WINEPREFIX/drive_c/Program Files*/WXWork/WXWork.exe" >&2
+    exit 1
+fi
+
+exec wine "$APP_WIN" --disable-crash-reporter --disable-background-networking "$@"

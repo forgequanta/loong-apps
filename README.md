@@ -8,6 +8,7 @@
 - [移植 Tailscale 并接入 headscale](docs/tailscale-headscale-loong64.md)
 - [安装 QQ loongarch64 deb（修正架构名）](docs/qq-loong64-install.md)
 - [安装腾讯会议 loongarch64 deb（修正架构名）](docs/wemeet-loong64-install.md)
+- [运行企业微信 5.0 Windows 版（LATX + i386 Wine）](docs/wecom-5-loong64-wine.md)
 - [构建 LX Music 桌面版 2.12.7（loong64）](docs/lx-music-desktop-loong64.md)
 - [Loongnix 25 LG100 HDMI 有画面无声音修复](docs/loongnix25-lg100-hdmi-audio-fix.md)
 - [LoongArch / loong64 软件移植经验](docs/loong64-porting-lessons.md)
