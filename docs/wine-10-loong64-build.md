@@ -386,10 +386,10 @@ WINEPREFIX=$HOME/.wine-wecom \
 CEF 波动影响：
 
 ```text
-/home/<user>/workspace/bench-pe/waitbench.exe
+$HOME/bench-pe/waitbench.exe
     100000 次 WaitForSingleObject(event, 0)
 
-/home/<user>/workspace/bench-pe/suspendstress.exe
+$HOME/bench-pe/suspendstress.exe
     一个线程循环 zero-timeout wait，主线程 20000 次 SuspendThread/ResumeThread
 ```
 

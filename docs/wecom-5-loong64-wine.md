@@ -15,16 +15,21 @@
 
 1. 已按上面的 Wine 构建文档安装好 Wine；
 2. 已下载 Windows 企业微信安装包，例如
-   `~/下载/WeCom_5.0.16.6016.exe`；
-3. 桌面用户已安装：
+   `/path/to/WeCom_5.0.16.6016.exe`；
+3. 桌面用户能使用 `sudo`（首次安装依赖时需要）。
+
+`install.sh` 会自动检查并按需安装：
 
 ```text
 python3-fonttools
 fonts-noto-cjk
-winetricks
-fonts-symbola（建议）
-7z（静默安装失败时兜底）
+fonts-symbola
+cabextract
+7z
+winetricks（系统源没有时自动下载脚本）
 ```
+
+用户不需要手动处理这些依赖。
 
 企业微信是 **PE32 i386** 程序，最终仍由 `latx-i386` 翻译执行；原生
 LoongArch wineserver 只负责服务端，不执行企业微信本体。
@@ -35,12 +40,15 @@ LoongArch wineserver 只负责服务端，不执行企业微信本体。
 
 用桌面用户运行（不要 root）：
 
+把下面的 `/path/to/loong-apps` 换成你克隆仓库的位置，
+`/path/to/WeCom_5.0.16.6016.exe` 换成安装包路径：
+
 ```bash
-cd ~/workspace/loong-apps/scripts/wecom-5-loong64
-./install.sh ~/下载/WeCom_5.0.16.6016.exe
+cd /path/to/loong-apps/scripts/wecom-5-loong64
+./install.sh /path/to/WeCom_5.0.16.6016.exe
 ```
 
-脚本会自动：
+`install.sh` 会自动：
 
 - 初始化 `~/.wine-wecom`（前缀必须在 `/home`，不要放 `/tmp`）；
 - 安装字体、Symbola、RichEdit；
@@ -62,11 +70,11 @@ cd ~/workspace/loong-apps/scripts/wecom-5-loong64
 
 ---
 
-## 3. 脚本修了哪些问题
+## 3. `install.sh` 修了哪些问题
 
 ### 中文字体 / CEF 文字消失
 
-企业微信主界面使用 CEF + DirectWrite，只放 TTC 字体不够。脚本会从系统
+企业微信主界面使用 CEF + DirectWrite，只放 TTC 字体不够。`setup-fonts.sh` 会从系统
 Noto CJK 抽取单语言 OTF，改名为 Source Han Sans/Serif CN，并注册到
 `HKLM Fonts`、`FontSubstitutes`、`FontLink`。
 
@@ -77,7 +85,7 @@ Noto CJK 抽取单语言 OTF，改名为 Source Han Sans/Serif CN，并注册到
 ### 预览末尾三个“□”
 
 企业微信自带的 `TencentSans W7` 只有 117 个字形，不含 `U+2026` 省略号。
-脚本把它映射到 Source Han Sans CN，并安装 Symbola。
+`setup-fonts.sh` 把它映射到 Source Han Sans CN，并安装 Symbola。
 
 ### 崩溃转储占 CPU
 
@@ -143,12 +151,14 @@ XDG_MENU_PREFIX=plasma- kbuildsycoca6 --noincremental
 - **xf86vm 断言**：启动 stderr 出现
   `xf86vm_free_modes ... 断言失败`，不影响使用。
 - **磁盘空间不足**：前缀不要放 `/tmp`，放 `/home`。
-- **主界面文字消失/方框**：字体修复未生效，重跑 `setup-fonts.sh` 后重启。
+- **主界面文字消失/方框**：字体修复未生效，重新运行 `install.sh`（不要单独手跑 `setup-fonts.sh`）。
 - **登录**：首次必须手机确认。
 - **预览省略号**：见第 3 节。
-- **菜单里两个企业微信**：只删嵌套的
-  `wine/Programs/企业微信/企业微信.desktop` 及对应 `.menu`，不要删
-  `wine-wine.directory` 或顶层 `wine-企业微信.menu`。
+- **菜单里两个企业微信**：`winemenubuilder` 会按 Windows 开始菜单再生成一套
+  嵌套入口，与脚本的顶层入口重名。`install.sh` 已清理
+  `~/.local/share/applications/wine/Programs`、`wine-Programs-*.menu` 和
+  `wine-Programs*.directory`，并把“卸载企业微信”快捷方式提到开始菜单根目录，
+  避免再次生成。若仍看到两条，重新运行 `install.sh` 即可。
 - **启动失败 / 临时 profile 残留**：
 
   ```bash
