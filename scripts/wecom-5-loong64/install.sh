@@ -79,11 +79,40 @@ if [ "$(id -u)" -eq 0 ]; then
 fi
 
 for cmd in wine wineboot winecfg python3; do
-    command -v "$cmd" >/dev/null || die "找不到 $cmd，请先准备 Wine"
+    command -v "$cmd" >/dev/null || die "找不到 $cmd，请先按 docs/wine-10-loong64-build.md 安装 Wine"
 done
-command -v winetricks >/dev/null || die "找不到 winetricks（需要 riched30）"
-python3 -c 'import fontTools' >/dev/null 2>&1 || die "缺少 python3-fonttools"
-[ -d /usr/share/fonts/opentype/noto ] || die "缺少 fonts-noto-cjk"
+
+ensure_deps() {
+    local pkgs=()
+    command -v 7z >/dev/null || pkgs+=(7zip)
+    command -v cabextract >/dev/null || pkgs+=(cabextract)
+    command -v curl >/dev/null || pkgs+=(curl)
+    python3 -c 'import fontTools' >/dev/null 2>&1 || pkgs+=(python3-fonttools)
+    [ -f /usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc ] || pkgs+=(fonts-noto-cjk)
+    [ -f /usr/share/fonts/truetype/ancient-scripts/Symbola_hint.ttf ] || pkgs+=(fonts-symbola)
+
+    if [ ${#pkgs[@]} -gt 0 ]; then
+        command -v sudo >/dev/null || die "缺少依赖 ${pkgs[*]}，且没有 sudo，请手动安装"
+        info "安装依赖：${pkgs[*]}（可能需要输入 sudo 密码）"
+        sudo apt-get update || die "apt-get update 失败"
+        sudo apt-get install -y "${pkgs[@]}" || die "依赖安装失败"
+    fi
+
+    python3 -c 'import fontTools' >/dev/null 2>&1 || die "python3-fonttools 安装后仍不可用"
+    [ -f /usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc ] || die "fonts-noto-cjk 安装后仍不可用"
+
+    if ! command -v winetricks >/dev/null 2>&1; then
+        command -v curl >/dev/null || die "缺少 winetricks，且没有 curl 可下载"
+        info "下载 winetricks 到 ~/.local/bin ..."
+        mkdir -p "$HOME/.local/bin"
+        curl -fsSL https://raw.githubusercontent.com/Winetricks/winetricks/master/src/winetricks \
+            -o "$HOME/.local/bin/winetricks" || die "winetricks 下载失败"
+        chmod +x "$HOME/.local/bin/winetricks"
+        export PATH="$HOME/.local/bin:$PATH"
+    fi
+    command -v winetricks >/dev/null || die "winetricks 不可用"
+    command -v cabextract >/dev/null || die "cabextract 不可用"
+}
 
 # 已运行的企业微信会锁住安装目录
 if pgrep -f 'WXWork\.exe' >/dev/null 2>&1; then
@@ -96,6 +125,9 @@ PREFIX=$(readlink -f "$PREFIX")
 AVAIL_KB=$(df -Pk "$PREFIX" | awk 'NR==2 {print $4}')
 [ "${AVAIL_KB:-0}" -ge $((6 * 1024 * 1024)) ] || \
     die "Wine 前缀所在分区空间不足 6 GiB（当前 ${AVAIL_KB} KiB）"
+
+# Wine 和前缀检查通过后再安装依赖，避免用户先等 sudo/下载
+ensure_deps
 
 export WINEPREFIX="$PREFIX"
 export WINEDEBUG="${WINEDEBUG:--all}"
@@ -200,29 +232,28 @@ if [ "$MENU" -eq 1 ]; then
     APPS="$HOME/.local/share/applications"
     DIRS="$HOME/.local/share/desktop-directories"
     MENUS="$HOME/.config/menus/applications-merged"
-    mkdir -p "$APPS/wine/Programs/企业微信" "$DIRS" "$MENUS"
+    mkdir -p "$APPS/wine" "$DIRS" "$MENUS"
 
-    # 清理 winemenubuilder 可能生成的嵌套重复项
-    rm -f "$MENUS/wine-Programs-企业微信-企业微信.menu"
-    rm -f "$APPS/wine/Programs/企业微信/企业微信.desktop"
+    # winemenubuilder 会按 Windows 开始菜单生成 wine/Programs/<目录>/<程序>.desktop，
+    # 与下面的手工入口重名，导致 Wine 菜单里出现两个“企业微信”。
+    # 统一清掉嵌套子树，只保留 Wine 顶层的“企业微信 / 卸载企业微信”。
+    rm -rf "$APPS/wine/Programs"
+    rm -f "$MENUS"/wine-Programs-*.menu
+    rm -f "$DIRS"/wine-Programs*.directory
+
+    # 把“卸载企业微信”快捷方式提到开始菜单根，避免 winemenubuilder 再生成嵌套子菜单
+    STARTMENU="$PREFIX/drive_c/ProgramData/Microsoft/Windows/Start Menu"
+    if [ -f "$STARTMENU/Programs/企业微信/卸载企业微信.lnk" ]; then
+        mv -f "$STARTMENU/Programs/企业微信/卸载企业微信.lnk" \
+              "$STARTMENU/卸载企业微信.lnk"
+        rmdir "$STARTMENU/Programs/企业微信" "$STARTMENU/Programs" 2>/dev/null || true
+    fi
 
     cat > "$DIRS/wine-wine.directory" <<'EOF'
 [Desktop Entry]
 Type=Directory
 Name=Wine
 Icon=wine
-EOF
-    cat > "$DIRS/wine-Programs.directory" <<'EOF'
-[Desktop Entry]
-Type=Directory
-Name=Programs
-Icon=folder
-EOF
-    cat > "$DIRS/wine-Programs-企业微信.directory" <<'EOF'
-[Desktop Entry]
-Type=Directory
-Name=企业微信
-Icon=wecom
 EOF
     cat > "$APPS/wine/企业微信.desktop" <<EOF
 [Desktop Entry]
@@ -233,14 +264,17 @@ StartupNotify=true
 Icon=wecom
 StartupWMClass=wxwork.exe
 EOF
-    cat > "$APPS/wine/Programs/企业微信/卸载企业微信.desktop" <<EOF
+    cat > "$APPS/wine/卸载企业微信.desktop" <<EOF
 [Desktop Entry]
 Name=卸载企业微信
 Exec=env WINEPREFIX="$PREFIX" wine uninstaller
 Type=Application
 Icon=wine-uninstaller
 EOF
-    cat > "$MENUS/wine-企业微信.menu" <<'EOF'
+    # 每个入口一个 .menu，与 winemenubuilder 的产物同名同结构，
+    # 避免两者合并时同一条目被 Include 两次
+    for entry in "企业微信" "卸载企业微信"; do
+        cat > "$MENUS/wine-$entry.menu" <<EOF
 <!DOCTYPE Menu PUBLIC "-//freedesktop//DTD Menu 1.0//EN"
 "http://www.freedesktop.org/standards/menu-spec/menu-1.0.dtd">
 <Menu>
@@ -248,30 +282,11 @@ EOF
   <Menu>
     <Name>wine-wine</Name>
     <Directory>wine-wine.directory</Directory>
-    <Include><Filename>wine-企业微信.desktop</Filename></Include>
+    <Include><Filename>wine-$entry.desktop</Filename></Include>
   </Menu>
 </Menu>
 EOF
-    cat > "$MENUS/wine-Programs-企业微信-卸载企业微信.menu" <<'EOF'
-<!DOCTYPE Menu PUBLIC "-//freedesktop//DTD Menu 1.0//EN"
-"http://www.freedesktop.org/standards/menu-spec/menu-1.0.dtd">
-<Menu>
-  <Name>Applications</Name>
-  <Menu>
-    <Name>wine-wine</Name>
-    <Directory>wine-wine.directory</Directory>
-    <Menu>
-      <Name>wine-Programs</Name>
-      <Directory>wine-Programs.directory</Directory>
-      <Menu>
-        <Name>wine-Programs-企业微信</Name>
-        <Directory>wine-Programs-企业微信.directory</Directory>
-        <Include><Filename>wine-Programs-企业微信-卸载企业微信.desktop</Filename></Include>
-      </Menu>
-    </Menu>
-  </Menu>
-</Menu>
-EOF
+    done
 
     # 图标：安装器/winemenubuilder 通常会生成 AF03_WXWork.0.png
     ICON=$(find "$HOME/.local/share/icons" -name 'AF03_WXWork.0.png' 2>/dev/null | sort -V | tail -1)
@@ -289,6 +304,9 @@ EOF
 fi
 
 if [ "$LAUNCH" -eq 1 ]; then
+    # 原生 wineserver 下残留的临时 profile 会导致启动直接失败
+    find "$PREFIX/drive_c/users" -maxdepth 4 -type d -name 'temp_profile_*' \
+        -exec rm -rf {} + 2>/dev/null || true
     info "启动企业微信 ..."
     nohup "$LAUNCHER" >/tmp/wecom-run.log 2>&1 &
     sleep 45

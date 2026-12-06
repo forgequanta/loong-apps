@@ -1,9 +1,10 @@
 # Loongnix 25 应用安装备忘
 
+- [DeepSeek Harness 桌面版 loong64](https://github.com/acdcGGE/dsh_desktop-loong64)
+- [构建 opencode 2.4.2（loong64）](docs/opencode-2.4.2-loong64-build.md)
 - [官方源桌面软件汇总（Loongnix / Debian）](docs/loongnix25-official-packages.md)
 - [配置 Debian 官方源（loong64）](docs/loongnix25-debian-source.md)
 - [迁移 AOSC loong64 版 Clash Verge](docs/clash-verge-loong64-migration.md)
-- [构建 opencode 2.4.2（loong64）](docs/opencode-2.4.2-loong64-build.md)
 - [构建并配置 browse MCP（loong64）](docs/browse-mcp-loong64.md)
 - [移植 Tailscale 并接入 headscale](docs/tailscale-headscale-loong64.md)
 - [安装 QQ loongarch64 deb（修正架构名）](docs/qq-loong64-install.md)
@@ -16,3 +17,4 @@
 - [构建并打包 SourceGit 2026.25（loong64）](docs/sourcegit-loong64-build.md)
 - [移植并打包 DBeaver CE 26.3.1（loong64）](docs/dbeaver-26.3.1-loong64-build.md)
 - [移植并打包 IntelliJ IDEA 2026.3.1（loong64）](docs/intellij-idea-2026.3.1-loong64-build.md)
+- [移植并打包 Hex 3.6.1 语音听写（loong64）](docs/hex-loong64-build.md)

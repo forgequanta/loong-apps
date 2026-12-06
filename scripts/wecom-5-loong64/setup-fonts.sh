@@ -7,7 +7,8 @@
 # 用法（用桌面用户运行，不要用 root）：
 #   WINEPREFIX=$HOME/.wine-wecom ./setup-fonts.sh
 #
-# 依赖：python3-fonttools、fonts-noto-cjk、winetricks（可选，但建议）。
+# 依赖由 install.sh 的 ensure_deps 负责；本脚本只被 install.sh 调用。
+# 单独运行前需先安装 python3-fonttools、fonts-noto-cjk、winetricks。
 set -euo pipefail
 
 DIR=$(cd "$(dirname "$0")" && pwd)

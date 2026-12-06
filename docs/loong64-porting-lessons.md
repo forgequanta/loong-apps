@@ -208,6 +208,48 @@ cargo build --release -p 主程序 \
 
 上游闭源且无 loong64 产物时，只能考虑兼容层方案，而且要接受渲染、性能和稳定性的额外成本。
 
+### 6.1 编译通过 ≠ 能运行：注意第三方框架的 CPU 特性断言
+
+Hex 这个案例值得单独记一笔。它编译完全正常，一启动就 panic：
+
+```text
+Rune Live requires lock-free 128-bit atomics on this CPU
+```
+
+原因是 UI 框架 Rune 的 `Live` 值构造时断言 `portable_atomic::AtomicU128::is_lock_free()`。LoongArch64 要 `scq` 扩展（`CPUCFG2` bit30）才有 128 位 CAS，而**Rust 还没把 `scq` 接入 `target_has_atomic="128"`**，所以该函数恒为 `false`。
+
+排查顺序：
+
+```bash
+# 1. CPU 到底支不支持？别信工具链的结论
+cat > /tmp/cpucfg.c <<'EOF'
+#include <stdio.h>
+int main(void){ unsigned long c=0; __asm__ volatile("cpucfg %0,%1":"=r"(c):"r"(2UL));
+  printf("CPUCFG2=0x%lx  SCQ(bit30)=%lu\n", c, (c>>30)&1); return 0; }
+EOF
+gcc -O2 /tmp/cpucfg.c -o /tmp/cpucfg && /tmp/cpucfg
+# 3A6000: CPUCFG2=0x7e7cccc7  SCQ(bit30)=1   ← 硬件支持
+
+# 2. 工具链支不支持？
+rustc --print target-features | grep scq          # 有 scq，但 target_has_atomic 仍无 128
+echo 'int main(){}' | clang -march=la664 -dM -E - | grep -i scq   # clang 19 已能生成 sc.q
+```
+
+结论：**硬件支持、工具链没接上**。第三方库若用 `is_lock_free()` 做硬断言，就会误杀这类 CPU。
+
+处理方式是给库打最小补丁（Hex 用 `[patch]` 指向本地 vendored crate，只删一条断言），而不是改硬件假设或升级 glibc。`portable-atomic` 的 `fallback` 特性（默认开启）用序列锁模拟 `AtomicU128`，保证发布完整不撕裂。
+
+**代价要先量化再决定**。本机实测（3A6000 @2.5 GHz）：
+
+| 操作 | 耗时 |
+| --- | --- |
+| seqlock 模拟的 128 位读 | 8.9 ns/次 |
+| seqlock 模拟的 128 位 CAS | 38.1 ns/次 |
+| 手写 `sc.q` CAS | 24.1 ns/次 |
+| 原生 64 位原子读 | 4.6 ns/次 |
+
+看起来慢，但要结合**调用频率**判断：Hex 的 UI 每帧只在值变化时才读一次，15 个绑定里通常 0 次真实读取，总开销 < 1% 帧预算。而手写 `sc.q` 反而让读变慢（必须 `ll.d` 加锁），净收益为负。**先测频率再优化**，不要看到 ns 数就动手。
+
 ---
 
 ## 7. loongarch 图形栈的常见现象
