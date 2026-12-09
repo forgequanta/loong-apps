@@ -18,3 +18,4 @@
 - [移植并打包 DBeaver CE 26.3.1（loong64）](docs/dbeaver-26.3.1-loong64-build.md)
 - [移植并打包 IntelliJ IDEA 2026.3.1（loong64）](docs/intellij-idea-2026.3.1-loong64-build.md)
 - [移植并打包 Hex 3.6.1 语音听写（loong64）](docs/hex-loong64-build.md)
+- [重打包百度网盘 8.11.2（loong64 + LATX）](docs/baidunetdisk-8.11.2-loong64.md)
