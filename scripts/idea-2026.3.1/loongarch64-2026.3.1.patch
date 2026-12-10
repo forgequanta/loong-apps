@@ -1,5 +1,5 @@
 diff --git a/README.md b/README.md
-index 193f3b5..8efd4f5 100644
+index 193f3b5..d226f9a 100644
 --- a/README.md
 +++ b/README.md
 @@ -74,6 +74,10 @@ you can create a deb package using the following command:
@@ -13,16 +13,76 @@ index 193f3b5..8efd4f5 100644
  * PyCharm: `PY`
  * PyCharm Community: `PC`
  * WebStorm: `WS`
-@@ -128,7 +132,8 @@ If you want to build the JDK yourself,
+@@ -123,12 +127,15 @@ You can replace the default Java runtime environment via the project properties:
+ ```
+ 
+ The URL should point to a JDK distribution in `.tar.gz` or `.zip` format.
++A local archive can be used instead: `-Pjdk.linux.$ARCH.archive=/path/to/jdk.tar.gz`.
+ 
+ If you want to build the JDK yourself,
  we recommend using the [JetBrains Runtime](https://github.com/JetBrains/JetBrainsRuntime) for the best experience.
  
  For Linux LoongArch64, since OpenJDK mainline does not provide full support for LoongArch64,
 -it is recommended to build based on [loongson/jdk21u](https://github.com/loongson/jdk21u).
-+it is recommended to build based on [loongson/jdk25u](https://github.com/loongson/jdk25u)
++it is recommended to build based on [lsyes/jdk25u](https://github.com/lsyes/jdk25u)
 +for IntelliJ IDEA 2026.3 and later (or [loongson/jdk21u](https://github.com/loongson/jdk21u) for older versions).
++The JDK distributed by Loongnix is a Zero (interpreter-only) build and is too slow for the IDE.
  
  ## To-do list
  
+diff --git a/build.gradle.kts b/build.gradle.kts
+index 52b5003..0e4810f 100644
+--- a/build.gradle.kts
++++ b/build.gradle.kts
+@@ -15,6 +15,7 @@
+  */
+ 
+ import de.undercouch.gradle.tasks.download.Download
++import org.gradle.api.GradleException
+ import org.glavo.build.Arch
+ import org.glavo.build.Product
+ import org.glavo.build.tasks.*
+@@ -41,10 +42,20 @@ fun nativesFile(arch: Arch) = project.file("resources/natives-linux-${arch.norma
+ val arches = listOf(Arch.RISCV64, Arch.LOONGARCH64)
+ 
+ val jdkProperties: Map<String, String> = Utils.loadProperties(configDir.file("jdk.properties"))
++
++// A local JDK archive (for example one prepared from the lsyes/jdk25u Debian packages)
++// takes precedence over the download URL.
++val localJDKArchives = arches.associateWith { arch ->
++    val propertyName = "jdk.linux.${arch.normalize()}.archive"
++    (findProperty(propertyName) ?: jdkProperties[propertyName])?.toString()
++        ?.takeIf { it.isNotEmpty() }
++        ?.let { project.file(it) }
++}
++
+ val downloadJDKTasks = arches.associateWith { arch ->
+     val propertyName = "jdk.linux.${arch.normalize()}.url"
+     (findProperty(propertyName) ?: jdkProperties[propertyName])?.toString()?.let { url ->
+-        if (url.isEmpty()) null
++        if (url.isEmpty() || localJDKArchives[arch] != null) null
+         else tasks.register<Download>("downloadJDK-${arch.normalize()}") {
+             src(url)
+             dest(downloadDir.dir("jdk"))
+@@ -138,7 +149,17 @@ for (product in Product.values()) {
+ 
+             inputs.properties(productProperties)
+ 
+-            downloadJDKTasks[targetArch]?.let {
++            val localJDKArchive = localJDKArchives[targetArch]
++            if (localJDKArchive != null) {
++                if (!localJDKArchive.isFile) {
++                    throw GradleException(
++                        "JDK archive does not exist: ${localJDKArchive.absolutePath}. " +
++                            "Run scripts/idea-2026.3.1/prepare-jdk25u.sh first, " +
++                            "or override -Pjdk.linux.${targetArch.normalize()}.archive=<path>."
++                    )
++                }
++                jdkArchive.set(localJDKArchive)
++            } else downloadJDKTasks[targetArch]?.let {
+                 dependsOn(it)
+                 jdkArchive.set(it.get().outputFile)
+             }
 diff --git a/buildSrc/build.gradle.kts b/buildSrc/build.gradle.kts
 index 9d60231..8a68544 100644
 --- a/buildSrc/build.gradle.kts
@@ -853,15 +913,18 @@ index 627e244..4ce40c9 100644
          return copyTarEntry(entry, entry.getName(), newSize);
      }
 diff --git a/config/jdk.properties b/config/jdk.properties
-index 47ccd5d..0969694 100644
+index 47ccd5d..ff6d245 100644
 --- a/config/jdk.properties
 +++ b/config/jdk.properties
-@@ -15,4 +15,4 @@
+@@ -15,4 +15,7 @@
  #
  
  jdk.linux.riscv64.url=https://github.com/Glavo/JetBrains-IDE-Multiarch/releases/download/jdk%2F20251209/jdk-21.0.9+1_linux-riscv64_bin.tar.gz
 -jdk.linux.loongarch64.url=https://ftp.loongnix.cn/Java/openjdk21/loongson21.9.21-fx-jdk21.0.9_10-linux-loongarch64-glibc2.34.tar.gz
-+jdk.linux.loongarch64.url=https://ftp.loongnix.cn/Java/openjdk25/loongson25.6.27-fx-jdk25.0.5.0.3_1-linux-loongarch64-glibc2.34.tar.gz
++# The Loongnix FTP JDK 25 is a Zero (interpreter-only) build and is very slow.
++# Prepare an optimized JDK 25 from lsyes/jdk25u instead:
++#   scripts/idea-2026.3.1/prepare-jdk25u.sh
++jdk.linux.loongarch64.archive=build/download/jdk/openjdk-25.0.5+7-ls-linux-loongarch64.tar.gz
 diff --git a/config/product.properties b/config/product.properties
 index 84110dc..f9958e9 100644
 --- a/config/product.properties
@@ -878,7 +941,7 @@ index 84110dc..f9958e9 100644
  pc.version=2025.2.0.1
  py.version=2025.2.0.1
 diff --git a/template/README.md.template b/template/README.md.template
-index 8150728..1b421f8 100644
+index 8150728..af3a441 100644
 --- a/template/README.md.template
 +++ b/template/README.md.template
 @@ -74,6 +74,10 @@ you can create a deb package using the following command:
@@ -892,13 +955,20 @@ index 8150728..1b421f8 100644
  * PyCharm: `PY`
  * PyCharm Community: `PC`
  * WebStorm: `WS`
-@@ -128,7 +132,8 @@ If you want to build the JDK yourself,
+@@ -123,12 +127,15 @@ You can replace the default Java runtime environment via the project properties:
+ ```
+ 
+ The URL should point to a JDK distribution in `.tar.gz` or `.zip` format.
++A local archive can be used instead: `-Pjdk.linux.$ARCH.archive=/path/to/jdk.tar.gz`.
+ 
+ If you want to build the JDK yourself,
  we recommend using the [JetBrains Runtime](https://github.com/JetBrains/JetBrainsRuntime) for the best experience.
  
  For Linux LoongArch64, since OpenJDK mainline does not provide full support for LoongArch64,
 -it is recommended to build based on [loongson/jdk21u](https://github.com/loongson/jdk21u).
-+it is recommended to build based on [loongson/jdk25u](https://github.com/loongson/jdk25u)
++it is recommended to build based on [lsyes/jdk25u](https://github.com/lsyes/jdk25u)
 +for IntelliJ IDEA 2026.3 and later (or [loongson/jdk21u](https://github.com/loongson/jdk21u) for older versions).
++The JDK distributed by Loongnix is a Zero (interpreter-only) build and is too slow for the IDE.
  
  ## To-do list
  

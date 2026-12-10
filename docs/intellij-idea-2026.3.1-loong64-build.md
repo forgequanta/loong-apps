@@ -19,6 +19,9 @@
 >   - 不想自己编译 native 时，直接使用这个 zip
 > - `scripts/idea-2026.3.1/libwebp_java_wrap.c`
 >   - WebP JNI 包装源码，供需要从源码重建时使用
+> - `scripts/idea-2026.3.1/prepare-jdk25u.sh`
+>   - 下载 lsyes/jdk25u 的优化版 JDK 25，并转换成 IDE 构建所需的 tar.gz
+>   - 也可以 `--install` 升级系统里的 Zero 版 JDK 25
 >
 > 如果只想安装，不打算构建，直接使用最终 Release 中的 `.deb` 即可。
 
@@ -36,14 +39,14 @@
 | 基线提交 | `b71ca08f1cca08f4250028d16606b5bcf388f19e` |
 | 目标架构 | `loongarch64` / `dpkg` 架构 `loong64` |
 | 构建用 JDK | OpenJDK 21（Loongnix 自带，运行 Gradle） |
-| 打包内置 JDK | Loongson JDK 25 `25.0.5.0.3+1` |
+| 打包内置 JDK | OpenJDK 25 `25.0.5+7-3-Debian`（lsyes/jdk25u，Hotspot Server VM） |
 | Gradle | `9.2.1` |
 | Zig（仅重建 ghostty 时需要） | `0.17.1` |
 | 最终 deb | `ideaIU-2026.3.1+0-loong64.deb` |
-| 最终 deb 大小 | `1,785,352,892` 字节（约 1.66 GiB） |
-| 最终 deb SHA256 | `6a4be286ffc002db92627ea5760ff010da9ef11b795cb12d995b36a39a01a98b` |
+| 最终 deb 大小 | `1,742,801,702` 字节（约 1.62 GiB） |
+| 最终 deb SHA256 | `92ab00ccfacd7e09bbec7d5b54725282dda263deed9e2e3a1650a81b3fb8fd9c` |
 
-> 上面的 SHA256 是本次实际构建结果。重新构建时，因为 tar 时间戳不同，SHA256 会变化，大小基本一致。
+> 上面的 SHA256 是本次实际构建结果（使用 lsyes/jdk25u 的 JDK 25）。重新构建时，因为 tar 时间戳不同，SHA256 会变化，大小基本一致。
 
 ## 直接下载
 
@@ -66,7 +69,7 @@ sha256sum ideaIU-2026.3.1+0-loong64.deb
 期望：
 
 ```text
-6a4be286ffc002db92627ea5760ff010da9ef11b795cb12d995b36a39a01a98b
+92ab00ccfacd7e09bbec7d5b54725282dda263deed9e2e3a1650a81b3fb8fd9c
 ```
 
 安装：
@@ -113,11 +116,24 @@ idea-2026.3.1-aarch64.tar.gz
 JAVA_VERSION="25.0.5.1"
 ```
 
-LoongArch 上不能用 x86/ARM 的 JBR，必须换成龙芯 JDK 25：
+LoongArch 上不能用 x86/ARM 的 JBR，必须换成 LoongArch 的 JDK 25。
+
+注意：**Loongnix 自带的 `openjdk-25` 是 Zero 解释器构建**，`java -version` 会显示：
 
 ```text
-loongson25.6.27-fx-jdk25.0.5.0.3_1-linux-loongarch64-glibc2.34.tar.gz
+OpenJDK 64-Bit Zero VM (build 25-ea+32-Loongnix-1b2, interpreted mode, sharing)
 ```
+
+Zero 没有 JIT，IDEA 启动、索引、补全都会非常慢。因此本文改用 [lsyes/jdk25u](https://github.com/lsyes/jdk25u) 的优化构建：
+
+| 项目 | 值 |
+| --- | --- |
+| Release | `25.0.5+7-ls` |
+| 版本 | `25.0.5+7-3-Debian` |
+| VM | `OpenJDK 64-Bit Server VM`（Hotspot JIT） |
+| Release 页面 | <https://github.com/lsyes/jdk25u/releases/tag/25.0.5%2B7-ls> |
+
+该 Release 只提供 `.deb`，不是 IDE 构建需要的 `.tar.gz`。第 3.4 节的脚本会把它们转换成 `JetBrains-IDE-Multiarch` 所需的归档。
 
 ### 1.3 2026.3 的原生库目录结构变了
 
@@ -206,7 +222,9 @@ dpkg-deb --version | head -1
 ```
 
 > 构建 Gradle 本身只需要 OpenJDK 21。
-> 最终打包内置的是 JDK 25，由 Gradle 自动下载，不需要手工安装到系统。
+> 最终打包内置的是 lsyes/jdk25u 的 JDK 25，由 `prepare-jdk25u.sh` 下载 `.deb` 并转换成 `.tar.gz`（见第 3.4 节），不需要手工安装到系统。
+>
+> 如果系统自带的 JDK 25 也是 Zero 版，请一并升级，见第 3.5 节。
 
 ### 2.3 Gradle Wrapper 下载超时处理
 
@@ -304,7 +322,7 @@ git apply /path/to/loong-apps/scripts/idea-2026.3.1/loongarch64-2026.3.1.patch
 patch SHA256：
 
 ```text
-edcd8da73ab1c9af19432624192e1de9e7b533b3b67f6b4a5f5bb3306860ff60
+7d763efb647ff6911eb1f63a1794369c6129b9a4d6f14e0f1fdbea3f6d962297
 ```
 
 如果上游上下文有变化：
@@ -323,6 +341,7 @@ git diff --stat
 
 ```text
 README.md
+build.gradle.kts
 buildSrc/build.gradle.kts
 buildSrc/src/main/java/org/glavo/build/Product.java
 buildSrc/src/main/java/org/glavo/build/tasks/CreateDeb.java
@@ -371,6 +390,61 @@ cadaceec3e0ec5f79abb3dc5c8c21e9d67498841c22bd9f44ee081f872b0c009
 
 > 如果这个 zip 已存在，Gradle 的 `fetchNatives-loongarch64` 会使用本地文件，不会重新下载旧版 native。
 
+### 3.4 准备 JDK 25（lsyes/jdk25u）
+
+**不要**使用 Loongnix FTP 上的 Zero 版 JDK 25。在 `JetBrains-IDE-Multiarch` 目录中运行：
+
+```bash
+cd ~/workspace/JetBrains-IDE-Multiarch
+/path/to/loong-apps/scripts/idea-2026.3.1/prepare-jdk25u.sh
+```
+
+脚本会：
+
+1. 从 `lsyes/jdk25u` 的 `25.0.5+7-ls` Release 下载 4 个 `.deb`（约 360 MB），并校验 SHA256；
+2. 用 `dpkg-deb -x` 解包；
+3. 删除 `jmods/`、`include/`、`man/`、`demo/`、`lib/src.zip`；
+4. 把 Debian 指向 `/etc` 和系统证书的符号链接替换成真实文件，保证归档自包含；
+5. 生成 IDE 构建使用的归档：
+
+```text
+build/download/jdk/openjdk-25.0.5+7-ls-linux-loongarch64.tar.gz
+```
+
+脚本输出示例：
+
+```text
+openjdk version "25.0.5" 2026-10-20
+OpenJDK Runtime Environment (build 25.0.5+7-3-Debian)
+OpenJDK 64-Bit Server VM (build 25.0.5+7-3-Debian, mixed mode, sharing)
+```
+
+> 如果之前用 Zero 版构建过，请先删除旧的 `build/download/jdk/loongson25...tar.gz`，避免混淆。
+>
+> 需要重新生成时加 `--force`。
+
+### 3.5 升级系统 JDK 25（可选）
+
+如果系统 `/usr/lib/jvm/java-25-openjdk-loong64` 仍是 Zero 版（Loongnix 25 默认如此），可以直接用同一个脚本升级；`dpkg -i` 会覆盖旧的 `openjdk-25-*` 包，只影响 JDK 25，不会动默认的 JDK 21：
+
+```bash
+sudo /path/to/loong-apps/scripts/idea-2026.3.1/prepare-jdk25u.sh --install
+```
+
+验证：
+
+```bash
+/usr/lib/jvm/java-25-openjdk-loong64/bin/java -version
+```
+
+期望包含：
+
+```text
+OpenJDK 64-Bit Server VM (build 25.0.5+7-3-Debian, mixed mode, sharing)
+```
+
+升级后旧的 Zero 版 `lib/zero/libjvm.so` 及其配置会被 dpkg 删除/替换，无需手工清理。
+
 ---
 
 ## 4. 检查关键配置
@@ -401,19 +475,30 @@ idea-2026.3.1-aarch64.tar.gz
 
 ### 4.2 `config/jdk.properties`
 
-LoongArch64 应指向龙芯 JDK 25：
+patch 修改后，LoongArch64 使用本地归档，不再从 Loongnix FTP 下载 Zero 版 JDK：
 
 ```properties
-jdk.linux.loongarch64.url=https://ftp.loongnix.cn/Java/openjdk25/loongson25.6.27-fx-jdk25.0.5.0.3_1-linux-loongarch64-glibc2.34.tar.gz
+# The Loongnix FTP JDK 25 is a Zero (interpreter-only) build and is very slow.
+# Prepare an optimized JDK 25 from lsyes/jdk25u instead:
+#   scripts/idea-2026.3.1/prepare-jdk25u.sh
+jdk.linux.loongarch64.archive=build/download/jdk/openjdk-25.0.5+7-ls-linux-loongarch64.tar.gz
 ```
 
-如果 Loongnix FTP 无法访问，可以手工下载同名文件并放到：
+该文件由第 3.4 节的 `prepare-jdk25u.sh` 生成。`build.gradle.kts` 会优先使用 `.archive`；如果 `.archive` 不存在会直接报错并提示运行脚本。
 
-```text
-build/download/jdk/loongson25.6.27-fx-jdk25.0.5.0.3_1-linux-loongarch64-glibc2.34.tar.gz
+也可以手工指定其他归档：
+
+```bash
+./gradlew createDebIU-loong64 \
+  -Pjdk.linux.loongarch64.archive=/path/to/openjdk-25.0.5+7-ls-linux-loongarch64.tar.gz
 ```
 
-Gradle 的下载任务发现文件已存在时会跳过下载。
+`.url` 方式仍然保留，适合使用外网可访问的 `.tar.gz`/`.zip`：
+
+```bash
+./gradlew createDebIU-loong64 \
+  -Pjdk.linux.loongarch64.url=https://example.com/jdk25.tar.gz
+```
 
 ### 4.3 下载地址命名
 
@@ -454,7 +539,7 @@ cd ~/workspace/JetBrains-IDE-Multiarch
 第一次构建会：
 
 1. 下载官方 `idea-2026.3.1-aarch64.tar.gz`（约 1.7 GB）
-2. 下载 Loongson JDK 25（约 300 MB）
+2. 使用第 3.4 节生成的 `openjdk-25.0.5+7-ls-linux-loongarch64.tar.gz`（约 85 MB，不再下载 Zero 版 JDK）
 3. 转换 IDE 原生库和配置文件
 4. 用系统 `tar` 生成 `data.tar`
 5. 用系统 `gzip -6` 压缩
@@ -619,10 +704,20 @@ grep -E 'IDE STARTED|JRE:|IDE SHUTDOWN' /tmp/idea-test/log/idea.log
 
 ```text
 IDE STARTED
-JRE: 25.0.5.0.3+1, loongarch64 (Loongson)
+JRE: 25.0.5+7-3-Debian, loongarch64 (Debian)
 ```
 
 如果只看到正常的超时退出，没有崩溃，说明启动成功。
+
+再确认内置 JDK 不是 Zero 解释器：
+
+```bash
+D=/usr/share/jetbrains-multiarch/intellij-idea-ultimate
+
+"$D/jbr/bin/java" -version
+```
+
+期望看到 `OpenJDK 64-Bit Server VM`，而不是 `OpenJDK 64-Bit Zero VM`。
 
 ### 7.3 Station 检查
 
@@ -801,7 +896,7 @@ plugins/profiler-asyncOne-plugin/lib/async-profiler/loongarch64/jattach
 - `data.tar` 用系统 `tar` 生成
 - 整体用系统 `gzip -6` 压缩，而不是 Java 逐流压缩
 
-最终 deb 约 1.66 GiB，只比官方 1.64 GiB 大约 27 MB。
+最终 deb 约 1.62 GiB，比官方 aarch64 基础包（1.64 GiB）还小约 15 MB。
 
 ---
 
@@ -968,6 +1063,7 @@ zip -j /path/to/JetBrains-IDE-Multiarch/resources/natives-linux-loongarch64.zip 
 | Gradle 下载超时 | services.gradle.org 网络问题 | 增大 `networkTimeout` 或手工安装 Gradle |
 | `gzip: command not found` | 系统缺少 gzip | `sudo apt install gzip` |
 | `tar: command not found` | 系统缺少 tar | `sudo apt install tar` |
+| IDEA 启动、索引、补全非常慢 | 内置/系统 JDK 25 是 Zero 解释器版本 | 使用 lsyes/jdk25u，见第 1.2、3.4、3.5 节 |
 | 启动后只有 Full Line Code Completion 异常 | 该 ML 模型不支持 loongarch64 | 忽略，不影响主体功能 |
 
 ---
@@ -1034,6 +1130,8 @@ JCEF 是内嵌 Chromium，官方没有 loongarch64 版本。
 [ ] 已克隆 JetBrains-IDE-Multiarch 并 checkout b71ca08
 [ ] 已应用 loongarch64-2026.3.1.patch
 [ ] 已把 natives-linux-loongarch64.zip 放到 resources/
+[ ] 已运行 prepare-jdk25u.sh，生成 build/download/jdk/openjdk-25.0.5+7-ls-linux-loongarch64.tar.gz
+[ ] 系统 JDK 25（如果安装）不是 Zero：java -version 显示 Server VM
 [ ] JAVA_HOME 指向 OpenJDK 21
 [ ] ./gradlew --version 能正常输出 Gradle 9.2.1
 [ ] ./gradlew createDebIU-loong64 成功
@@ -1041,7 +1139,8 @@ JCEF 是内嵌 Chromium，官方没有 loongarch64 版本。
 [ ] dpkg-deb --info 显示 Architecture: loong64
 [ ] dpkg-deb --contents 包含 loongarch64 原生库
 [ ] 安装后 /usr/bin/idea 存在
-[ ] 启动日志出现 IDE STARTED 和 JRE 25 ... loongarch64
+[ ] 启动日志出现 IDE STARTED 和 JRE 25.0.5+7-3-Debian ... loongarch64
+[ ] 内置 $D/jbr/bin/java -version 显示 Server VM，不是 Zero VM
 [ ] Station 没有 UnixDomainSocket 异常
 ```
 
@@ -1057,7 +1156,8 @@ loong-apps/
     └── idea-2026.3.1/
         ├── loongarch64-2026.3.1.patch
         ├── natives-linux-loongarch64.zip
-        └── libwebp_java_wrap.c
+        ├── libwebp_java_wrap.c
+        └── prepare-jdk25u.sh
 ```
 
 最终产物：
