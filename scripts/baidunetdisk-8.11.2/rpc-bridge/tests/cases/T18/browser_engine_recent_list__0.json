@@ -1,0 +1,31 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "bool",
+      "value": false
+    },
+    {
+      "kind": "value",
+      "type": "bool",
+      "value": true
+    },
+    {
+      "init": 9223372036854775807,
+      "kind": "inout",
+      "type": "i64"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 3806327417,
+      "proto_name": "browserEngineRecentListCallback"
+    }
+  ],
+  "case": "0",
+  "fn": "browser_engine_recent_list",
+  "fn_id": 3411040877,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

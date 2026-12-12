@@ -1,0 +1,26 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "/tmp/目录 with space?x=1&y=%20&z=😀"
+    },
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "😀𠀀 ümlaut"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 3853648064,
+      "proto_name": "browserEngineSetNewSyncDirCallback"
+    }
+  ],
+  "case": "2",
+  "fn": "browser_engine_set_new_sync_dir",
+  "fn_id": 3872888950,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

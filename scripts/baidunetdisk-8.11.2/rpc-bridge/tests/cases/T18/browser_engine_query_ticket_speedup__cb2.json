@@ -1,0 +1,28 @@
+{
+  "args": [
+    {
+      "init": -9223372036854775808,
+      "kind": "inout",
+      "type": "i64"
+    },
+    {
+      "kind": "value",
+      "type": "i32",
+      "value": 42
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 3225052600,
+      "proto_name": "browserEngineQueryTicketSpeedUpCallback"
+    }
+  ],
+  "callback_arg": 2,
+  "case": "cb2",
+  "fn": "browser_engine_query_ticket_speedup",
+  "fn_id": 3227328031,
+  "focus": "callback",
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

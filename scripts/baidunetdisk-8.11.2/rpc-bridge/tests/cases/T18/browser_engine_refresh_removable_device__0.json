@@ -1,0 +1,9 @@
+{
+  "args": [],
+  "case": "0",
+  "fn": "browser_engine_refresh_removable_device",
+  "fn_id": 352151383,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

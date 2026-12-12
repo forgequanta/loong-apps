@@ -1,0 +1,9 @@
+{
+  "args": [],
+  "case": "2",
+  "fn": "browser_engine_asr_stop_recognition",
+  "fn_id": 2492605796,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

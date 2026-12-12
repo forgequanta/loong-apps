@@ -1,0 +1,51 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "a"
+    },
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "hello world"
+    },
+    {
+      "kind": "value",
+      "type": "i32",
+      "value": -123456789
+    },
+    {
+      "kind": "value",
+      "type": "i32",
+      "value": 0
+    },
+    {
+      "kind": "value",
+      "type": "u32",
+      "value": 2147483648
+    },
+    {
+      "kind": "value",
+      "type": "bool",
+      "value": false
+    },
+    {
+      "init": -9223372036854775808,
+      "kind": "inout",
+      "type": "i64"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 3917526398,
+      "proto_name": "browserEngineFetchFileListCallback"
+    }
+  ],
+  "case": "3",
+  "fn": "browser_engine_fetch_folder_list",
+  "fn_id": 566633903,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

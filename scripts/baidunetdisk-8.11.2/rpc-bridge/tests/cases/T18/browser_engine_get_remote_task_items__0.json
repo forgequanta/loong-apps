@@ -1,0 +1,36 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": ""
+    },
+    {
+      "kind": "value",
+      "type": "i32",
+      "value": -1
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 2808250579,
+      "proto_name": "BrowserEngineGetRemoteTaskCallBack"
+    },
+    {
+      "kind": "value",
+      "type": "u32",
+      "value": 2147483648
+    },
+    {
+      "init": 42,
+      "kind": "inout",
+      "type": "i64"
+    }
+  ],
+  "case": "0",
+  "fn": "browser_engine_get_remote_task_items",
+  "fn_id": 1717481291,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

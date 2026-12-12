@@ -1,0 +1,9 @@
+{
+  "args": [],
+  "case": "0",
+  "fn": "browser_engine_shutdown_system",
+  "fn_id": 1620560423,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

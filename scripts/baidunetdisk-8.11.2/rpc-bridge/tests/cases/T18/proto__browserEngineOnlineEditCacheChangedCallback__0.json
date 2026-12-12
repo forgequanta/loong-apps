@@ -1,0 +1,20 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": ""
+    },
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "a"
+    }
+  ],
+  "case": "0",
+  "generator": "tools/gen_cases.py",
+  "kind": "callback_proto",
+  "proto": 2327449823,
+  "proto_name": "browserEngineOnlineEditCacheChangedCallback",
+  "schema": 1
+}

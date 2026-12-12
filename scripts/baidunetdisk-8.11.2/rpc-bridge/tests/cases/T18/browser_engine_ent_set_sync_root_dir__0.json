@@ -1,0 +1,31 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": ""
+    },
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "a"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 1996982249,
+      "proto_name": "browserEngineSetEntSyncDirCallback"
+    },
+    {
+      "kind": "value",
+      "type": "bool",
+      "value": true
+    }
+  ],
+  "case": "0",
+  "fn": "browser_engine_ent_set_sync_root_dir",
+  "fn_id": 2032409008,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

@@ -1,0 +1,16 @@
+{
+  "args": [
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 2233515976,
+      "proto_name": "browserEngineExitFinishedCallback"
+    }
+  ],
+  "case": "1",
+  "fn": "browser_engine_global_uninit",
+  "fn_id": 3847615556,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

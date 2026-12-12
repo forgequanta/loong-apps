@@ -1,0 +1,9 @@
+{
+  "args": [],
+  "case": "1",
+  "fn": "browser_engine_get_version",
+  "fn_id": 3249362454,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

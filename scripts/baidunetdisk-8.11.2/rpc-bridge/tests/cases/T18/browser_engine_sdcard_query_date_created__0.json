@@ -1,0 +1,25 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": ""
+    },
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "a"
+    },
+    {
+      "init": 2147483647,
+      "kind": "inout",
+      "type": "i32"
+    }
+  ],
+  "case": "0",
+  "fn": "browser_engine_sdcard_query_date_created",
+  "fn_id": 1073018109,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

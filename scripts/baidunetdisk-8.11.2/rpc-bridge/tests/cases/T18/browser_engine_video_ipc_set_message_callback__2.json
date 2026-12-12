@@ -1,0 +1,20 @@
+{
+  "args": [
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 892530934,
+      "proto_name": "browserEngineVideoIpcMessageCallback"
+    },
+    {
+      "kind": "ptr",
+      "value": null
+    }
+  ],
+  "case": "2",
+  "fn": "browser_engine_video_ipc_set_message_callback",
+  "fn_id": 814761978,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

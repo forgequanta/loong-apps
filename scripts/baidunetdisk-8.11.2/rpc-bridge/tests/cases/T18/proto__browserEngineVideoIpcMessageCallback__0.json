@@ -1,0 +1,24 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": ""
+    },
+    {
+      "kind": "value",
+      "type": "i32",
+      "value": -1
+    },
+    {
+      "kind": "ptr",
+      "value": null
+    }
+  ],
+  "case": "0",
+  "generator": "tools/gen_cases.py",
+  "kind": "callback_proto",
+  "proto": 892530934,
+  "proto_name": "browserEngineVideoIpcMessageCallback",
+  "schema": 1
+}

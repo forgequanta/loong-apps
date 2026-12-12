@@ -1,0 +1,20 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": ""
+    },
+    {
+      "init": true,
+      "kind": "inout",
+      "type": "bool"
+    }
+  ],
+  "case": "0",
+  "fn": "browser_engine_satisfy_cloud_mirror_sys",
+  "fn_id": 286928914,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

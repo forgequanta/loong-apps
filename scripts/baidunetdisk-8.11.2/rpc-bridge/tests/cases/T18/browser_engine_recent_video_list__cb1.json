@@ -1,0 +1,23 @@
+{
+  "args": [
+    {
+      "init": -9223372036854775808,
+      "kind": "inout",
+      "type": "i64"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 21433950,
+      "proto_name": "browserEngineRecentVideoListCallback"
+    }
+  ],
+  "callback_arg": 1,
+  "case": "cb1",
+  "fn": "browser_engine_recent_video_list",
+  "fn_id": 1077059337,
+  "focus": "callback",
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

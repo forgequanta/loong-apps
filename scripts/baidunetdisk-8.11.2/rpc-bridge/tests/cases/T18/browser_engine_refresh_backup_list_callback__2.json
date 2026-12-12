@@ -1,0 +1,9 @@
+{
+  "args": [],
+  "case": "2",
+  "fn": "browser_engine_refresh_backup_list_callback",
+  "fn_id": 1965772440,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

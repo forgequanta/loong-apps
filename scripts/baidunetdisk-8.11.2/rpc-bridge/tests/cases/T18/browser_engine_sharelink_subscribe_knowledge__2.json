@@ -1,0 +1,26 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "/tmp/目录 with space?x=1&y=%20&z=😀"
+    },
+    {
+      "init": -1,
+      "kind": "inout",
+      "type": "i64"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 824893967,
+      "proto_name": "browserEngineSharelinkCallback"
+    }
+  ],
+  "case": "2",
+  "fn": "browser_engine_sharelink_subscribe_knowledge",
+  "fn_id": 1974630970,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

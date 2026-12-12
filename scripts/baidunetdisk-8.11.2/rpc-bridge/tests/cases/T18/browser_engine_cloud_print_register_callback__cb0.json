@@ -1,0 +1,24 @@
+{
+  "args": [
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 2171277076,
+      "proto_name": "browserEngineCloudPrintPromptCallback"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 3416707082,
+      "proto_name": "browserEngineCloudPrintQueryFsidCallback"
+    }
+  ],
+  "callback_arg": 0,
+  "case": "cb0",
+  "fn": "browser_engine_cloud_print_register_callback",
+  "fn_id": 3655191762,
+  "focus": "callback",
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

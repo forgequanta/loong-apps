@@ -1,0 +1,51 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "中文-UTF-8-测试/路径"
+    },
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "nul\u0000inside"
+    },
+    {
+      "kind": "value",
+      "type": "i32",
+      "value": -123456789
+    },
+    {
+      "kind": "value",
+      "type": "i32",
+      "value": 0
+    },
+    {
+      "kind": "value",
+      "type": "u32",
+      "value": 4294967295
+    },
+    {
+      "kind": "value",
+      "type": "bool",
+      "value": false
+    },
+    {
+      "init": -9223372036854775808,
+      "kind": "inout",
+      "type": "i64"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 3917526398,
+      "proto_name": "browserEngineFetchFileListCallback"
+    }
+  ],
+  "case": "1",
+  "fn": "browser_engine_backup_fetch_display_list",
+  "fn_id": 3520651408,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

@@ -1,0 +1,9 @@
+{
+  "args": [],
+  "case": "1",
+  "fn": "browser_engine_online_edit_del_all_save_task",
+  "fn_id": 2067304083,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

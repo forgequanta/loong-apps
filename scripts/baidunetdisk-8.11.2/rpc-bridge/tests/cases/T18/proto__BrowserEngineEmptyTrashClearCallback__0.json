@@ -1,0 +1,25 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "i64",
+      "value": 0
+    },
+    {
+      "kind": "value",
+      "type": "u32",
+      "value": 1
+    },
+    {
+      "kind": "value",
+      "type": "i32",
+      "value": 2147483647
+    }
+  ],
+  "case": "0",
+  "generator": "tools/gen_cases.py",
+  "kind": "callback_proto",
+  "proto": 1284238334,
+  "proto_name": "BrowserEngineEmptyTrashClearCallback",
+  "schema": 1
+}

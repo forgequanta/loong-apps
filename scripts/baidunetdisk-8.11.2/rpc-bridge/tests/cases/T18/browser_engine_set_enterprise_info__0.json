@@ -1,0 +1,15 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": ""
+    }
+  ],
+  "case": "0",
+  "fn": "browser_engine_set_enterprise_info",
+  "fn_id": 115451782,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

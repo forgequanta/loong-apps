@@ -1,0 +1,15 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": ""
+    }
+  ],
+  "case": "0",
+  "generator": "tools/gen_cases.py",
+  "kind": "callback_proto",
+  "proto": 3439511380,
+  "proto_name": "BrowserEngineRemoteTaskEndCallback",
+  "schema": 1
+}

@@ -1,0 +1,37 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "中文-UTF-8-测试/路径"
+    },
+    {
+      "kind": "value",
+      "type": "bool",
+      "value": false
+    },
+    {
+      "init": -1234567890123,
+      "kind": "inout",
+      "type": "i64"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 3863809070,
+      "proto_name": "BrowserEngineTrashDuplicateProgressCallback"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 3884694104,
+      "proto_name": "BrowserEngineTrashDuplicateEndCallback"
+    }
+  ],
+  "case": "1",
+  "fn": "browser_engine_trash_scan_duplicate",
+  "fn_id": 1592635599,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

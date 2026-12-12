@@ -1,0 +1,15 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "/tmp/目录 with space?x=1&y=%20&z=😀"
+    }
+  ],
+  "case": "2",
+  "fn": "browser_engine_open_cloud_mirror_path",
+  "fn_id": 709256249,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

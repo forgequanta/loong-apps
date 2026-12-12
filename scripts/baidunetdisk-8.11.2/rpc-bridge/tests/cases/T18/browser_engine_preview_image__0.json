@@ -1,0 +1,20 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": ""
+    },
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "a"
+    }
+  ],
+  "case": "0",
+  "fn": "browser_engine_preview_image",
+  "fn_id": 1577446175,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

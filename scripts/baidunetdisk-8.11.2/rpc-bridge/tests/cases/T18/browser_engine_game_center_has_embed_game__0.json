@@ -1,0 +1,15 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": ""
+    }
+  ],
+  "case": "0",
+  "fn": "browser_engine_game_center_has_embed_game",
+  "fn_id": 159152901,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

@@ -1,0 +1,9 @@
+{
+  "args": [],
+  "case": "0",
+  "fn": "browser_engine_clear_login_state",
+  "fn_id": 3542031640,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

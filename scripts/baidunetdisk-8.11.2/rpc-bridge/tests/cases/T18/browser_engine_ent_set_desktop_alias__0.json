@@ -1,0 +1,15 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "bool",
+      "value": false
+    }
+  ],
+  "case": "0",
+  "fn": "browser_engine_ent_set_desktop_alias",
+  "fn_id": 59221455,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

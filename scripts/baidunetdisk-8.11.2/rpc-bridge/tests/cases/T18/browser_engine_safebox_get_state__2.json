@@ -1,0 +1,25 @@
+{
+  "args": [
+    {
+      "init": false,
+      "kind": "inout",
+      "type": "bool"
+    },
+    {
+      "init": true,
+      "kind": "inout",
+      "type": "bool"
+    },
+    {
+      "init": false,
+      "kind": "inout",
+      "type": "bool"
+    }
+  ],
+  "case": "2",
+  "fn": "browser_engine_safebox_get_state",
+  "fn_id": 1631495418,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

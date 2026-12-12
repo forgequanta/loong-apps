@@ -1,0 +1,9 @@
+{
+  "args": [],
+  "case": "0",
+  "generator": "tools/gen_cases.py",
+  "kind": "callback_proto",
+  "proto": 1993017704,
+  "proto_name": "browserEngineAiCollectClipboardCallback",
+  "schema": 1
+}

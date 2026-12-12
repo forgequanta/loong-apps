@@ -1,0 +1,21 @@
+{
+  "args": [
+    {
+      "init": -9223372036854775808,
+      "kind": "inout",
+      "type": "i64"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 3098862813,
+      "proto_name": "browserEngineVideowallHomepageGroupedCallback"
+    }
+  ],
+  "case": "1",
+  "fn": "browser_engine_videowall_homepage_grouped",
+  "fn_id": 3011566778,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

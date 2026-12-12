@@ -1,0 +1,20 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": ""
+    },
+    {
+      "init": true,
+      "kind": "inout",
+      "type": "bool"
+    }
+  ],
+  "case": "0",
+  "fn": "browser_engine_is_valid_share_link",
+  "fn_id": 3985187059,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

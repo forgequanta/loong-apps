@@ -1,0 +1,25 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "/tmp/目录 with space?x=1&y=%20&z=😀"
+    },
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "😀𠀀 ümlaut"
+    },
+    {
+      "kind": "value",
+      "type": "string",
+      "value": ""
+    }
+  ],
+  "case": "2",
+  "fn": "browser_engine_create_folder_desktop_shortcut",
+  "fn_id": 3088924058,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

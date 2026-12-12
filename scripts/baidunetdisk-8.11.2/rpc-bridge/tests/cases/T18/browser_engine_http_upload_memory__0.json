@@ -1,0 +1,36 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": ""
+    },
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "a"
+    },
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "hello world"
+    },
+    {
+      "init": -2147483648,
+      "kind": "inout",
+      "type": "i32"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 256166142,
+      "proto_name": "browserEngineHttpRequestCompleteCallback"
+    }
+  ],
+  "case": "0",
+  "fn": "browser_engine_http_upload_memory",
+  "fn_id": 334670429,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

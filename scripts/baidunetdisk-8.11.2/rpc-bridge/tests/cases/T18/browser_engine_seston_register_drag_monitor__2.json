@@ -1,0 +1,23 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "i64",
+      "value": 0
+    },
+    {
+      "kind": "ptr",
+      "value": null
+    },
+    {
+      "kind": "ptr",
+      "value": null
+    }
+  ],
+  "case": "2",
+  "fn": "browser_engine_seston_register_drag_monitor",
+  "fn_id": 2928579975,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

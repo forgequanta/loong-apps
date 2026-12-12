@@ -1,0 +1,23 @@
+{
+  "args": [
+    {
+      "init": -9223372036854775808,
+      "kind": "inout",
+      "type": "i64"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 3680130502,
+      "proto_name": "browserEngineOcrSearchApplyCallback"
+    }
+  ],
+  "callback_arg": 1,
+  "case": "cb1",
+  "fn": "browser_engine_ocr_search_apply",
+  "fn_id": 1553217089,
+  "focus": "callback",
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

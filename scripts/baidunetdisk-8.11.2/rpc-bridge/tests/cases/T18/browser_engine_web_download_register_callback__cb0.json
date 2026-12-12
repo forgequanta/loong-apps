@@ -1,0 +1,18 @@
+{
+  "args": [
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 1242741402,
+      "proto_name": "browserEngineWebDownloadCallback"
+    }
+  ],
+  "callback_arg": 0,
+  "case": "cb0",
+  "fn": "browser_engine_web_download_register_callback",
+  "fn_id": 1473750926,
+  "focus": "callback",
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

@@ -1,0 +1,25 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "a"
+    },
+    {
+      "init": 42,
+      "kind": "inout",
+      "type": "i32"
+    },
+    {
+      "init": -1234567890123,
+      "kind": "inout",
+      "type": "i64"
+    }
+  ],
+  "case": "3",
+  "fn": "browser_engine_start_drag_download",
+  "fn_id": 3811796753,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

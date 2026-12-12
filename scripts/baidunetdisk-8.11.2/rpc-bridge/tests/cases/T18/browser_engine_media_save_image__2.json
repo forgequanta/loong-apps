@@ -1,0 +1,20 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "i32",
+      "value": 0
+    },
+    {
+      "kind": "value",
+      "type": "i32",
+      "value": -1
+    }
+  ],
+  "case": "2",
+  "fn": "browser_engine_media_save_image",
+  "fn_id": 2237083325,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

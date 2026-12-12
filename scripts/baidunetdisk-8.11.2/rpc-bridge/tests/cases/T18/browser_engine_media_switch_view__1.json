@@ -1,0 +1,15 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "i32",
+      "value": -2147483648
+    }
+  ],
+  "case": "1",
+  "fn": "browser_engine_media_switch_view",
+  "fn_id": 2953393770,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

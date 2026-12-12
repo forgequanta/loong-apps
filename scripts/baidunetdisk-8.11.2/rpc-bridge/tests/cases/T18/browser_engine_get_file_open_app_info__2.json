@@ -1,0 +1,20 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "/tmp/目录 with space?x=1&y=%20&z=😀"
+    },
+    {
+      "init": -1,
+      "kind": "inout",
+      "type": "i32"
+    }
+  ],
+  "case": "2",
+  "fn": "browser_engine_get_file_open_app_info",
+  "fn_id": 173541822,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

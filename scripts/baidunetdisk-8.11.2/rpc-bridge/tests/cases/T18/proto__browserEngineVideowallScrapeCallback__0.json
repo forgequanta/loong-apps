@@ -1,0 +1,15 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "i32",
+      "value": 0
+    }
+  ],
+  "case": "0",
+  "generator": "tools/gen_cases.py",
+  "kind": "callback_proto",
+  "proto": 486914863,
+  "proto_name": "browserEngineVideowallScrapeCallback",
+  "schema": 1
+}

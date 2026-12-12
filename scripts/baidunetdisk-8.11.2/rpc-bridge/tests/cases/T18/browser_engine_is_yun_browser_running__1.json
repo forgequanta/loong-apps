@@ -1,0 +1,9 @@
+{
+  "args": [],
+  "case": "1",
+  "fn": "browser_engine_is_yun_browser_running",
+  "fn_id": 387780743,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

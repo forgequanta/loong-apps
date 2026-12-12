@@ -1,0 +1,31 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "u32",
+      "value": 1
+    },
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "😀𠀀 ümlaut"
+    },
+    {
+      "init": 9223372036854775807,
+      "kind": "inout",
+      "type": "i64"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 824893967,
+      "proto_name": "browserEngineSharelinkCallback"
+    }
+  ],
+  "case": "2",
+  "fn": "browser_engine_sharelink_report_bad",
+  "fn_id": 3776357393,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

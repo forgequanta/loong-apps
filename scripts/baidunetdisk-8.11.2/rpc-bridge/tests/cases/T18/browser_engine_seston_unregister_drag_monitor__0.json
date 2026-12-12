@@ -1,0 +1,9 @@
+{
+  "args": [],
+  "case": "0",
+  "fn": "browser_engine_seston_unregister_drag_monitor",
+  "fn_id": 2216721602,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

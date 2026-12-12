@@ -1,0 +1,26 @@
+{
+  "args": [
+    {
+      "init": -9223372036854775808,
+      "kind": "inout",
+      "type": "i64"
+    },
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "hello world"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 2505920176,
+      "proto_name": "browser_engine_open_aipic_callback"
+    }
+  ],
+  "case": "3",
+  "fn": "browser_engine_open_aipic_with_param",
+  "fn_id": 2935036113,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

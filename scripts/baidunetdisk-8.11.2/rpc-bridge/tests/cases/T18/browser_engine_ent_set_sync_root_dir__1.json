@@ -1,0 +1,31 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "中文-UTF-8-测试/路径"
+    },
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "nul\u0000inside"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 1996982249,
+      "proto_name": "browserEngineSetEntSyncDirCallback"
+    },
+    {
+      "kind": "value",
+      "type": "bool",
+      "value": false
+    }
+  ],
+  "case": "1",
+  "fn": "browser_engine_ent_set_sync_root_dir",
+  "fn_id": 2032409008,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

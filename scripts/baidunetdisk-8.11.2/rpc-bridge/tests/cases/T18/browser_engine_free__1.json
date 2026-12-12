@@ -1,0 +1,15 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "中文-UTF-8-测试/路径"
+    }
+  ],
+  "case": "1",
+  "fn": "browser_engine_free",
+  "fn_id": 4005080677,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

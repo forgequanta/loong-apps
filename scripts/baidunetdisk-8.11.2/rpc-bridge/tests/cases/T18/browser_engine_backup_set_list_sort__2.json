@@ -1,0 +1,20 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "u32",
+      "value": 1
+    },
+    {
+      "kind": "value",
+      "type": "bool",
+      "value": true
+    }
+  ],
+  "case": "2",
+  "fn": "browser_engine_backup_set_list_sort",
+  "fn_id": 3336477976,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

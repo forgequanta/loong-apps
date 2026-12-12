@@ -1,0 +1,15 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "i32",
+      "value": -2147483648
+    }
+  ],
+  "case": "1",
+  "fn": "browser_engine_call_ipc_logout_with_error_code",
+  "fn_id": 2519497333,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

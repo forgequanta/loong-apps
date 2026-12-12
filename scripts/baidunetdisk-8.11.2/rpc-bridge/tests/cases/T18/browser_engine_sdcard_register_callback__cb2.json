@@ -1,0 +1,36 @@
+{
+  "args": [
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 1337642767,
+      "proto_name": "browser_engine_sdcard_backupdata_generated_callback"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 1951636248,
+      "proto_name": "browser_engine_sdcard_query_dev_info_callback"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 2869914153,
+      "proto_name": "browser_engine_sdcard_check_callback"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 2125055749,
+      "proto_name": "browser_engine_sdcard_removed_callback"
+    }
+  ],
+  "callback_arg": 2,
+  "case": "cb2",
+  "fn": "browser_engine_sdcard_register_callback",
+  "fn_id": 1339254284,
+  "focus": "callback",
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

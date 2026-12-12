@@ -1,0 +1,9 @@
+{
+  "args": [],
+  "case": "0",
+  "generator": "tools/gen_cases.py",
+  "kind": "callback_proto",
+  "proto": 4005943242,
+  "proto_name": "sestonDragCallback",
+  "schema": 1
+}

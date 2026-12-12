@@ -1,0 +1,20 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "i32",
+      "value": -2147483648
+    },
+    {
+      "kind": "value",
+      "type": "i64",
+      "value": 42
+    }
+  ],
+  "case": "1",
+  "fn": "browser_engine_media_seek_to_position",
+  "fn_id": 2999533164,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

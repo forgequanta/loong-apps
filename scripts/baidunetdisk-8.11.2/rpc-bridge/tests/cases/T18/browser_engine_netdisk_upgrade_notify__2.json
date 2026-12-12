@@ -1,0 +1,9 @@
+{
+  "args": [],
+  "case": "2",
+  "fn": "browser_engine_netdisk_upgrade_notify",
+  "fn_id": 3275428336,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

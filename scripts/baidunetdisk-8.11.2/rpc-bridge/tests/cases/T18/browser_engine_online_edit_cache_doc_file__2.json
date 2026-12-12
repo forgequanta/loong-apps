@@ -1,0 +1,15 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "/tmp/目录 with space?x=1&y=%20&z=😀"
+    }
+  ],
+  "case": "2",
+  "fn": "browser_engine_online_edit_cache_doc_file",
+  "fn_id": 1694162800,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

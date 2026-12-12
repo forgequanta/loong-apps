@@ -1,0 +1,30 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "i64",
+      "value": 0
+    },
+    {
+      "kind": "value",
+      "type": "i64",
+      "value": -1
+    },
+    {
+      "kind": "value",
+      "type": "i64",
+      "value": 9223372036854775807
+    },
+    {
+      "kind": "value",
+      "type": "i64",
+      "value": -9223372036854775808
+    }
+  ],
+  "case": "0",
+  "generator": "tools/gen_cases.py",
+  "kind": "callback_proto",
+  "proto": 2547744155,
+  "proto_name": "browserEngineSetDownloadTrafficPackageCallback",
+  "schema": 1
+}

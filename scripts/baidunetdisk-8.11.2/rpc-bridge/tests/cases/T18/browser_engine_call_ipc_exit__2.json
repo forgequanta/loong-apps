@@ -1,0 +1,9 @@
+{
+  "args": [],
+  "case": "2",
+  "fn": "browser_engine_call_ipc_exit",
+  "fn_id": 1684744547,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

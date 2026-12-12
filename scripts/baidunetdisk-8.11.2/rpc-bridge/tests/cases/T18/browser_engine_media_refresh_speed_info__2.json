@@ -1,0 +1,15 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "i32",
+      "value": 0
+    }
+  ],
+  "case": "2",
+  "fn": "browser_engine_media_refresh_speed_info",
+  "fn_id": 2060594910,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

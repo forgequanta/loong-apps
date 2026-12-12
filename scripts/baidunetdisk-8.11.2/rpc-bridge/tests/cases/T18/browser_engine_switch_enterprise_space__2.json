@@ -1,0 +1,15 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "/tmp/目录 with space?x=1&y=%20&z=😀"
+    }
+  ],
+  "case": "2",
+  "fn": "browser_engine_switch_enterprise_space",
+  "fn_id": 2411057990,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

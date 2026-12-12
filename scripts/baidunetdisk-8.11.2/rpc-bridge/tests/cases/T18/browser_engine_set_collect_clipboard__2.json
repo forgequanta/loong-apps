@@ -1,0 +1,21 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "u32",
+      "value": 1
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 1993017704,
+      "proto_name": "browserEngineAiCollectClipboardCallback"
+    }
+  ],
+  "case": "2",
+  "fn": "browser_engine_set_collect_clipboard",
+  "fn_id": 3284800817,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

@@ -1,0 +1,31 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": ""
+    },
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "a"
+    },
+    {
+      "init": 2147483647,
+      "kind": "inout",
+      "type": "i32"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 2035015726,
+      "proto_name": "browserEngineGetHttpFileInfoCallback"
+    }
+  ],
+  "case": "0",
+  "fn": "browser_engine_get_http_download_file_info",
+  "fn_id": 2799434099,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

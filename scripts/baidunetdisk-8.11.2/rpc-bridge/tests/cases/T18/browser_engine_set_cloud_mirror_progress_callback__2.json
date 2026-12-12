@@ -1,0 +1,16 @@
+{
+  "args": [
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 566469491,
+      "proto_name": "browserEngineSetCloudMirrorProgressCallback"
+    }
+  ],
+  "case": "2",
+  "fn": "browser_engine_set_cloud_mirror_progress_callback",
+  "fn_id": 2085595703,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

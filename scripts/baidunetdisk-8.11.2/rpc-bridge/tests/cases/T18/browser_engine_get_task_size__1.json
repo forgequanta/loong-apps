@@ -1,0 +1,45 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "中文-UTF-8-测试/路径"
+    },
+    {
+      "kind": "value",
+      "type": "bool",
+      "value": false
+    },
+    {
+      "kind": "value",
+      "type": "u32",
+      "value": 0
+    },
+    {
+      "init": 0,
+      "kind": "inout",
+      "type": "i64"
+    },
+    {
+      "init": -1,
+      "kind": "inout",
+      "type": "i64"
+    },
+    {
+      "init": 9223372036854775807,
+      "kind": "inout",
+      "type": "i64"
+    },
+    {
+      "init": -9223372036854775808,
+      "kind": "inout",
+      "type": "i64"
+    }
+  ],
+  "case": "1",
+  "fn": "browser_engine_get_task_size",
+  "fn_id": 2773383609,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

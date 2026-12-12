@@ -1,0 +1,31 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "u32",
+      "value": 1234567890
+    },
+    {
+      "kind": "value",
+      "type": "u32",
+      "value": 0
+    },
+    {
+      "init": -1234567890123,
+      "kind": "inout",
+      "type": "i64"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 3112888037,
+      "proto_name": "BrowserEngineTrashFetchVideoCallback"
+    }
+  ],
+  "case": "3",
+  "fn": "browser_engine_trash_fetch_trash",
+  "fn_id": 2797111833,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

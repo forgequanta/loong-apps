@@ -1,0 +1,25 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": ""
+    },
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "a"
+    },
+    {
+      "kind": "value",
+      "type": "bool",
+      "value": false
+    }
+  ],
+  "case": "0",
+  "fn": "browser_engine_web_download_fetch_squence",
+  "fn_id": 3839434648,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

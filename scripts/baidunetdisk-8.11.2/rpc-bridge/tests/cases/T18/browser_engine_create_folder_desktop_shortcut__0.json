@@ -1,0 +1,25 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": ""
+    },
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "a"
+    },
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "hello world"
+    }
+  ],
+  "case": "0",
+  "fn": "browser_engine_create_folder_desktop_shortcut",
+  "fn_id": 3088924058,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

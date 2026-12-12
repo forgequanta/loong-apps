@@ -1,0 +1,26 @@
+{
+  "args": [
+    {
+      "init": 0,
+      "kind": "inout",
+      "type": "i64"
+    },
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "😀𠀀 ümlaut"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 3723992907,
+      "proto_name": "playerPreviewThumbnailCallback"
+    }
+  ],
+  "case": "2",
+  "fn": "browser_engine_media_get_preview_thumbnail_by_path",
+  "fn_id": 3666227756,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

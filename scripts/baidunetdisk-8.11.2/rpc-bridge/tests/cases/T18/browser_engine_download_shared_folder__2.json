@@ -1,0 +1,36 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "i64",
+      "value": 0
+    },
+    {
+      "kind": "value",
+      "type": "i64",
+      "value": -1
+    },
+    {
+      "kind": "value",
+      "type": "string",
+      "value": ""
+    },
+    {
+      "init": -9223372036854775808,
+      "kind": "inout",
+      "type": "i64"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 2436473299,
+      "proto_name": "browserEngineDownloadSharedFolderCallback"
+    }
+  ],
+  "case": "2",
+  "fn": "browser_engine_download_shared_folder",
+  "fn_id": 3131853698,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

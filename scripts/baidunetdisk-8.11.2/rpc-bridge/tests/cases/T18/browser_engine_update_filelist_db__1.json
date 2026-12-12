@@ -1,0 +1,20 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "bool",
+      "value": true
+    },
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "nul\u0000inside"
+    }
+  ],
+  "case": "1",
+  "fn": "browser_engine_update_filelist_db",
+  "fn_id": 2686617032,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

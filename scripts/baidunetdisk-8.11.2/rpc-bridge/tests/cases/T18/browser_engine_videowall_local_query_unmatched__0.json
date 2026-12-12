@@ -1,0 +1,26 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": ""
+    },
+    {
+      "init": -1,
+      "kind": "inout",
+      "type": "i64"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 885578041,
+      "proto_name": "browserEngineVideowallCollectCallback"
+    }
+  ],
+  "case": "0",
+  "fn": "browser_engine_videowall_local_query_unmatched",
+  "fn_id": 1395123579,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

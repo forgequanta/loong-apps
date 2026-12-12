@@ -1,0 +1,15 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "i64",
+      "value": -9223372036854775808
+    }
+  ],
+  "case": "3",
+  "fn": "browser_engine_end_drag_download",
+  "fn_id": 3917353376,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

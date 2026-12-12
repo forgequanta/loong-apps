@@ -1,0 +1,23 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "/tmp/目录 with space?x=1&y=%20&z=😀"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 3931922513,
+      "proto_name": "browserEngineScreenGuardCallback"
+    }
+  ],
+  "callback_arg": 1,
+  "case": "cb1",
+  "fn": "browser_engine_screen_guard_start_monitor",
+  "fn_id": 1912874055,
+  "focus": "callback",
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

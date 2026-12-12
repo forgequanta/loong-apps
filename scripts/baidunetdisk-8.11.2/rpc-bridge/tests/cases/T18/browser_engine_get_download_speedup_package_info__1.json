@@ -1,0 +1,30 @@
+{
+  "args": [
+    {
+      "init": -9223372036854775808,
+      "kind": "inout",
+      "type": "i64"
+    },
+    {
+      "init": 42,
+      "kind": "inout",
+      "type": "i64"
+    },
+    {
+      "init": -1234567890123,
+      "kind": "inout",
+      "type": "i64"
+    },
+    {
+      "init": 0,
+      "kind": "inout",
+      "type": "i64"
+    }
+  ],
+  "case": "1",
+  "fn": "browser_engine_get_download_speedup_package_info",
+  "fn_id": 1159741365,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

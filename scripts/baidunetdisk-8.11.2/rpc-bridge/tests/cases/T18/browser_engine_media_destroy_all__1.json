@@ -1,0 +1,9 @@
+{
+  "args": [],
+  "case": "1",
+  "fn": "browser_engine_media_destroy_all",
+  "fn_id": 1247983136,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

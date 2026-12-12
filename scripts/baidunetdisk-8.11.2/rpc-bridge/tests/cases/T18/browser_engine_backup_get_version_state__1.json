@@ -1,0 +1,15 @@
+{
+  "args": [
+    {
+      "init": true,
+      "kind": "inout",
+      "type": "bool"
+    }
+  ],
+  "case": "1",
+  "fn": "browser_engine_backup_get_version_state",
+  "fn_id": 3504148167,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

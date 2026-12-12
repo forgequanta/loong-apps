@@ -1,0 +1,25 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "i32",
+      "value": 0
+    },
+    {
+      "kind": "value",
+      "type": "u32",
+      "value": 4294967295
+    },
+    {
+      "kind": "value",
+      "type": "string",
+      "value": ""
+    }
+  ],
+  "case": "2",
+  "fn": "browser_engine_media_change_subtitle",
+  "fn_id": 3138866311,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

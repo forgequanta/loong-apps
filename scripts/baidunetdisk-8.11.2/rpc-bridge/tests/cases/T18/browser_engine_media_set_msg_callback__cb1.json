@@ -1,0 +1,23 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "i32",
+      "value": 0
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 822746852,
+      "proto_name": "browserEnginePlayerMessageCallback"
+    }
+  ],
+  "callback_arg": 1,
+  "case": "cb1",
+  "fn": "browser_engine_media_set_msg_callback",
+  "fn_id": 3509231150,
+  "focus": "callback",
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

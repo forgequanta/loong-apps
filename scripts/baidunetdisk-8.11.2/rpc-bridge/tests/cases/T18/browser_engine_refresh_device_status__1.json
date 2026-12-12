@@ -1,0 +1,9 @@
+{
+  "args": [],
+  "case": "1",
+  "fn": "browser_engine_refresh_device_status",
+  "fn_id": 56849264,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

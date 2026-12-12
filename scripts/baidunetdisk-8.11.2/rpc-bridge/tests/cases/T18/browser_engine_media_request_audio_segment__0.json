@@ -1,0 +1,20 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "i32",
+      "value": 0
+    },
+    {
+      "kind": "value",
+      "type": "i32",
+      "value": -1
+    }
+  ],
+  "case": "0",
+  "fn": "browser_engine_media_request_audio_segment",
+  "fn_id": 212145280,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

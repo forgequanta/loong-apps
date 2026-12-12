@@ -1,0 +1,26 @@
+{
+  "args": [
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 1710688601,
+      "proto_name": "BrowserEngineDeleteRemoteAllTaskCallback"
+    },
+    {
+      "kind": "value",
+      "type": "bool",
+      "value": true
+    },
+    {
+      "init": 9223372036854775807,
+      "kind": "inout",
+      "type": "i64"
+    }
+  ],
+  "case": "0",
+  "fn": "browser_engine_delete_all_remote_task",
+  "fn_id": 231869937,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

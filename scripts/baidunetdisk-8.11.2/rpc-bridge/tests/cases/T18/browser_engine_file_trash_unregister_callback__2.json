@@ -1,0 +1,9 @@
+{
+  "args": [],
+  "case": "2",
+  "fn": "browser_engine_file_trash_unregister_callback",
+  "fn_id": 374943327,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

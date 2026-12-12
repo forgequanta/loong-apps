@@ -1,0 +1,21 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": ""
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 3616699383,
+      "proto_name": "browserEngineAsrRecognitionCallback"
+    }
+  ],
+  "case": "0",
+  "fn": "browser_engine_asr_start_recognition",
+  "fn_id": 651899680,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

@@ -1,0 +1,15 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "i64",
+      "value": -9223372036854775808
+    }
+  ],
+  "case": "1",
+  "fn": "browser_engine_audio_trans_unregister_callback",
+  "fn_id": 1035529073,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

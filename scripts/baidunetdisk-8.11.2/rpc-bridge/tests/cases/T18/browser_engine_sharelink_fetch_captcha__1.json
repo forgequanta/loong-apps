@@ -1,0 +1,21 @@
+{
+  "args": [
+    {
+      "init": -9223372036854775808,
+      "kind": "inout",
+      "type": "i64"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 824893967,
+      "proto_name": "browserEngineSharelinkCallback"
+    }
+  ],
+  "case": "1",
+  "fn": "browser_engine_sharelink_fetch_captcha",
+  "fn_id": 2950617484,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

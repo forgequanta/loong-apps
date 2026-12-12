@@ -1,0 +1,26 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": ""
+    },
+    {
+      "init": -1,
+      "kind": "inout",
+      "type": "i64"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 2304674480,
+      "proto_name": "browserEngineSafeboxActiveCallback"
+    }
+  ],
+  "case": "0",
+  "fn": "browser_engine_safebox_active",
+  "fn_id": 2143076810,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

@@ -1,0 +1,9 @@
+{
+  "args": [],
+  "case": "0",
+  "fn": "browser_engine_start_sync",
+  "fn_id": 2192287221,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

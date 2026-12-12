@@ -1,0 +1,15 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "i64",
+      "value": -9223372036854775808
+    }
+  ],
+  "case": "1",
+  "fn": "browser_engine_trash_cancel_scan",
+  "fn_id": 2921203114,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

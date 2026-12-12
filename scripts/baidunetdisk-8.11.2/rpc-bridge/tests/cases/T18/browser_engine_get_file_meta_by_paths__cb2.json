@@ -1,0 +1,28 @@
+{
+  "args": [
+    {
+      "init": -9223372036854775808,
+      "kind": "inout",
+      "type": "i64"
+    },
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "hello world"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 177858975,
+      "proto_name": "browserEngineGetFileMetasByPathsCallback"
+    }
+  ],
+  "callback_arg": 2,
+  "case": "cb2",
+  "fn": "browser_engine_get_file_meta_by_paths",
+  "fn_id": 3103856103,
+  "focus": "callback",
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

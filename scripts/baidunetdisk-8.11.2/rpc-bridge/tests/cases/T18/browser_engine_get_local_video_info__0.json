@@ -1,0 +1,26 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": ""
+    },
+    {
+      "kind": "value",
+      "type": "u32",
+      "value": 1
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 2077379508,
+      "proto_name": "browserEngineLocalVideoInfoCallback"
+    }
+  ],
+  "case": "0",
+  "fn": "browser_engine_get_local_video_info",
+  "fn_id": 1161246578,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

@@ -1,0 +1,661 @@
+#!/usr/bin/env python3
+"""rpcprobe -- direct-x86 vs RPC-bridge equivalence checker (T18).
+
+Subcommands
+-----------
+  check --fn NAME --case FILE [--lib mock|real] [--out DIR]
+  suite --cases DIR [--lib mock|real] [--out DIR] [--fast N]
+  trace --fn NAME --case FILE [--lib mock|real] [--out DIR]
+  gen-cases --out DIR [--check]
+  selftest [--out DIR]
+
+Exit codes: 0 equivalent / ok, 1 mismatch, 2 tool or environment error.
+
+Isolation: every run gets a unique temporary HOME/XDG/socket directory under
+$TMPDIR (default /tmp/opencode), starts and stops its own be-server through
+the proxy lifecycle, never starts Electron, never needs DISPLAY, and never
+writes /opt or the real HOME.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+API = ROOT / "common" / "api.json"
+TOOLS = ROOT / "tools"
+sys.path.insert(0, str(TOOLS))
+import compare_trace  # noqa: E402
+
+DEFAULT_FULL = ROOT / "build" / "T18-full"
+DEFAULT_OUT = ROOT / "build" / "T18" / "rpcprobe"
+MOCK_LIB = ROOT / "tests" / "mock" / "build" / "libmockabi.so"
+MOCK_BUILD = ROOT / "tests" / "mock" / "mock_abi_build.sh"
+
+# Pure/stateless functions that run without login.  Used automatically with
+# --lib real; the mock suite runs the full matrix.
+REAL_SAFE_FUNCS = {
+    "browser_engine_get_version",
+    "browser_engine_get_param_by_id",
+    "browser_engine_encrypt",
+    "browser_engine_decrypt",
+    "browser_engine_get_cmdline",
+}
+
+
+def eprint(*a) -> None:
+    print(*a, file=sys.stderr)
+
+
+def tool_error(msg: str) -> "NoReturn":
+    eprint(f"rpcprobe: {msg}")
+    raise SystemExit(2)
+
+
+def load_api() -> dict:
+    return json.loads(API.read_text(encoding="utf-8"))
+
+
+def ensure_dir(p: Path) -> Path:
+    p.mkdir(parents=True, exist_ok=True)
+    return p
+
+
+def ensure_full(full: Path) -> None:
+    for name in ("libbrowserengine-proxy.so", "be-server"):
+        if not (full / name).is_file():
+            tool_error(
+                f"missing {full / name}; run "
+                f"./build.sh --full --out {full.relative_to(ROOT)}"
+            )
+
+
+def ensure_mock() -> Path:
+    if not MOCK_LIB.is_file():
+        eprint("rpcprobe: building tests/mock/build/libmockabi.so")
+        r = subprocess.run(["bash", str(MOCK_BUILD)], cwd=ROOT)
+        if r.returncode != 0:
+            tool_error("mock ABI build failed")
+    return MOCK_LIB
+
+
+def find_real_lib() -> Path:
+    env = os.environ.get("BE_REAL_LIB")
+    candidates = []
+    if env:
+        candidates.append(Path(env))
+    app = os.environ.get("BE_APP_DIR")
+    if app:
+        candidates.append(Path(app) / "libbrowserengine.so")
+        candidates.append(Path(app) / "libbrowserengine-x86_64.so")
+    candidates.append(Path("/opt/baidunetdisk/libbrowserengine.so"))
+    for p in candidates:
+        if p.is_file():
+            return p
+    tool_error(
+        "real library not found; set BE_REAL_LIB or BE_APP_DIR "
+        "(expected <app>/libbrowserengine.so)"
+    )
+
+
+# ---------------------------------------------------------------------------
+# case selection
+# ---------------------------------------------------------------------------
+
+def load_cases(cases_dir: Path) -> list[tuple[str, dict]]:
+    out = []
+    for p in sorted(cases_dir.glob("*.json")):
+        obj = json.loads(p.read_text(encoding="utf-8"))
+        if obj.get("kind") != "function":
+            continue
+        out.append((p.stem, obj))
+    return out
+
+
+def select_cases(cases_dir: Path, only: set[str] | None = None,
+                 exclude_cases: set[str] | None = None,
+                 fast: int | None = None) -> list[tuple[str, dict]]:
+    cases = load_cases(cases_dir)
+    exclude_cases = exclude_cases or set()
+    selected: list[tuple[str, dict]] = []
+    seen_global_init = False
+    for stem, obj in cases:
+        if stem in exclude_cases:
+            continue
+        if only is not None and obj["fn"] not in only:
+            continue
+        # browser_engine_global_init is one-shot on the server: only the first
+        # (client-callback owning) case can be compared.  Keep one.
+        if obj["fn"] == "browser_engine_global_init":
+            if seen_global_init:
+                continue
+            seen_global_init = True
+        selected.append((stem, obj))
+    selected.sort(key=lambda x: x[0])
+    # Make global_init the very first request so the server installs the
+    # client's callback closures (BE_SERVER_FLAGS=no-auto-init).
+    first = [x for x in selected if x[1]["fn"] == "browser_engine_global_init"]
+    rest = [x for x in selected if x[1]["fn"] != "browser_engine_global_init"]
+    selected = first + rest
+    if fast is not None and fast > 0 and len(selected) > fast:
+        head = selected[:1] if first else []
+        rest = [x for x in selected if x not in head]
+        selected = head + rest[: max(0, fast - len(head))]
+    return selected
+
+
+def write_manifest(selected: list[tuple[str, dict]], out: Path) -> Path:
+    items = []
+    for seq, (stem, case) in enumerate(selected):
+        items.append({"seq": seq, "stem": stem, "case": case})
+    path = out / "manifest.json"
+    path.write_text(json.dumps({"cases": items}, ensure_ascii=True), encoding="utf-8")
+    return path
+
+
+def coverage(selected: list[tuple[str, dict]], api: dict) -> dict:
+    funcs = {c["fn"] for _, c in selected}
+    protos = set()
+    for _, c in selected:
+        for a in c["args"]:
+            if a["kind"] == "callback":
+                protos.add(a["proto"])
+    all_protos = {p["proto_id"] for p in api["protos"]}
+    unbound = sorted(all_protos - protos)
+    proto_names = {p["proto_id"]: p["name"] for p in api["protos"]}
+    return {
+        "functions_declared": len(api["funcs"]),
+        "functions_selected": len(funcs),
+        "protos_declared": len(api["protos"]),
+        "protos_exercised": len(protos),
+        "protos_unbound": unbound,
+        "protos_unbound_names": [proto_names[p] for p in unbound],
+    }
+
+
+# ---------------------------------------------------------------------------
+# build / run harnesses
+# ---------------------------------------------------------------------------
+
+def build_direct_harness(selected: list[tuple[str, dict]], out: Path) -> Path:
+    sel_dir = out / "selected_cases"
+    if sel_dir.exists():
+        shutil.rmtree(sel_dir)
+    sel_dir.mkdir(parents=True)
+    # The caller stores the original directory next to this output dir.
+    src_dir = Path((out / "cases_dir.txt").read_text(encoding="utf-8").strip())
+    for stem, _ in selected:
+        src = src_dir / f"{stem}.json"
+        dst = sel_dir / f"{stem}.json"
+        try:
+            dst.symlink_to(src)
+        except OSError:
+            shutil.copyfile(src, dst)
+
+    c_path = out / "direct_harness.c"
+    bin_path = out / "direct_harness"
+    hash_path = out / "direct_harness.sha256"
+    cmd = [
+        sys.executable, str(TOOLS / "rpcprobe" / "gen_direct_harness.py"),
+        "--cases", str(sel_dir), "--out", str(c_path),
+        "--first-fn", "browser_engine_global_init",
+    ]
+    r = subprocess.run(cmd, cwd=ROOT, text=True, capture_output=True)
+    if r.returncode != 0:
+        tool_error(f"direct harness generation failed:\n{r.stdout}\n{r.stderr}")
+    digest = hashlib.sha256(c_path.read_bytes()).hexdigest()
+    if bin_path.is_file() and hash_path.is_file() and \
+            hash_path.read_text().strip() == digest:
+        return bin_path
+    cmd = [
+        "zig", "cc", "-target", "x86_64-linux-gnu.2.28", "-O1",
+        "-Wno-unused-function", "-Wno-unused-parameter",
+        "-o", str(bin_path), str(c_path), "-ldl",
+    ]
+    r = subprocess.run(cmd, cwd=ROOT, text=True, capture_output=True)
+    if r.returncode != 0:
+        tool_error(f"direct harness compile failed:\n{r.stdout}\n{r.stderr}")
+    hash_path.write_text(digest, encoding="utf-8")
+    return bin_path
+
+
+def base_env(tmp: Path, full: Path, lib: Path, real: bool) -> dict:
+    home = tmp / "home"
+    run = tmp / "run"
+    for d in (home, run, home / ".config", home / ".cache",
+              home / ".local" / "share"):
+        d.mkdir(parents=True, exist_ok=True)
+    env = {
+        "PATH": os.environ.get("PATH", "/usr/bin:/bin"),
+        "LANG": os.environ.get("LANG", "C.UTF-8"),
+        "TMPDIR": str(tmp),
+        "HOME": str(home),
+        "XDG_RUNTIME_DIR": str(run),
+        "XDG_CONFIG_HOME": str(home / ".config"),
+        "XDG_CACHE_HOME": str(home / ".cache"),
+        "XDG_DATA_HOME": str(home / ".local" / "share"),
+        "BE_SOCKET_DIR": str(run),
+        "BE_SERVER_PATH": str(full / "be-server"),
+        "BE_LIB_PATH": str(lib),
+        "BE_DEBUG": "0",
+        "BE_TRACE_FILE": str(tmp / "trace_all.jsonl"),
+        "BE_SERVER_FLAGS": "no-auto-init",
+        "BE_LOG_FILE": str(tmp / "server.log"),
+        "BE_ALLOW_PEER_PID_MISMATCH": "1",
+    }
+    if real:
+        app = lib.parent
+        env["BE_APP_DIR"] = str(app)
+        x86 = app / "x86_64"
+        env["BE_X86_LIB_DIR"] = str(x86 if x86.is_dir() else app)
+        parts = []
+        if x86.is_dir():
+            parts.append(str(x86))
+        parts.append(str(app))
+        env["LD_LIBRARY_PATH"] = os.pathsep.join(parts)
+    else:
+        env["BE_APP_DIR"] = str(full)
+    return env
+
+
+def run_direct(bin_path: Path, lib: Path, trace: Path, env: dict) -> None:
+    r = subprocess.run(
+        [str(bin_path), str(lib), str(trace)],
+        cwd=ROOT, text=True, capture_output=True, env=env,
+    )
+    if r.returncode != 0:
+        tool_error(
+            f"direct harness failed (rc={r.returncode}):\n{r.stdout}\n{r.stderr}"
+        )
+
+
+def run_bridge(tmp: Path, out: Path, api: dict, full: Path, lib: Path,
+               real: bool, perturb: str = "") -> dict:
+    manifest = out / "manifest.json"
+    trace = out / "trace_bridge.jsonl"
+    if trace.exists():
+        trace.unlink()
+    combined = tmp / "trace_all.jsonl"
+    if combined.exists():
+        combined.unlink()
+    log = tmp / "server.log"
+    if log.exists():
+        log.unlink()
+    env = base_env(tmp, full, lib, real)
+    cmd = [
+        sys.executable, str(TOOLS / "rpcprobe" / "bridge_harness.py"),
+        "--manifest", str(manifest), "--api", str(API),
+        "--proxy", str(full / "libbrowserengine-proxy.so"),
+        "--out", str(trace),
+    ]
+    if perturb:
+        cmd += ["--perturb", perturb]
+    r = subprocess.run(cmd, cwd=ROOT, text=True, capture_output=True, env=env)
+    if r.returncode != 0:
+        tool_error(
+            f"bridge harness failed (rc={r.returncode}):\n{r.stdout}\n{r.stderr}"
+        )
+    try:
+        stats = json.loads(r.stdout.strip().splitlines()[-1])
+    except Exception:  # noqa: BLE001
+        stats = {"raw": r.stdout}
+    if combined.exists():
+        shutil.copyfile(combined, out / "trace_all.jsonl")
+    return stats
+
+
+def compare(out: Path, api: dict, max_diffs: int = 40) -> dict:
+    direct = compare_trace.load_harness(out / "trace_direct.jsonl")
+    bridge = compare_trace.load_harness(out / "trace_bridge.jsonl")
+    layers: dict[int, dict] = {}
+    notes: list[str] = []
+    combined = out / "trace_all.jsonl"
+    if combined.exists():
+        proxy, server = compare_trace.load_layers(combined, api)
+        layers, notes = compare_trace.correlate(bridge, proxy, server)
+    result = compare_trace.compare_all(bridge, direct, layers, api, max_diffs)
+    result["notes"] = notes
+    result["equivalent"] = not result["diffs"]
+    return result
+
+
+def funcs_with_diffs(diffs: list[dict], direct: dict[int, dict]) -> set[str]:
+    out = set()
+    for d in diffs:
+        seq = d.get("seq")
+        if seq in direct and "call" in direct[seq]:
+            out.add(direct[seq]["call"]["fn"])
+    return out
+
+
+# ---------------------------------------------------------------------------
+# suite
+# ---------------------------------------------------------------------------
+
+def suite_impl(cases_dir: Path, lib_kind: str, out: Path, full: Path,
+               fast: int | None = None, max_diffs: int = 40,
+               perturb: str = "", only: set[str] | None = None,
+               exclude_cases: set[str] | None = None) -> dict:
+    ensure_full(full)
+    ensure_dir(out)
+    # Persist which case directory this output dir was built for.
+    (out / "cases_dir.txt").write_text(str(cases_dir.resolve()), encoding="utf-8")
+    api = load_api()
+    real = lib_kind == "real"
+    lib = find_real_lib() if real else ensure_mock()
+    if real and only is None:
+        only = set(REAL_SAFE_FUNCS)
+    selected = select_cases(cases_dir, only=only, exclude_cases=exclude_cases,
+                            fast=fast)
+    if real:
+        # One conservative case per function: the real library's pre-init
+        # NULL FreeStr results are not worth multiplying across palettes.
+        seen_real = set()
+        selected = [
+            (s, c) for (s, c) in selected
+            if not (c["fn"] in seen_real or seen_real.add(c["fn"]))
+        ]
+    if not selected:
+        tool_error(f"no function cases selected from {cases_dir}")
+    write_manifest(selected, out)
+    cov = coverage(selected, api)
+
+    bin_path = build_direct_harness(selected, out)
+    tmp = Path(tempfile.mkdtemp(prefix="rpcprobe-", dir=os.environ.get("TMPDIR", "/tmp/opencode")))
+    try:
+        env = base_env(tmp, full, lib, real)
+        run_direct(bin_path, lib, out / "trace_direct.jsonl", env)
+        bstats = run_bridge(tmp, out, api, full, lib, real, perturb=perturb)
+        result = compare(out, api, max_diffs)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+    diff_fns = funcs_with_diffs(result["diffs"], compare_trace.load_harness(out / "trace_direct.jsonl"))
+    result.update({
+        "lib": lib_kind,
+        "lib_path": str(lib),
+        "cases_dir": str(cases_dir),
+        "cases": len(selected),
+        "coverage": cov,
+        "bridge_stats": bstats,
+        "functions_equivalent": cov["functions_selected"] - len(diff_fns),
+        "diffs_by_function": sorted(diff_fns),
+        "paths": {
+            "trace_direct": str(out / "trace_direct.jsonl"),
+            "trace_bridge": str(out / "trace_bridge.jsonl"),
+            "trace_all": str(out / "trace_all.jsonl"),
+            "manifest": str(out / "manifest.json"),
+        },
+    })
+    (out / "result.json").write_text(
+        json.dumps(result, indent=2, sort_keys=True), encoding="utf-8"
+    )
+    return result
+
+
+def report(result: dict) -> None:
+    cov = result["coverage"]
+    print(
+        f"rpcprobe: lib={result['lib']} cases={result['cases']} "
+        f"functions={cov['functions_selected']}/{cov['functions_declared']} "
+        f"protos={cov['protos_declared']}/{cov['protos_declared']} declared "
+        f"(end_to_end={cov['protos_exercised']}, "
+        f"ABI-only={len(cov['protos_unbound'])}) "
+        f"callbacks={result.get('bridge_stats', {}).get('callbacks', '?')} "
+        f"diffs={len(result['diffs'])}"
+    )
+    if result["diffs"]:
+        print("first diffs (minimal repro):")
+        for d in result["diffs"][:10]:
+            print(
+                f"  seq={d.get('seq')} case={d.get('case')} fn={d.get('fn')} "
+                f"layer={d.get('layer')} field={d.get('field')}"
+            )
+            print(f"    expected: {json.dumps(d.get('expected'))[:300]}")
+            print(f"    actual:   {json.dumps(d.get('actual'))[:300]}")
+    if result.get("notes"):
+        print("layer notes:")
+        for n in result["notes"][:10]:
+            print(f"  {n}")
+
+
+# ---------------------------------------------------------------------------
+# commands
+# ---------------------------------------------------------------------------
+
+def cmd_check(args) -> int:
+    case_path = Path(args.case)
+    if not case_path.is_file():
+        tool_error(f"case not found: {case_path}")
+    case = json.loads(case_path.read_text(encoding="utf-8"))
+    if case.get("kind") != "function":
+        tool_error("check needs a function case, not callback_proto")
+    if args.fn and case.get("fn") != args.fn:
+        tool_error(f"case is for {case.get('fn')}, not {args.fn}")
+    # Stage a one-case directory.
+    tmp_cases = Path(tempfile.mkdtemp(prefix="rpcprobe-case-",
+                                      dir=os.environ.get("TMPDIR", "/tmp/opencode")))
+    try:
+        shutil.copyfile(case_path, tmp_cases / case_path.name)
+        result = suite_impl(tmp_cases, args.lib, Path(args.out),
+                            Path(args.full), max_diffs=args.max_diffs,
+                            only={case["fn"]})
+    finally:
+        shutil.rmtree(tmp_cases, ignore_errors=True)
+    result["command"] = "check"
+    if args.json:
+        print(json.dumps(result, indent=2, sort_keys=True))
+    else:
+        report(result)
+    return 0 if result["equivalent"] else 1
+
+
+def cmd_suite(args) -> int:
+    result = suite_impl(Path(args.cases), args.lib, Path(args.out),
+                        Path(args.full), fast=args.fast,
+                        max_diffs=args.max_diffs)
+    result["command"] = "suite"
+    if args.json:
+        print(json.dumps(result, indent=2, sort_keys=True))
+    else:
+        report(result)
+    return 0 if result["equivalent"] else 1
+
+
+def cmd_trace(args) -> int:
+    if not args.case and not args.fn:
+        tool_error("trace needs --case and/or --fn")
+    case_path = Path(args.case)
+    case = json.loads(case_path.read_text(encoding="utf-8"))
+    tmp_cases = Path(tempfile.mkdtemp(prefix="rpcprobe-trace-",
+                                      dir=os.environ.get("TMPDIR", "/tmp/opencode")))
+    try:
+        shutil.copyfile(case_path, tmp_cases / case_path.name)
+        result = suite_impl(tmp_cases, args.lib, Path(args.out),
+                            Path(args.full), max_diffs=args.max_diffs,
+                            only={case["fn"]})
+    finally:
+        shutil.rmtree(tmp_cases, ignore_errors=True)
+    result["command"] = "trace"
+    if args.json:
+        print(json.dumps(result, indent=2, sort_keys=True))
+    else:
+        print(f"trace_direct: {result['paths']['trace_direct']}")
+        print(f"trace_bridge: {result['paths']['trace_bridge']}")
+        print(f"trace_all:    {result['paths']['trace_all']}")
+        print(f"diffs:        {len(result['diffs'])}")
+        report(result)
+    return 0 if result["equivalent"] else 1
+
+
+def cmd_gen_cases(args) -> int:
+    cmd = [sys.executable, str(TOOLS / "gen_cases.py")]
+    if args.out:
+        cmd += ["--out", str(args.out)]
+    if args.check:
+        cmd.append("--check")
+    if args.stats:
+        cmd.append("--stats")
+    r = subprocess.run(cmd, cwd=ROOT)
+    return r.returncode
+
+
+def cmd_selftest(args) -> int:
+    out = Path(args.out)
+    ensure_dir(out)
+    api = load_api()
+    full = Path(args.full)
+    ensure_full(full)
+    ensure_mock()
+
+    # Pick a small representative subset: global_init (callback + init),
+    # a string/inout FreeStr call, a string-returning callback, a string
+    # array + multi-page callback, and float edges.
+    names = [
+        "browser_engine_global_init",
+        "browser_engine_get_param_by_id",
+        "browser_engine_media_set_buf_callback",
+        "browser_engine_sharedir_dirsize",
+        "browser_engine_media_set_video_color_adjust",
+        "browser_engine_backup_append_dirs",
+    ]
+    all_cases = select_cases(ROOT / "tests" / "cases" / "T18")
+    subset = [(s, c) for s, c in all_cases if c["fn"] in set(names)]
+    # Keep exactly one global_init and put it first.
+    gi = [x for x in subset if x[1]["fn"] == "browser_engine_global_init"][:1]
+    rest = [x for x in subset if x[1]["fn"] != "browser_engine_global_init"][:8]
+    subset = gi + rest
+
+    sel_dir = out / "selftest_cases"
+    if sel_dir.exists():
+        shutil.rmtree(sel_dir)
+    sel_dir.mkdir(parents=True)
+    for stem, _ in subset:
+        shutil.copyfile(ROOT / "tests" / "cases" / "T18" / f"{stem}.json",
+                        sel_dir / f"{stem}.json")
+
+    # Baseline: must be equivalent.
+    ok = suite_impl(sel_dir, "mock", out / "baseline", full, max_diffs=20)
+    if not ok["equivalent"]:
+        report(ok)
+        eprint("SELFTEST FAILED: baseline comparison is not equivalent")
+        return 1
+
+    # Choose a perturbation that must be detected: corrupt one integer arg of
+    # a case that definitely crosses the wire and has visible inout/ret.
+    target_seq = None
+    target_case = None
+    target_arg = 0
+    target_mode = "string"
+    for seq, (stem, case) in enumerate(
+        select_cases(sel_dir)
+    ):
+        if case["fn"] == "browser_engine_backup_append_dirs" and \
+                case["args"][0]["kind"] == "value" and \
+                case["args"][0]["type"] == "string":
+            target_seq = seq
+            target_case = stem
+            target_arg = 0
+            break
+    if target_seq is None:
+        eprint("SELFTEST FAILED: no suitable perturbation target")
+        return 1
+
+    perturb = f"{target_seq}:{target_arg}:{target_mode}"
+    bad = suite_impl(sel_dir, "mock", out / "perturbed", full,
+                     max_diffs=20, perturb=perturb)
+    if bad["equivalent"] or not bad["diffs"]:
+        eprint("SELFTEST FAILED: intentional perturbation was NOT detected")
+        return 1
+    first = bad["diffs"][0]
+    if not all(k in first for k in ("seq", "field", "expected", "actual")):
+        eprint("SELFTEST FAILED: diff lacks a minimal repro")
+        return 1
+
+    # Restore: must pass again.
+    again = suite_impl(sel_dir, "mock", out / "restored", full, max_diffs=20)
+    if not again["equivalent"]:
+        report(again)
+        eprint("SELFTEST FAILED: restored run is not equivalent")
+        return 1
+
+    summary = {
+        "selftest": "pass",
+        "baseline_cases": ok["cases"],
+        "baseline_diffs": len(ok["diffs"]),
+        "perturbation": perturb,
+        "perturbation_target_case": target_case,
+        "perturbation_diffs": len(bad["diffs"]),
+        "perturbation_first_diff": first,
+        "restored_diffs": len(again["diffs"]),
+    }
+    if args.json:
+        print(json.dumps(summary, indent=2, sort_keys=True))
+    else:
+        print(
+            "rpcprobe selftest: PASS "
+            f"baseline={ok['cases']} cases/0 diffs, "
+            f"perturbed={perturb} -> {len(bad['diffs'])} diffs, "
+            f"restored=0 diffs"
+        )
+        print(
+            "  minimal repro: "
+            f"seq={first.get('seq')} fn={first.get('fn')} "
+            f"field={first.get('field')} "
+            f"expected={json.dumps(first.get('expected'))[:120]} "
+            f"actual={json.dumps(first.get('actual'))[:120]}"
+        )
+    return 0
+
+
+def main(argv: list[str]) -> int:
+    ap = argparse.ArgumentParser(prog="rpcprobe", description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+
+    common = argparse.ArgumentParser(add_help=False)
+    common.add_argument("--lib", choices=["mock", "real"], default="mock")
+    common.add_argument("--out", default=str(DEFAULT_OUT))
+    common.add_argument("--full", default=str(DEFAULT_FULL))
+    common.add_argument("--json", action="store_true")
+    common.add_argument("--max-diffs", type=int, default=40)
+
+    p = sub.add_parser("check", parents=[common])
+    p.add_argument("--fn", required=True)
+    p.add_argument("--case", required=True)
+    p.set_defaults(func=cmd_check)
+
+    p = sub.add_parser("suite", parents=[common])
+    p.add_argument("--cases", required=True)
+    p.add_argument("--fast", type=int, default=None,
+                   help="only the first N selected cases (acceptance uses full)")
+    p.set_defaults(func=cmd_suite)
+
+    p = sub.add_parser("trace", parents=[common])
+    p.add_argument("--fn")
+    p.add_argument("--case", required=True)
+    p.set_defaults(func=cmd_trace)
+
+    p = sub.add_parser("gen-cases")
+    p.add_argument("--out")
+    p.add_argument("--check", action="store_true")
+    p.add_argument("--stats", action="store_true")
+    p.set_defaults(func=cmd_gen_cases)
+
+    p = sub.add_parser("selftest", parents=[common])
+    p.set_defaults(func=cmd_selftest)
+
+    args = ap.parse_args(argv)
+    return args.func(args)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv[1:]))

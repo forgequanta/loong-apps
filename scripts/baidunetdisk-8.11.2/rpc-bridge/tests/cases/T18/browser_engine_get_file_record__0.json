@@ -1,0 +1,31 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "i32",
+      "value": 0
+    },
+    {
+      "kind": "value",
+      "type": "i32",
+      "value": -1
+    },
+    {
+      "init": 9223372036854775807,
+      "kind": "inout",
+      "type": "i64"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 324994623,
+      "proto_name": "browserEngineGetFileRecordCallback"
+    }
+  ],
+  "case": "0",
+  "fn": "browser_engine_get_file_record",
+  "fn_id": 1290177560,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

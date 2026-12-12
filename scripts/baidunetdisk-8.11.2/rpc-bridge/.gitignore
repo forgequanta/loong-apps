@@ -1,0 +1,34 @@
+# build outputs (never commit)
+build/
+build-*/
+native-addons/build/
+*.o
+*.obj
+*.a
+*.so
+*.so.*
+*.dylib
+*.dll
+*.node
+be-server
+libbrowserengine-proxy.so
+
+# generated binaries / intermediate files under generated/ (T03 commits the
+# .h/.c text files, not build products)
+generated/*.o
+generated/*.so
+
+# python / test junk
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+htmlcov/
+*.log
+tmp/
+.tmp/
+
+# editor / OS junk
+*.swp
+*~
+.DS_Store

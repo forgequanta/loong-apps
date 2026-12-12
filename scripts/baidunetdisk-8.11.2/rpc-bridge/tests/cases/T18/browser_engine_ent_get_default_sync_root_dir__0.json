@@ -1,0 +1,20 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": ""
+    },
+    {
+      "init": -1,
+      "kind": "inout",
+      "type": "i32"
+    }
+  ],
+  "case": "0",
+  "fn": "browser_engine_ent_get_default_sync_root_dir",
+  "fn_id": 374661354,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

@@ -1,0 +1,20 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "i32",
+      "value": 0
+    },
+    {
+      "kind": "value",
+      "type": "u32",
+      "value": 4294967295
+    }
+  ],
+  "case": "2",
+  "fn": "browser_engine_media_control",
+  "fn_id": 965435303,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

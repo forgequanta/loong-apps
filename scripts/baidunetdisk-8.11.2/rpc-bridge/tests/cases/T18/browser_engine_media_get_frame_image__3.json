@@ -1,0 +1,20 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "i32",
+      "value": -2147483648
+    },
+    {
+      "kind": "value",
+      "type": "i64",
+      "value": 42
+    }
+  ],
+  "case": "3",
+  "fn": "browser_engine_media_get_frame_image",
+  "fn_id": 1081900442,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

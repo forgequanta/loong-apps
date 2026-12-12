@@ -1,0 +1,25 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "i32",
+      "value": 0
+    },
+    {
+      "kind": "value",
+      "type": "i32",
+      "value": -1
+    },
+    {
+      "kind": "value",
+      "type": "i32",
+      "value": 2147483647
+    }
+  ],
+  "case": "0",
+  "fn": "browser_engine_media_fix_audio_mute",
+  "fn_id": 603043204,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

@@ -1,0 +1,30 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "a"
+    },
+    {
+      "kind": "value",
+      "type": "i64",
+      "value": 42
+    },
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "中文-UTF-8-测试/路径"
+    },
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "nul\u0000inside"
+    }
+  ],
+  "case": "3",
+  "fn": "browser_engine_handle_game_download_complete",
+  "fn_id": 1925676353,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

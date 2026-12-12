@@ -1,0 +1,15 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "u32",
+      "value": 0
+    }
+  ],
+  "case": "0",
+  "fn": "browser_engine_remove_collect_clipboard",
+  "fn_id": 1259290619,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

@@ -1,0 +1,9 @@
+{
+  "args": [],
+  "case": "0",
+  "fn": "browser_engine_game_center_close_all",
+  "fn_id": 2920193196,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

@@ -1,0 +1,36 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "中文-UTF-8-测试/路径"
+    },
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "nul\u0000inside"
+    },
+    {
+      "kind": "value",
+      "type": "bool",
+      "value": true
+    },
+    {
+      "init": 0,
+      "kind": "inout",
+      "type": "i64"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 3656958987,
+      "proto_name": "browserEngineLeaveSharedDirCallback"
+    }
+  ],
+  "case": "1",
+  "fn": "browser_engine_leave_shared_dir",
+  "fn_id": 3475622258,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

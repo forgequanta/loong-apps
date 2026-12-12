@@ -1,0 +1,26 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": ""
+    },
+    {
+      "init": -1,
+      "kind": "inout",
+      "type": "i32"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 3644320550,
+      "proto_name": "browserEngineGetDownloadPlayCallback"
+    }
+  ],
+  "case": "0",
+  "fn": "browser_engine_get_download_play",
+  "fn_id": 1730291373,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

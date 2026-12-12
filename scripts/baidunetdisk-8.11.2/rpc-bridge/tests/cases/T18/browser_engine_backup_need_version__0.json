@@ -1,0 +1,15 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "bool",
+      "value": false
+    }
+  ],
+  "case": "0",
+  "fn": "browser_engine_backup_need_version",
+  "fn_id": 1039467349,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

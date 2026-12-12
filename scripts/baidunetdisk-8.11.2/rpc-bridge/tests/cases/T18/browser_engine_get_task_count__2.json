@@ -1,0 +1,45 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "/tmp/目录 with space?x=1&y=%20&z=😀"
+    },
+    {
+      "kind": "value",
+      "type": "bool",
+      "value": true
+    },
+    {
+      "kind": "value",
+      "type": "u32",
+      "value": 2147483648
+    },
+    {
+      "init": -2147483648,
+      "kind": "inout",
+      "type": "i32"
+    },
+    {
+      "init": 42,
+      "kind": "inout",
+      "type": "i32"
+    },
+    {
+      "init": -123456789,
+      "kind": "inout",
+      "type": "i32"
+    },
+    {
+      "init": 0,
+      "kind": "inout",
+      "type": "i32"
+    }
+  ],
+  "case": "2",
+  "fn": "browser_engine_get_task_count",
+  "fn_id": 3972122727,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

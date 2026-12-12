@@ -1,0 +1,15 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "i32",
+      "value": 0
+    }
+  ],
+  "case": "0",
+  "fn": "browser_engine_refresh_scene_limit",
+  "fn_id": 274890677,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

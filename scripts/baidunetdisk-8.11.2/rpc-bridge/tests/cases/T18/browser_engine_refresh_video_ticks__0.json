@@ -1,0 +1,9 @@
+{
+  "args": [],
+  "case": "0",
+  "fn": "browser_engine_refresh_video_ticks",
+  "fn_id": 2237433071,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

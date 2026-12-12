@@ -1,0 +1,26 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": ""
+    },
+    {
+      "init": -1,
+      "kind": "inout",
+      "type": "i64"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 3915852536,
+      "proto_name": "browserEngineVideowallRecentCallback"
+    }
+  ],
+  "case": "0",
+  "fn": "browser_engine_videowall_recent_op",
+  "fn_id": 3708190,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

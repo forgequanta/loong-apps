@@ -1,0 +1,16 @@
+{
+  "args": [
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 2722396787,
+      "proto_name": "browserEngineRefreshListCallback"
+    }
+  ],
+  "case": "1",
+  "fn": "browser_engine_register_refresh_list_callback",
+  "fn_id": 2822594203,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

@@ -1,0 +1,21 @@
+{
+  "args": [
+    {
+      "init": 0,
+      "kind": "inout",
+      "type": "i64"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 2232517868,
+      "proto_name": "browserEngineRecentClearCallback"
+    }
+  ],
+  "case": "2",
+  "fn": "browser_engine_recent_clear",
+  "fn_id": 2748233526,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

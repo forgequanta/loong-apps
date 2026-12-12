@@ -1,0 +1,15 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "bool",
+      "value": false
+    }
+  ],
+  "case": "2",
+  "fn": "browser_engine_ent_enable_sync",
+  "fn_id": 726686664,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

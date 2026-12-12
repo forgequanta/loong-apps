@@ -1,0 +1,45 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "i32",
+      "value": 0
+    },
+    {
+      "kind": "value",
+      "type": "i32",
+      "value": -1
+    },
+    {
+      "kind": "value",
+      "type": "i32",
+      "value": 2147483647
+    },
+    {
+      "kind": "value",
+      "type": "i32",
+      "value": -2147483648
+    },
+    {
+      "kind": "value",
+      "type": "i32",
+      "value": 42
+    },
+    {
+      "kind": "value",
+      "type": "i32",
+      "value": -123456789
+    },
+    {
+      "kind": "value",
+      "type": "i32",
+      "value": 0
+    }
+  ],
+  "case": "0",
+  "fn": "browser_engine_media_set_view_frame",
+  "fn_id": 3151113580,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

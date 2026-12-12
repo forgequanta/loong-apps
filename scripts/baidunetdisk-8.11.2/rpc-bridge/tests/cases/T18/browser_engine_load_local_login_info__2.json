@@ -1,0 +1,9 @@
+{
+  "args": [],
+  "case": "2",
+  "fn": "browser_engine_load_local_login_info",
+  "fn_id": 1289376466,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

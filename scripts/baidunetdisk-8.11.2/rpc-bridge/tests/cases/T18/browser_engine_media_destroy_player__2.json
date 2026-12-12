@@ -1,0 +1,15 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "i32",
+      "value": 0
+    }
+  ],
+  "case": "2",
+  "fn": "browser_engine_media_destroy_player",
+  "fn_id": 3582252388,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}
