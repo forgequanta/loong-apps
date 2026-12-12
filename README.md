@@ -19,8 +19,4 @@
 - [移植并打包 IntelliJ IDEA 2026.3.1（loong64）](docs/intellij-idea-2026.3.1-loong64-build.md)
 - [移植并打包 Hex 3.6.1 语音听写（loong64）](docs/hex-loong64-build.md)
 - [百度网盘 8.11.2（loong64：原生 RPC 桥 / LATX 两种方案）](docs/baidunetdisk-8.11.2-loong64.md)
-- [百度网盘 8.11.2：原生 Electron 可行性研究](docs/baidunetdisk-8.11.2-native-electron-research.md)
-- [百度网盘 8.11.2：RPC 桥接 libbrowserengine（设计）](docs/baidunetdisk-8.11.2-libbrowserengine-rpc-bridge.md)
-- [百度网盘 8.11.2：RPC 桥接实施任务书](docs/baidunetdisk-8.11.2-rpc-bridge-tasks.md)
-- [百度网盘 8.11.2：验收记录与降级清单](docs/rpc-bridge/ACCEPTANCE.md)
 - [通用方法：把 x86 Electron 应用迁移到 loong64](docs/x86-electron-to-loong64-migration.md)

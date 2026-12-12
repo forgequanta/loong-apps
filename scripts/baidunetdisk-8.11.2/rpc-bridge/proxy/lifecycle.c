@@ -429,6 +429,8 @@ static void shutdown_entry(be_lc_entry *e, uint32_t grace_ms) {
 /* ------------------------------------------------------------------ */
 
 static void lc_atexit(void) { be_lifecycle_shutdown_all(); }
+static pthread_once_t g_sweep_once = PTHREAD_ONCE_INIT;
+static void lc_sweep_once(void) { (void)be_socket_sweep_stale(); }
 
 /* Runs in the child right after fork().  Only a plain store: the child may
  * have inherited a locked mutex or a half-written heap, so no allocation,
@@ -537,6 +539,7 @@ int be_lifecycle_ensure_path(const char *socket_path, uint32_t timeout_ms,
         return BE_ERR_UNSUPPORTED;
     }
     (void)pthread_once(&g_once, lc_register_once);
+    (void)pthread_once(&g_sweep_once, lc_sweep_once);
     rc = lc_ensure(socket_path, timeout_ms);
     if (rc != 0 && err) snprintf(err, errcap, "%s", g_last_error);
     return rc;
@@ -561,6 +564,7 @@ int be_client_lifecycle_ensure(be_client *c) {
         return BE_ERR_UNSUPPORTED;
     }
     (void)pthread_once(&g_once, lc_register_once);
+    (void)pthread_once(&g_sweep_once, lc_sweep_once);
 
     /* Path resolution is serialised so that N threads sharing the default
      * client cannot generate N different paths. */

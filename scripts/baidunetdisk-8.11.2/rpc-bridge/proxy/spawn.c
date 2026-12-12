@@ -18,6 +18,7 @@
 
 #include "proxy/spawn_internal.h"
 
+#include <dirent.h>
 #include <dlfcn.h>
 #include <errno.h>
 #include <fcntl.h>
@@ -659,6 +660,129 @@ int be_socket_probe(const char *path, int *state, char *err, size_t errcap) {
     }
     *state = BE_SOCK_STALE;
     return 0;
+}
+
+/* ------------------------------------------------------------------ */
+/* stale socket sweep                                                  */
+/* ------------------------------------------------------------------ */
+/*
+ * Abnormal exits (kill -9, crash, OOM) can leave be-*.sock inodes behind.
+ * Once per process we remove only sockets that are provably dead:
+ *   - regular unix socket (never a symlink), owned by us
+ *   - older than BE_SOCKET_SWEEP_MIN_AGE seconds (default 60) so a listener
+ *     that is between bind() and listen() is never raced
+ *   - be_socket_probe() says BE_SOCK_STALE (no SO_ACCEPTCON, connect refused)
+ * Live listeners and other users' files are never touched.
+ */
+static int sweep_min_age(void) {
+    const char *e = getenv("BE_SOCKET_SWEEP_MIN_AGE");
+    if (e && *e) {
+        char *end = NULL;
+        long v = strtol(e, &end, 10);
+        if (end && *end == '\0' && v >= 0 && v <= 86400) return (int)v;
+    }
+    return 60;
+}
+
+/* Only touch sockets this proxy generates: be-<pid>-<8 hex>.sock.
+ * Explicit user paths and other tools' sockets are left alone. */
+static int is_generated_socket_name(const char *n) {
+    const char *p;
+    int i;
+
+    if (strncmp(n, "be-", 3) != 0) return 0;
+    p = n + 3;
+    while (*p >= '0' && *p <= '9') p++;
+    if (p == n + 3 || *p != '-') return 0;
+    p++;
+    for (i = 0; i < 8; i++) {
+        char c = p[i];
+        if (!((c >= '0' && c <= '9') || (c >= 'a' && c <= 'f'))) return 0;
+    }
+    return strcmp(p + 8, ".sock") == 0;
+}
+
+static int sweep_one_entry(const char *path, int min_age) {
+    struct stat st;
+    int state = BE_SOCK_ABSENT;
+
+    if (lstat(path, &st) != 0) return 0;
+    if (!S_ISSOCK(st.st_mode)) return 0;
+    if (st.st_uid != geteuid()) return 0;
+    if (min_age > 0 && time(NULL) - st.st_mtime < min_age) return 0;
+    if (be_socket_probe(path, &state, NULL, 0) != 0) return 0;
+    if (state != BE_SOCK_STALE) return 0;
+    if (unlink(path) == 0) {
+        be_spawn_log("swept stale socket %s", path);
+        return 1;
+    }
+    return 0;
+}
+
+static int sweep_one_dir(const char *dir, int min_age) {
+    DIR *d;
+    struct dirent *de;
+    char prefix[64];
+    int removed = 0;
+
+    d = opendir(dir);
+    if (!d) return 0;
+    snprintf(prefix, sizeof prefix, "be-%u-", (unsigned)geteuid());
+    while ((de = readdir(d)) != NULL) {
+        char path[BE_PATH_CAP];
+        struct stat st;
+        int n;
+
+        if (de->d_name[0] == '.') continue;
+        n = snprintf(path, sizeof path, "%s/%s", dir, de->d_name);
+        if (n < 0 || (size_t)n >= sizeof path) continue;
+
+        if (is_generated_socket_name(de->d_name)) {
+            removed += sweep_one_entry(path, min_age);
+            continue;
+        }
+        /* Private per-process socket subdir (TMPDIR fallback): sweep inside,
+         * then remove it only when it became empty and is ours. */
+        if (strncmp(de->d_name, prefix, strlen(prefix)) != 0) continue;
+        if (lstat(path, &st) != 0 || !S_ISDIR(st.st_mode)) continue;
+        if (st.st_uid != geteuid()) continue;
+        {
+            DIR *sub = opendir(path);
+            struct dirent *sde;
+            if (sub) {
+                while ((sde = readdir(sub)) != NULL) {
+                    char sp[BE_PATH_CAP];
+                    int sn;
+                    if (sde->d_name[0] == '.') continue;
+                    sn = snprintf(sp, sizeof sp, "%s/%s", path, sde->d_name);
+                    if (sn > 0 && (size_t)sn < sizeof sp)
+                        removed += sweep_one_entry(sp, min_age);
+                }
+                closedir(sub);
+            }
+            if (rmdir(path) == 0) continue;   /* empty (or already gone) */
+        }
+    }
+    closedir(d);
+    return removed;
+}
+
+int be_socket_sweep_stale(void) {
+    int min_age = sweep_min_age();
+    int removed = 0;
+    const char *env;
+    const char *tmp;
+    char base[BE_PATH_CAP];
+
+    env = getenv("BE_SOCKET_DIR");
+    if (env && *env) removed += sweep_one_dir(env, min_age);
+    env = getenv("XDG_RUNTIME_DIR");
+    if (env && *env) removed += sweep_one_dir(env, min_age);
+    tmp = getenv("TMPDIR");
+    if (!tmp || !*tmp) tmp = "/tmp";
+    if (snprintf(base, sizeof base, "%s/be-%u", tmp, (unsigned)geteuid()) > 0)
+        removed += sweep_one_dir(base, min_age);
+    return removed;
 }
 
 /* ------------------------------------------------------------------ */
