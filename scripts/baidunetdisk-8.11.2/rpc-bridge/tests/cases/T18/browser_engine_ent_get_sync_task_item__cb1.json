@@ -1,0 +1,28 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "u32",
+      "value": 1234567890
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 1540126162,
+      "proto_name": "browserEngineGetSyncTaskCallback"
+    },
+    {
+      "init": -1234567890123,
+      "kind": "inout",
+      "type": "i64"
+    }
+  ],
+  "callback_arg": 1,
+  "case": "cb1",
+  "fn": "browser_engine_ent_get_sync_task_item",
+  "fn_id": 389366389,
+  "focus": "callback",
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

@@ -1,0 +1,5 @@
+# T07 build products (large, reproducible from build.sh)
+build/
+# Editor / tooling leftovers
+*.log
+*.tmp

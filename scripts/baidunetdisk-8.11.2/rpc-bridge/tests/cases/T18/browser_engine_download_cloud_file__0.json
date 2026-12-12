@@ -1,0 +1,20 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": ""
+    },
+    {
+      "kind": "value",
+      "type": "bool",
+      "value": true
+    }
+  ],
+  "case": "0",
+  "fn": "browser_engine_download_cloud_file",
+  "fn_id": 2641929200,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

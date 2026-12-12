@@ -1,0 +1,20 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": ""
+    },
+    {
+      "init": -1,
+      "kind": "inout",
+      "type": "i32"
+    }
+  ],
+  "case": "0",
+  "fn": "browser_engine_ent_backup_verify_dir",
+  "fn_id": 510917385,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

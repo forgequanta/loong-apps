@@ -1,0 +1,20 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "u32",
+      "value": 0
+    },
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "a"
+    }
+  ],
+  "case": "0",
+  "fn": "browser_engine_operate_local_file",
+  "fn_id": 3126414528,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

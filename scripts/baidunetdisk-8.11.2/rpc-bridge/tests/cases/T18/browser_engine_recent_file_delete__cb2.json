@@ -1,0 +1,28 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "a"
+    },
+    {
+      "init": 42,
+      "kind": "inout",
+      "type": "i64"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 1198166816,
+      "proto_name": "browserEngineRecentFileDeleteCallback"
+    }
+  ],
+  "callback_arg": 2,
+  "case": "cb2",
+  "fn": "browser_engine_recent_file_delete",
+  "fn_id": 3226607827,
+  "focus": "callback",
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

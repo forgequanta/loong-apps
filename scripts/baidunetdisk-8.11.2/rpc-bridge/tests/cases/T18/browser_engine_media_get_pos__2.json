@@ -1,0 +1,20 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "i32",
+      "value": 0
+    },
+    {
+      "init": -1,
+      "kind": "inout",
+      "type": "i32"
+    }
+  ],
+  "case": "2",
+  "fn": "browser_engine_media_get_pos",
+  "fn_id": 3533078755,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

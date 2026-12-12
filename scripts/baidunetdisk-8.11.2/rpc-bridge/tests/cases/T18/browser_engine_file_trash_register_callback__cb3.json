@@ -1,0 +1,36 @@
+{
+  "args": [
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 2522149230,
+      "proto_name": "browserEngineFileTrashScanProgressCallback"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 1261615236,
+      "proto_name": "browserEngineFileTrashCleanProgressCallback"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 3254600344,
+      "proto_name": "browserEngineFileTrashScanEndCallback"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 3025173374,
+      "proto_name": "browserEngineFileTrashCleanEndCallback"
+    }
+  ],
+  "callback_arg": 3,
+  "case": "cb3",
+  "fn": "browser_engine_file_trash_register_callback",
+  "fn_id": 372017726,
+  "focus": "callback",
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

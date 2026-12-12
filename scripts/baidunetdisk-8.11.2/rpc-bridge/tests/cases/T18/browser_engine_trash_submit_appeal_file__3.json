@@ -1,0 +1,26 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "a"
+    },
+    {
+      "init": 42,
+      "kind": "inout",
+      "type": "i64"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 1682969670,
+      "proto_name": "BrowserEngineAppealTrashClearCallback"
+    }
+  ],
+  "case": "3",
+  "fn": "browser_engine_trash_submit_appeal_file",
+  "fn_id": 1319911241,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

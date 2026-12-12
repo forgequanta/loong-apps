@@ -1,0 +1,9 @@
+{
+  "args": [],
+  "case": "2",
+  "fn": "browser_engine_sdcard_query_device_info",
+  "fn_id": 2521464505,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

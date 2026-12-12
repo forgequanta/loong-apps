@@ -1,0 +1,46 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "a"
+    },
+    {
+      "kind": "value",
+      "type": "i64",
+      "value": 42
+    },
+    {
+      "kind": "value",
+      "type": "i64",
+      "value": -1234567890123
+    },
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "nul\u0000inside"
+    },
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    {
+      "init": 9223372036854775807,
+      "kind": "inout",
+      "type": "i64"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 824893967,
+      "proto_name": "browserEngineSharelinkCallback"
+    }
+  ],
+  "case": "3",
+  "fn": "browser_engine_sharelink_query_file_list",
+  "fn_id": 2115463421,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

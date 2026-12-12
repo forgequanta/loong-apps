@@ -1,0 +1,15 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": ""
+    }
+  ],
+  "case": "0",
+  "fn": "browser_engine_online_edit_del_cache_task",
+  "fn_id": 3887760570,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

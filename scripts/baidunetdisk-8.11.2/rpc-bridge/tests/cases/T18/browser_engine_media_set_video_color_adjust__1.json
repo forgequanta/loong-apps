@@ -1,0 +1,40 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "i32",
+      "value": -2147483648
+    },
+    {
+      "kind": "value",
+      "type": "i32",
+      "value": 42
+    },
+    {
+      "kind": "value",
+      "type": "f32",
+      "value": "-inf"
+    },
+    {
+      "kind": "value",
+      "type": "f32",
+      "value": 3.4028234663852886e+38
+    },
+    {
+      "kind": "value",
+      "type": "f32",
+      "value": -1.1754943508222875e-38
+    },
+    {
+      "kind": "value",
+      "type": "f32",
+      "value": 0.0
+    }
+  ],
+  "case": "1",
+  "fn": "browser_engine_media_set_video_color_adjust",
+  "fn_id": 3771850060,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

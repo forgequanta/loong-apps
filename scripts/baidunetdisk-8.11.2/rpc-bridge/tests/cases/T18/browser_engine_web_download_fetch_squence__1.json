@@ -1,0 +1,25 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "中文-UTF-8-测试/路径"
+    },
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "nul\u0000inside"
+    },
+    {
+      "kind": "value",
+      "type": "bool",
+      "value": true
+    }
+  ],
+  "case": "1",
+  "fn": "browser_engine_web_download_fetch_squence",
+  "fn_id": 3839434648,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

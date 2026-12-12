@@ -1,0 +1,18 @@
+{
+  "args": [
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 1795422814,
+      "proto_name": "browserEngineSetBackupCallback"
+    }
+  ],
+  "callback_arg": 0,
+  "case": "cb0",
+  "fn": "browser_engine_ent_post_backup_status",
+  "fn_id": 1510612393,
+  "focus": "callback",
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

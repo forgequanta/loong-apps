@@ -1,0 +1,38 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "a"
+    },
+    {
+      "kind": "value",
+      "type": "bool",
+      "value": false
+    },
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "中文-UTF-8-测试/路径"
+    },
+    {
+      "init": 0,
+      "kind": "inout",
+      "type": "i64"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 824893967,
+      "proto_name": "browserEngineSharelinkCallback"
+    }
+  ],
+  "callback_arg": 4,
+  "case": "cb4",
+  "fn": "browser_engine_sharelink_query_link_info",
+  "fn_id": 454855611,
+  "focus": "callback",
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

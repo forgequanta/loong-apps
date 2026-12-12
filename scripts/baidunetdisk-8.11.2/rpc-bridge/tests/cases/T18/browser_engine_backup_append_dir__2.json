@@ -1,0 +1,45 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "/tmp/目录 with space?x=1&y=%20&z=😀"
+    },
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "😀𠀀 ümlaut"
+    },
+    {
+      "kind": "value",
+      "type": "string",
+      "value": ""
+    },
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "a"
+    },
+    {
+      "kind": "value",
+      "type": "u32",
+      "value": 0
+    },
+    {
+      "kind": "value",
+      "type": "bool",
+      "value": true
+    },
+    {
+      "init": 0,
+      "kind": "inout",
+      "type": "i32"
+    }
+  ],
+  "case": "2",
+  "fn": "browser_engine_backup_append_dir",
+  "fn_id": 685436118,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

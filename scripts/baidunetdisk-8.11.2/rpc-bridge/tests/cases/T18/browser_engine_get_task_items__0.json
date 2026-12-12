@@ -1,0 +1,46 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": ""
+    },
+    {
+      "kind": "value",
+      "type": "bool",
+      "value": true
+    },
+    {
+      "kind": "value",
+      "type": "u32",
+      "value": 4294967295
+    },
+    {
+      "kind": "value",
+      "type": "i32",
+      "value": -2147483648
+    },
+    {
+      "kind": "value",
+      "type": "i32",
+      "value": 42
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 965156705,
+      "proto_name": "browserEngineGetTaskItemsCallback"
+    },
+    {
+      "init": 0,
+      "kind": "inout",
+      "type": "i64"
+    }
+  ],
+  "case": "0",
+  "fn": "browser_engine_get_task_items",
+  "fn_id": 2925231788,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

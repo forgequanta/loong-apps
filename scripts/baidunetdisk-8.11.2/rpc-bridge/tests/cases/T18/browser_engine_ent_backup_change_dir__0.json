@@ -1,0 +1,20 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": ""
+    },
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "a"
+    }
+  ],
+  "case": "0",
+  "fn": "browser_engine_ent_backup_change_dir",
+  "fn_id": 2438633968,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

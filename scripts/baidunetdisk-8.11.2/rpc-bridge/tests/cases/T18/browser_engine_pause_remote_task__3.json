@@ -1,0 +1,26 @@
+{
+  "args": [
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 1368849281,
+      "proto_name": "BrowserEnginePauseRemoteTaskCallback"
+    },
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "hello world"
+    },
+    {
+      "init": -1234567890123,
+      "kind": "inout",
+      "type": "i64"
+    }
+  ],
+  "case": "3",
+  "fn": "browser_engine_pause_remote_task",
+  "fn_id": 3817598306,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

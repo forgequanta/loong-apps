@@ -1,0 +1,25 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "i32",
+      "value": 0
+    },
+    {
+      "kind": "value",
+      "type": "i64",
+      "value": -1
+    },
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "hello world"
+    }
+  ],
+  "case": "0",
+  "generator": "tools/gen_cases.py",
+  "kind": "callback_proto",
+  "proto": 2870328546,
+  "proto_name": "browserEngineLocalPathDisplayNamesCallback",
+  "schema": 1
+}

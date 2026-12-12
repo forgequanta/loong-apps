@@ -1,0 +1,31 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "a"
+    },
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "hello world"
+    },
+    {
+      "init": -1234567890123,
+      "kind": "inout",
+      "type": "i64"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 3267872898,
+      "proto_name": "browserEngineFetchMultipleFileListCallback"
+    }
+  ],
+  "case": "3",
+  "fn": "browser_engine_imchat_search_file_list",
+  "fn_id": 3714441316,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

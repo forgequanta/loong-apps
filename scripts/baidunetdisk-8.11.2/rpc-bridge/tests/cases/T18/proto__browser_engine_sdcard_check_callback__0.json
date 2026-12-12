@@ -1,0 +1,9 @@
+{
+  "args": [],
+  "case": "0",
+  "generator": "tools/gen_cases.py",
+  "kind": "callback_proto",
+  "proto": 2869914153,
+  "proto_name": "browser_engine_sdcard_check_callback",
+  "schema": 1
+}

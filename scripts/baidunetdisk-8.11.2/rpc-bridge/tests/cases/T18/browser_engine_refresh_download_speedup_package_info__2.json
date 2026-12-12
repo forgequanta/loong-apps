@@ -1,0 +1,9 @@
+{
+  "args": [],
+  "case": "2",
+  "fn": "browser_engine_refresh_download_speedup_package_info",
+  "fn_id": 809021798,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

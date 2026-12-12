@@ -1,0 +1,36 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "中文-UTF-8-测试/路径"
+    },
+    {
+      "kind": "value",
+      "type": "i32",
+      "value": 42
+    },
+    {
+      "kind": "value",
+      "type": "i32",
+      "value": -123456789
+    },
+    {
+      "init": 0,
+      "kind": "inout",
+      "type": "i64"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 403318922,
+      "proto_name": "BrowserEngineTrashFetchDuplicatesCallback"
+    }
+  ],
+  "case": "1",
+  "fn": "browser_engine_trash_fetch_duplicate",
+  "fn_id": 3793557274,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

@@ -1,0 +1,30 @@
+{
+  "args": [
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 914766229,
+      "proto_name": "browserEngineGetBackupStateCallback"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 1955187293,
+      "proto_name": "browserEngineGetServerBackupListCallback"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 601760116,
+      "proto_name": "browserEngineNotifyBackupStateCallback"
+    }
+  ],
+  "callback_arg": 1,
+  "case": "cb1",
+  "fn": "browser_engine_set_backup_callback",
+  "fn_id": 3143668398,
+  "focus": "callback",
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

@@ -1,0 +1,16 @@
+{
+  "args": [
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 2547744155,
+      "proto_name": "browserEngineSetDownloadTrafficPackageCallback"
+    }
+  ],
+  "case": "2",
+  "fn": "browser_engine_set_download_speedup_package_info_change_callback",
+  "fn_id": 1519248988,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

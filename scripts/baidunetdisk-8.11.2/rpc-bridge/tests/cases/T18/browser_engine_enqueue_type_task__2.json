@@ -1,0 +1,30 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "/tmp/目录 with space?x=1&y=%20&z=😀"
+    },
+    {
+      "kind": "value",
+      "type": "bool",
+      "value": true
+    },
+    {
+      "kind": "value",
+      "type": "i32",
+      "value": 2147483647
+    },
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "a"
+    }
+  ],
+  "case": "2",
+  "fn": "browser_engine_enqueue_type_task",
+  "fn_id": 2085711700,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

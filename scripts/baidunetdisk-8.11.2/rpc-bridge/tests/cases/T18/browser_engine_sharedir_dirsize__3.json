@@ -1,0 +1,40 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "a"
+    },
+    {
+      "count_arg": 2,
+      "kind": "string_array",
+      "values": [
+        "a",
+        "bb",
+        "ccc"
+      ]
+    },
+    {
+      "kind": "value",
+      "type": "i32",
+      "value": 3
+    },
+    {
+      "init": 0,
+      "kind": "inout",
+      "type": "i64"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 3174877388,
+      "proto_name": "browserEngineSharedirDirsizeCallback"
+    }
+  ],
+  "case": "3",
+  "fn": "browser_engine_sharedir_dirsize",
+  "fn_id": 3712058540,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

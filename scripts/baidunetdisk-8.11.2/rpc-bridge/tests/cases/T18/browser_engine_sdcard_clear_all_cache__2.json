@@ -1,0 +1,9 @@
+{
+  "args": [],
+  "case": "2",
+  "fn": "browser_engine_sdcard_clear_all_cache",
+  "fn_id": 1198123365,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

@@ -1,0 +1,20 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": ""
+    },
+    {
+      "kind": "value",
+      "type": "i32",
+      "value": -1
+    }
+  ],
+  "case": "0",
+  "fn": "browser_engine_ocpc_report",
+  "fn_id": 893037411,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

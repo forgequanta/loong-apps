@@ -1,0 +1,21 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "/tmp/目录 with space?x=1&y=%20&z=😀"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 486914863,
+      "proto_name": "browserEngineVideowallScrapeCallback"
+    }
+  ],
+  "case": "2",
+  "fn": "browser_engine_videowall_scrape",
+  "fn_id": 1573291819,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

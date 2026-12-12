@@ -1,0 +1,9 @@
+{
+  "args": [],
+  "case": "2",
+  "fn": "browser_engine_media_destroy_all_video_player",
+  "fn_id": 3235307148,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

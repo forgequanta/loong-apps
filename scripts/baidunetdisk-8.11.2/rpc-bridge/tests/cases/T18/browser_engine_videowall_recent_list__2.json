@@ -1,0 +1,26 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "/tmp/目录 with space?x=1&y=%20&z=😀"
+    },
+    {
+      "init": -1,
+      "kind": "inout",
+      "type": "i64"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 4016596400,
+      "proto_name": "browserEngineVideowallRecentListCallback"
+    }
+  ],
+  "case": "2",
+  "fn": "browser_engine_videowall_recent_list",
+  "fn_id": 3494269309,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

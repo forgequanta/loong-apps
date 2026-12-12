@@ -1,0 +1,46 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": ""
+    },
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "a"
+    },
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "hello world"
+    },
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "中文-UTF-8-测试/路径"
+    },
+    {
+      "kind": "value",
+      "type": "bool",
+      "value": false
+    },
+    {
+      "init": -1234567890123,
+      "kind": "inout",
+      "type": "i64"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 2430469822,
+      "proto_name": "browserEngineSafeboxUnlockCallback"
+    }
+  ],
+  "case": "0",
+  "fn": "browser_engine_safebox_unlock",
+  "fn_id": 3846832668,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

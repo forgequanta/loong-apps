@@ -1,0 +1,30 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "中文-UTF-8-测试/路径"
+    },
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "nul\u0000inside"
+    },
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    {
+      "init": 0,
+      "kind": "inout",
+      "type": "i32"
+    }
+  ],
+  "case": "1",
+  "fn": "browser_engine_ent_backup_append_dir",
+  "fn_id": 3877256800,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

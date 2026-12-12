@@ -1,0 +1,26 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "中文-UTF-8-测试/路径"
+    },
+    {
+      "kind": "value",
+      "type": "u32",
+      "value": 1234567890
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 2077379508,
+      "proto_name": "browserEngineLocalVideoInfoCallback"
+    }
+  ],
+  "case": "1",
+  "fn": "browser_engine_get_local_video_info",
+  "fn_id": 1161246578,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

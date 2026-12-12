@@ -1,0 +1,36 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "/tmp/目录 with space?x=1&y=%20&z=😀"
+    },
+    {
+      "count_arg": 2,
+      "kind": "string_array",
+      "values": []
+    },
+    {
+      "kind": "value",
+      "type": "i32",
+      "value": 0
+    },
+    {
+      "init": -9223372036854775808,
+      "kind": "inout",
+      "type": "i64"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 3174877388,
+      "proto_name": "browserEngineSharedirDirsizeCallback"
+    }
+  ],
+  "case": "2",
+  "fn": "browser_engine_sharedir_dirsize",
+  "fn_id": 3712058540,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

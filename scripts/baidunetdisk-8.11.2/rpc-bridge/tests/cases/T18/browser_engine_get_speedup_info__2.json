@@ -1,0 +1,20 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "bool",
+      "value": false
+    },
+    {
+      "init": -1,
+      "kind": "inout",
+      "type": "i32"
+    }
+  ],
+  "case": "2",
+  "fn": "browser_engine_get_speedup_info",
+  "fn_id": 786630933,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

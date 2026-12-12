@@ -1,0 +1,31 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "i32",
+      "value": 0
+    },
+    {
+      "kind": "value",
+      "type": "u32",
+      "value": 1
+    },
+    {
+      "kind": "value",
+      "type": "u32",
+      "value": 4294967295
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 3116859159,
+      "proto_name": "browserEngineFileTrashFetchResultCallback"
+    }
+  ],
+  "case": "0",
+  "fn": "browser_engine_fetch_file_trash_common_scan_result",
+  "fn_id": 1770828975,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

@@ -1,0 +1,20 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "/tmp/目录 with space?x=1&y=%20&z=😀"
+    },
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "😀𠀀 ümlaut"
+    }
+  ],
+  "case": "2",
+  "fn": "browser_engine_open_file_with_tool",
+  "fn_id": 1669772258,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

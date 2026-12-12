@@ -1,0 +1,15 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "bool",
+      "value": false
+    }
+  ],
+  "case": "2",
+  "fn": "browser_engine_hide_cursor",
+  "fn_id": 611339722,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

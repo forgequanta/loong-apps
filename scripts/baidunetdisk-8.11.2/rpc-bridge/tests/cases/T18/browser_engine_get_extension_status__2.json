@@ -1,0 +1,20 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "u32",
+      "value": 1
+    },
+    {
+      "init": 4294967295,
+      "kind": "inout",
+      "type": "u32"
+    }
+  ],
+  "case": "2",
+  "fn": "browser_engine_get_extension_status",
+  "fn_id": 3049013494,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

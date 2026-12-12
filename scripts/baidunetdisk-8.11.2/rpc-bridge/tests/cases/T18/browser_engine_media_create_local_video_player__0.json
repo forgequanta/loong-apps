@@ -1,0 +1,15 @@
+{
+  "args": [
+    {
+      "init": 0,
+      "kind": "inout",
+      "type": "i32"
+    }
+  ],
+  "case": "0",
+  "fn": "browser_engine_media_create_local_video_player",
+  "fn_id": 1243692118,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

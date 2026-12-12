@@ -1,0 +1,15 @@
+{
+  "args": [
+    {
+      "init": 0,
+      "kind": "inout",
+      "type": "i32"
+    }
+  ],
+  "case": "2",
+  "fn": "browser_engine_backup_get_list",
+  "fn_id": 573524591,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

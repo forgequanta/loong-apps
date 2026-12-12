@@ -1,0 +1,21 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "i32",
+      "value": 0
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 1927839246,
+      "proto_name": "browserEnginePlayerUpdateCallback"
+    }
+  ],
+  "case": "2",
+  "fn": "browser_engine_media_set_update_callback",
+  "fn_id": 2837728692,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

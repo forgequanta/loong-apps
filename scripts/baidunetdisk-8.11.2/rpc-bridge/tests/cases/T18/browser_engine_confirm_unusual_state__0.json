@@ -1,0 +1,20 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "bool",
+      "value": false
+    },
+    {
+      "kind": "value",
+      "type": "bool",
+      "value": true
+    }
+  ],
+  "case": "0",
+  "fn": "browser_engine_confirm_unusual_state",
+  "fn_id": 859871355,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

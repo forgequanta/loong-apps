@@ -1,0 +1,15 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "/tmp/目录 with space?x=1&y=%20&z=😀"
+    }
+  ],
+  "case": "2",
+  "fn": "browser_engine_download_cowork_files",
+  "fn_id": 1251434467,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

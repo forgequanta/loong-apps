@@ -1,0 +1,15 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "bool",
+      "value": false
+    }
+  ],
+  "case": "0",
+  "fn": "browser_engine_enable_auto_get_task_items",
+  "fn_id": 2603521104,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

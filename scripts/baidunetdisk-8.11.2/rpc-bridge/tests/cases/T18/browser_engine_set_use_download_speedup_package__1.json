@@ -1,0 +1,15 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "bool",
+      "value": true
+    }
+  ],
+  "case": "1",
+  "fn": "browser_engine_set_use_download_speedup_package",
+  "fn_id": 3762688232,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

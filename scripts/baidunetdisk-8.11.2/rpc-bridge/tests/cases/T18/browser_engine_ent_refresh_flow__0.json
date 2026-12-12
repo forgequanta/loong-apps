@@ -1,0 +1,9 @@
+{
+  "args": [],
+  "case": "0",
+  "fn": "browser_engine_ent_refresh_flow",
+  "fn_id": 3600523021,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

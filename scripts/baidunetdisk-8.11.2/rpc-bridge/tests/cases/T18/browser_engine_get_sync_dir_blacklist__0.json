@@ -1,0 +1,15 @@
+{
+  "args": [
+    {
+      "init": 0,
+      "kind": "inout",
+      "type": "i32"
+    }
+  ],
+  "case": "0",
+  "fn": "browser_engine_get_sync_dir_blacklist",
+  "fn_id": 2598761009,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

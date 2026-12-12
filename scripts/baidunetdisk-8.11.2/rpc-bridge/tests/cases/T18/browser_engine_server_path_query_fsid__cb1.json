@@ -1,0 +1,23 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "/tmp/目录 with space?x=1&y=%20&z=😀"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 410454264,
+      "proto_name": "browserEngineGetFsidByPathCallback"
+    }
+  ],
+  "callback_arg": 1,
+  "case": "cb1",
+  "fn": "browser_engine_server_path_query_fsid",
+  "fn_id": 2921166748,
+  "focus": "callback",
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

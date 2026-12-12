@@ -1,0 +1,15 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "u32",
+      "value": 2147483648
+    }
+  ],
+  "case": "1",
+  "fn": "browser_engine_open_browser",
+  "fn_id": 1385706980,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

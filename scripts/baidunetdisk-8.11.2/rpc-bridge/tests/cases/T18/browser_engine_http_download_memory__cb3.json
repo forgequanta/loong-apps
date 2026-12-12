@@ -1,0 +1,33 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "/tmp/目录 with space?x=1&y=%20&z=😀"
+    },
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "😀𠀀 ümlaut"
+    },
+    {
+      "init": 2147483647,
+      "kind": "inout",
+      "type": "i32"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 256166142,
+      "proto_name": "browserEngineHttpRequestCompleteCallback"
+    }
+  ],
+  "callback_arg": 3,
+  "case": "cb3",
+  "fn": "browser_engine_http_download_memory",
+  "fn_id": 2006931566,
+  "focus": "callback",
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

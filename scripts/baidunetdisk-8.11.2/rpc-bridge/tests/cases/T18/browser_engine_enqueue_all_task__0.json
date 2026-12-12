@@ -1,0 +1,20 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": ""
+    },
+    {
+      "kind": "value",
+      "type": "bool",
+      "value": true
+    }
+  ],
+  "case": "0",
+  "fn": "browser_engine_enqueue_all_task",
+  "fn_id": 3059533433,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

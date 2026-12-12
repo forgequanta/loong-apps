@@ -1,0 +1,36 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": ""
+    },
+    {
+      "kind": "value",
+      "type": "i32",
+      "value": -1
+    },
+    {
+      "kind": "value",
+      "type": "i32",
+      "value": 2147483647
+    },
+    {
+      "init": -9223372036854775808,
+      "kind": "inout",
+      "type": "i64"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 403318922,
+      "proto_name": "BrowserEngineTrashFetchDuplicatesCallback"
+    }
+  ],
+  "case": "0",
+  "fn": "browser_engine_trash_fetch_duplicate",
+  "fn_id": 3793557274,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

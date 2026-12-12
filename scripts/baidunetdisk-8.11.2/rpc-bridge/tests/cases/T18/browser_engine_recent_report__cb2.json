@@ -1,0 +1,28 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "a"
+    },
+    {
+      "init": 42,
+      "kind": "inout",
+      "type": "i64"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 989698059,
+      "proto_name": "browserEngineRecentReportCallback"
+    }
+  ],
+  "callback_arg": 2,
+  "case": "cb2",
+  "fn": "browser_engine_recent_report",
+  "fn_id": 3457804367,
+  "focus": "callback",
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

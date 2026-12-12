@@ -1,0 +1,20 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "/tmp/目录 with space?x=1&y=%20&z=😀"
+    },
+    {
+      "init": true,
+      "kind": "inout",
+      "type": "bool"
+    }
+  ],
+  "case": "2",
+  "fn": "browser_engine_is_invalid_system_sync_path",
+  "fn_id": 3896435897,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

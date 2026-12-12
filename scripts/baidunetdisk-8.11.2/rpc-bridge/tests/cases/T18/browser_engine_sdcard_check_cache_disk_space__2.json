@@ -1,0 +1,15 @@
+{
+  "args": [
+    {
+      "init": false,
+      "kind": "inout",
+      "type": "bool"
+    }
+  ],
+  "case": "2",
+  "fn": "browser_engine_sdcard_check_cache_disk_space",
+  "fn_id": 415248949,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

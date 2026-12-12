@@ -1,0 +1,9 @@
+{
+  "args": [],
+  "case": "2",
+  "fn": "browser_engine_clear_all_cloud_mirror_task",
+  "fn_id": 1175681904,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

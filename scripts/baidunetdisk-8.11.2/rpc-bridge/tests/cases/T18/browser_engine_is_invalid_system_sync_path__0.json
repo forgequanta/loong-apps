@@ -1,0 +1,20 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": ""
+    },
+    {
+      "init": true,
+      "kind": "inout",
+      "type": "bool"
+    }
+  ],
+  "case": "0",
+  "fn": "browser_engine_is_invalid_system_sync_path",
+  "fn_id": 3896435897,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

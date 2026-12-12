@@ -1,0 +1,21 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": ""
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 2708976824,
+      "proto_name": "browserEngineGetLocalPathFromDownloadHistoryCallback"
+    }
+  ],
+  "case": "0",
+  "fn": "browser_engine_search_localpath_from_download_history",
+  "fn_id": 1154309913,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

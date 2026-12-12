@@ -1,0 +1,9 @@
+{
+  "args": [],
+  "case": "2",
+  "fn": "browser_engine_minos_logid",
+  "fn_id": 185158067,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

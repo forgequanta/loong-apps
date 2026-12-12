@@ -1,0 +1,30 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "/tmp/目录 with space?x=1&y=%20&z=😀"
+    },
+    {
+      "kind": "value",
+      "type": "i64",
+      "value": -1
+    },
+    {
+      "kind": "value",
+      "type": "string",
+      "value": ""
+    },
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "a"
+    }
+  ],
+  "case": "2",
+  "fn": "browser_engine_handle_game_download_complete",
+  "fn_id": 1925676353,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

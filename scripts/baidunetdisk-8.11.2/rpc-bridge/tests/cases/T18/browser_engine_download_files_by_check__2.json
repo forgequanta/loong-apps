@@ -1,0 +1,25 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "/tmp/目录 with space?x=1&y=%20&z=😀"
+    },
+    {
+      "kind": "value",
+      "type": "i32",
+      "value": -1
+    },
+    {
+      "kind": "value",
+      "type": "string",
+      "value": ""
+    }
+  ],
+  "case": "2",
+  "fn": "browser_engine_download_files_by_check",
+  "fn_id": 2029126298,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

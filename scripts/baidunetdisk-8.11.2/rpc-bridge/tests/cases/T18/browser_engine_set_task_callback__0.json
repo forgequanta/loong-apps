@@ -1,0 +1,45 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "bool",
+      "value": false
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 2997006359,
+      "proto_name": "browserEngineTaskStartCallback"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 368673372,
+      "proto_name": "browserEngineTaskProgressCallback"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 2957776038,
+      "proto_name": "browserEngineTaskEndCallback"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 3490915716,
+      "proto_name": "browserEngineCmdChangeCallback"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 2061242296,
+      "proto_name": "browserEngineCmdErrorCallback"
+    }
+  ],
+  "case": "0",
+  "fn": "browser_engine_set_task_callback",
+  "fn_id": 2541179783,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

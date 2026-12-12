@@ -1,0 +1,9 @@
+{
+  "args": [],
+  "case": "0",
+  "fn": "browser_engine_screen_guard_stop_monitor",
+  "fn_id": 1974776071,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

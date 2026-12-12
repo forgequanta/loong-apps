@@ -1,0 +1,34 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "a"
+    },
+    {
+      "init": 42,
+      "kind": "inout",
+      "type": "i64"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 1284238334,
+      "proto_name": "BrowserEngineEmptyTrashClearCallback"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 3451235589,
+      "proto_name": "BrowserEngineEmptyTrashClearEndCallback"
+    }
+  ],
+  "callback_arg": 3,
+  "case": "cb3",
+  "fn": "browser_engine_trash_clear_empty_dir",
+  "fn_id": 2066892975,
+  "focus": "callback",
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

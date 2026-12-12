@@ -1,0 +1,30 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": ""
+    },
+    {
+      "kind": "value",
+      "type": "bool",
+      "value": true
+    },
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "hello world"
+    },
+    {
+      "kind": "value",
+      "type": "bool",
+      "value": true
+    }
+  ],
+  "case": "0",
+  "fn": "browser_engine_delete_task",
+  "fn_id": 3873661856,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

@@ -1,0 +1,25 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": ""
+    },
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "a"
+    },
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "hello world"
+    }
+  ],
+  "case": "0",
+  "fn": "browser_engine_upload_files_priority",
+  "fn_id": 393417075,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

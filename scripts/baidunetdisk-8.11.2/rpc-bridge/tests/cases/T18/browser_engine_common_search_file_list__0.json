@@ -1,0 +1,61 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": ""
+    },
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "a"
+    },
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "hello world"
+    },
+    {
+      "kind": "value",
+      "type": "i32",
+      "value": -2147483648
+    },
+    {
+      "kind": "value",
+      "type": "u32",
+      "value": 1234567890
+    },
+    {
+      "kind": "value",
+      "type": "bool",
+      "value": true
+    },
+    {
+      "kind": "value",
+      "type": "i32",
+      "value": 0
+    },
+    {
+      "kind": "value",
+      "type": "i32",
+      "value": -1
+    },
+    {
+      "init": 9223372036854775807,
+      "kind": "inout",
+      "type": "i64"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 3267872898,
+      "proto_name": "browserEngineFetchMultipleFileListCallback"
+    }
+  ],
+  "case": "0",
+  "fn": "browser_engine_common_search_file_list",
+  "fn_id": 3548393079,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

@@ -1,0 +1,26 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "a"
+    },
+    {
+      "init": 42,
+      "kind": "inout",
+      "type": "i64"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 187773870,
+      "proto_name": "browserEngineCancelSharedDirCallback"
+    }
+  ],
+  "case": "3",
+  "fn": "browser_engine_cancel_shared_dir",
+  "fn_id": 2858389383,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

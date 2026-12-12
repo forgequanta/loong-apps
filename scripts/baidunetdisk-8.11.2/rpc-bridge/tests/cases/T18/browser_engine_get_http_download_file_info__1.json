@@ -1,0 +1,31 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "中文-UTF-8-测试/路径"
+    },
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "nul\u0000inside"
+    },
+    {
+      "init": -123456789,
+      "kind": "inout",
+      "type": "i32"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 2035015726,
+      "proto_name": "browserEngineGetHttpFileInfoCallback"
+    }
+  ],
+  "case": "1",
+  "fn": "browser_engine_get_http_download_file_info",
+  "fn_id": 2799434099,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

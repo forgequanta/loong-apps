@@ -1,0 +1,15 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "bool",
+      "value": false
+    }
+  ],
+  "case": "2",
+  "fn": "browser_engine_restart_local_file_view",
+  "fn_id": 127289707,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

@@ -1,0 +1,26 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "中文-UTF-8-测试/路径"
+    },
+    {
+      "init": 42,
+      "kind": "inout",
+      "type": "i64"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 885578041,
+      "proto_name": "browserEngineVideowallCollectCallback"
+    }
+  ],
+  "case": "1",
+  "fn": "browser_engine_videowall_local_query_source_detail",
+  "fn_id": 858226481,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

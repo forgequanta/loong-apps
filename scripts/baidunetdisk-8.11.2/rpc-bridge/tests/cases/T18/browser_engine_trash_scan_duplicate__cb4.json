@@ -1,0 +1,39 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "a"
+    },
+    {
+      "kind": "value",
+      "type": "bool",
+      "value": false
+    },
+    {
+      "init": -1234567890123,
+      "kind": "inout",
+      "type": "i64"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 3863809070,
+      "proto_name": "BrowserEngineTrashDuplicateProgressCallback"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 3884694104,
+      "proto_name": "BrowserEngineTrashDuplicateEndCallback"
+    }
+  ],
+  "callback_arg": 4,
+  "case": "cb4",
+  "fn": "browser_engine_trash_scan_duplicate",
+  "fn_id": 1592635599,
+  "focus": "callback",
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

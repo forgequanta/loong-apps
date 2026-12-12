@@ -1,0 +1,31 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "中文-UTF-8-测试/路径"
+    },
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "nul\u0000inside"
+    },
+    {
+      "init": -1234567890123,
+      "kind": "inout",
+      "type": "i64"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 3174877388,
+      "proto_name": "browserEngineSharedirDirsizeCallback"
+    }
+  ],
+  "case": "1",
+  "fn": "browser_engine_sharedir_dirsizetask",
+  "fn_id": 1147534969,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

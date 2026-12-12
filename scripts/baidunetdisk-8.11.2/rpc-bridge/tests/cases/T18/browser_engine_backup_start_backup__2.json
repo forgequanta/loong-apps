@@ -1,0 +1,9 @@
+{
+  "args": [],
+  "case": "2",
+  "fn": "browser_engine_backup_start_backup",
+  "fn_id": 1006730009,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

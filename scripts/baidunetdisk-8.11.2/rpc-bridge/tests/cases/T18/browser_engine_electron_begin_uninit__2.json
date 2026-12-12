@@ -1,0 +1,9 @@
+{
+  "args": [],
+  "case": "2",
+  "fn": "browser_engine_electron_begin_uninit",
+  "fn_id": 1279465937,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

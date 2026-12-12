@@ -1,0 +1,33 @@
+{
+  "args": [
+    {
+      "init": -9223372036854775808,
+      "kind": "inout",
+      "type": "i64"
+    },
+    {
+      "kind": "value",
+      "type": "i32",
+      "value": 42
+    },
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "中文-UTF-8-测试/路径"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 2246683770,
+      "proto_name": "browserEngineTicketSpeedUpCallback"
+    }
+  ],
+  "callback_arg": 3,
+  "case": "cb3",
+  "fn": "browser_engine_consume_ticket_speedup",
+  "fn_id": 3156103241,
+  "focus": "callback",
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

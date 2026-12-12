@@ -103,7 +103,7 @@ RUSTUP_HOME=~/.rustup CARGO_HOME=~/.cargo ~/.cargo/bin/rustc -V
 # rustc 1.100.1 (20ddd0171 2026-11-25)
 ```
 
-本机该工具链在 `/home/wgq/.rustup/toolchains/1.100.1-loongarch64-unknown-linux-gnu`，**不要**用 `apt` 升级系统 Rust。
+本机该工具链在 `~/.rustup/toolchains/1.100.1-loongarch64-unknown-linux-gnu`，**不要**用 `apt` 升级系统 Rust。
 
 ---
 

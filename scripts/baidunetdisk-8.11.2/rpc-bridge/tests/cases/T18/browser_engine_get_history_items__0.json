@@ -1,0 +1,46 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": ""
+    },
+    {
+      "kind": "value",
+      "type": "i32",
+      "value": -1
+    },
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "hello world"
+    },
+    {
+      "kind": "value",
+      "type": "i64",
+      "value": -9223372036854775808
+    },
+    {
+      "kind": "value",
+      "type": "i32",
+      "value": 42
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 3100888686,
+      "proto_name": "browserEngineGetHistoryCallback"
+    },
+    {
+      "init": 0,
+      "kind": "inout",
+      "type": "i64"
+    }
+  ],
+  "case": "0",
+  "fn": "browser_engine_get_history_items",
+  "fn_id": 548709553,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

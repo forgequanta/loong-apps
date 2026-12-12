@@ -1,0 +1,20 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "bool",
+      "value": false
+    },
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "😀𠀀 ümlaut"
+    }
+  ],
+  "case": "2",
+  "fn": "browser_engine_update_filelist_db",
+  "fn_id": 2686617032,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

@@ -1,0 +1,9 @@
+{
+  "args": [],
+  "case": "1",
+  "fn": "browser_engine_unregister_refresh_list_callback",
+  "fn_id": 1724555652,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

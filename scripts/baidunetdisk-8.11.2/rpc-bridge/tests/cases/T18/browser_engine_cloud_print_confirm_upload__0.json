@@ -1,0 +1,25 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "i32",
+      "value": 0
+    },
+    {
+      "kind": "value",
+      "type": "bool",
+      "value": true
+    },
+    {
+      "kind": "value",
+      "type": "bool",
+      "value": false
+    }
+  ],
+  "case": "0",
+  "fn": "browser_engine_cloud_print_confirm_upload",
+  "fn_id": 3967353549,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

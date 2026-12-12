@@ -1,0 +1,42 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "nul\u0000inside"
+    },
+    {
+      "count_arg": 2,
+      "kind": "string_array",
+      "values": [
+        "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "nul\u0000tail",
+        "last"
+      ]
+    },
+    {
+      "kind": "value",
+      "type": "i32",
+      "value": 3
+    },
+    {
+      "init": -9223372036854775808,
+      "kind": "inout",
+      "type": "i64"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 3174877388,
+      "proto_name": "browserEngineSharedirDirsizeCallback"
+    }
+  ],
+  "callback_arg": 4,
+  "case": "cb4",
+  "fn": "browser_engine_sharedir_dirsize",
+  "fn_id": 3712058540,
+  "focus": "callback",
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

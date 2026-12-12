@@ -1,0 +1,16 @@
+{
+  "args": [
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 349394386,
+      "proto_name": "browserEngineGetBackupFlowCallback"
+    }
+  ],
+  "case": "2",
+  "fn": "browser_engine_backup_get_flow_status",
+  "fn_id": 533304830,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

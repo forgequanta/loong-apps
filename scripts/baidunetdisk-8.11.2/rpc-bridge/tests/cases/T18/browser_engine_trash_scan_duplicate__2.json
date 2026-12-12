@@ -1,0 +1,37 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "/tmp/目录 with space?x=1&y=%20&z=😀"
+    },
+    {
+      "kind": "value",
+      "type": "bool",
+      "value": true
+    },
+    {
+      "init": 9223372036854775807,
+      "kind": "inout",
+      "type": "i64"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 3863809070,
+      "proto_name": "BrowserEngineTrashDuplicateProgressCallback"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 3884694104,
+      "proto_name": "BrowserEngineTrashDuplicateEndCallback"
+    }
+  ],
+  "case": "2",
+  "fn": "browser_engine_trash_scan_duplicate",
+  "fn_id": 1592635599,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

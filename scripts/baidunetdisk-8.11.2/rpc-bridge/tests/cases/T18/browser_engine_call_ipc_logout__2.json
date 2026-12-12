@@ -1,0 +1,9 @@
+{
+  "args": [],
+  "case": "2",
+  "fn": "browser_engine_call_ipc_logout",
+  "fn_id": 3195831109,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

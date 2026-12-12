@@ -1,0 +1,9 @@
+{
+  "args": [],
+  "case": "1",
+  "fn": "browser_engine_log_instant_report",
+  "fn_id": 4020602304,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

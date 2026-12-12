@@ -1,0 +1,26 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "中文-UTF-8-测试/路径"
+    },
+    {
+      "init": 42,
+      "kind": "inout",
+      "type": "i64"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 2304674480,
+      "proto_name": "browserEngineSafeboxActiveCallback"
+    }
+  ],
+  "case": "1",
+  "fn": "browser_engine_safebox_active",
+  "fn_id": 2143076810,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

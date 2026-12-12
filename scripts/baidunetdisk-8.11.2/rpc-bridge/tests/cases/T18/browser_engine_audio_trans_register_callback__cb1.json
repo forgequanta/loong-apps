@@ -1,0 +1,29 @@
+{
+  "args": [
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 887822645,
+      "proto_name": "browserEngineAudioTransFileNotifyCallback"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 2594830682,
+      "proto_name": "browserEngineAudioTransSaveEndCallback"
+    },
+    {
+      "init": -1234567890123,
+      "kind": "inout",
+      "type": "i64"
+    }
+  ],
+  "callback_arg": 1,
+  "case": "cb1",
+  "fn": "browser_engine_audio_trans_register_callback",
+  "fn_id": 2084082444,
+  "focus": "callback",
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

@@ -1,0 +1,60 @@
+{
+  "args": [
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 435267856,
+      "proto_name": "browserEngineSyncStateChangeCallback"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 1753918330,
+      "proto_name": "browserEngineWorkSpaceUsedChangedCallback"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 2428679663,
+      "proto_name": "browserEngineEntSyncCountChangeCallback"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 2418437090,
+      "proto_name": "browserEngineSyncTaskStartCallback"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 3604805799,
+      "proto_name": "browserEngineSyncTaskProgressCallback"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 1419985787,
+      "proto_name": "browserEngineSyncTaskEndCallback"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 467394653,
+      "proto_name": "browserEngineSyncDirDisappearCallback"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 851747352,
+      "proto_name": "browserEngineSyncDirStatusCallback"
+    }
+  ],
+  "callback_arg": 4,
+  "case": "cb4",
+  "fn": "browser_engine_ent_set_sync_callback",
+  "fn_id": 1783818943,
+  "focus": "callback",
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

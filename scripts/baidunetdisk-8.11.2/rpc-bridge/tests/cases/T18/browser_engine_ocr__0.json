@@ -1,0 +1,31 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": ""
+    },
+    {
+      "kind": "value",
+      "type": "bool",
+      "value": true
+    },
+    {
+      "init": 9223372036854775807,
+      "kind": "inout",
+      "type": "i64"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 1784769588,
+      "proto_name": "browserEngineOcrCallback"
+    }
+  ],
+  "case": "0",
+  "fn": "browser_engine_ocr",
+  "fn_id": 1546876041,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

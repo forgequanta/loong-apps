@@ -1,0 +1,15 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "中文-UTF-8-测试/路径"
+    }
+  ],
+  "case": "1",
+  "fn": "browser_engine_evoked_open_smart_pic",
+  "fn_id": 1733133281,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

@@ -1,0 +1,9 @@
+{
+  "args": [],
+  "case": "0",
+  "fn": "browser_engine_video_ipc_get_status",
+  "fn_id": 808610443,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

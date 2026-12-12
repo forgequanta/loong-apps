@@ -1,0 +1,21 @@
+{
+  "args": [
+    {
+      "init": -9223372036854775808,
+      "kind": "inout",
+      "type": "i64"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 2082257518,
+      "proto_name": "browserEngineMembershipSpeedUpCallback"
+    }
+  ],
+  "case": "3",
+  "fn": "browser_engine_consume_membership_speedup",
+  "fn_id": 555749541,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

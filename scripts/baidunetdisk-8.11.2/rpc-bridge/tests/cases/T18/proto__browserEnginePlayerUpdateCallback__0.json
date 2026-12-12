@@ -1,0 +1,30 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "i32",
+      "value": 0
+    },
+    {
+      "kind": "value",
+      "type": "u32",
+      "value": 1
+    },
+    {
+      "kind": "value",
+      "type": "i32",
+      "value": 2147483647
+    },
+    {
+      "kind": "value",
+      "type": "i32",
+      "value": -2147483648
+    }
+  ],
+  "case": "0",
+  "generator": "tools/gen_cases.py",
+  "kind": "callback_proto",
+  "proto": 1927839246,
+  "proto_name": "browserEnginePlayerUpdateCallback",
+  "schema": 1
+}

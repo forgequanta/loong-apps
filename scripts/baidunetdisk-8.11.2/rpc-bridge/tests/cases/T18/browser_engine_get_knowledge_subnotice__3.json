@@ -1,0 +1,26 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "a"
+    },
+    {
+      "init": 42,
+      "kind": "inout",
+      "type": "i64"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 824893967,
+      "proto_name": "browserEngineSharelinkCallback"
+    }
+  ],
+  "case": "3",
+  "fn": "browser_engine_get_knowledge_subnotice",
+  "fn_id": 2326541231,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

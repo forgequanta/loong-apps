@@ -1,0 +1,9 @@
+{
+  "args": [],
+  "case": "2",
+  "fn": "browser_engine_backup_pause_backup",
+  "fn_id": 3984331175,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

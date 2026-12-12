@@ -1,0 +1,26 @@
+{
+  "args": [
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 2791280562,
+      "proto_name": "BrowserEngineResumeRemoteTaskCallback"
+    },
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "a"
+    },
+    {
+      "init": 9223372036854775807,
+      "kind": "inout",
+      "type": "i64"
+    }
+  ],
+  "case": "0",
+  "fn": "browser_engine_enqueue_remote_task",
+  "fn_id": 1532497186,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

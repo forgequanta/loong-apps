@@ -1,0 +1,27 @@
+{
+  "args": [
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 3960283321,
+      "proto_name": "browserEngineInternalLogCallback"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 338524299,
+      "proto_name": "browserEngineCommonEventCallback"
+    },
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    }
+  ],
+  "case": "1",
+  "fn": "browser_engine_global_init",
+  "fn_id": 366880711,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

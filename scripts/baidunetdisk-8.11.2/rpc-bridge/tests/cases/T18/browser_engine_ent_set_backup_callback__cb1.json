@@ -1,0 +1,24 @@
+{
+  "args": [
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 1795422814,
+      "proto_name": "browserEngineSetBackupCallback"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 258319465,
+      "proto_name": "browserEngineBackupDirRemoveCallback"
+    }
+  ],
+  "callback_arg": 1,
+  "case": "cb1",
+  "fn": "browser_engine_ent_set_backup_callback",
+  "fn_id": 1148068324,
+  "focus": "callback",
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

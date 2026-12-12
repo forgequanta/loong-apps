@@ -1,0 +1,51 @@
+{
+  "args": [
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 1004757175,
+      "proto_name": "browserEngineOnlineEditCacheStartCallback"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 203857734,
+      "proto_name": "browserEngineOnlineEditCacheEndCallback"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 2327449823,
+      "proto_name": "browserEngineOnlineEditCacheChangedCallback"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 1285955366,
+      "proto_name": "browserEngineOnlineEditSaveStartCallback"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 1011551287,
+      "proto_name": "browserEngineOnlineEditSaveEndCallback"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 1761547528,
+      "proto_name": "browserEngineOnlineEditSaveErrorCallback"
+    },
+    {
+      "init": -9223372036854775808,
+      "kind": "inout",
+      "type": "i64"
+    }
+  ],
+  "case": "1",
+  "fn": "browser_engine_online_edit_register_callback",
+  "fn_id": 806964055,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

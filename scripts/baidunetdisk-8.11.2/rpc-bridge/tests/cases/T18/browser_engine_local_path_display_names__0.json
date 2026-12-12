@@ -1,0 +1,26 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": ""
+    },
+    {
+      "init": -1,
+      "kind": "inout",
+      "type": "i64"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 2870328546,
+      "proto_name": "browserEngineLocalPathDisplayNamesCallback"
+    }
+  ],
+  "case": "0",
+  "fn": "browser_engine_local_path_display_names",
+  "fn_id": 1916367926,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

@@ -1,0 +1,26 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "/tmp/目录 with space?x=1&y=%20&z=😀"
+    },
+    {
+      "kind": "value",
+      "type": "u32",
+      "value": 4294967295
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 2077379508,
+      "proto_name": "browserEngineLocalVideoInfoCallback"
+    }
+  ],
+  "case": "2",
+  "fn": "browser_engine_get_local_video_info",
+  "fn_id": 1161246578,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

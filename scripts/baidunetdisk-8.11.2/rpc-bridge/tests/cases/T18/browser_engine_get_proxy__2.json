@@ -1,0 +1,25 @@
+{
+  "args": [
+    {
+      "init": 0,
+      "kind": "inout",
+      "type": "i32"
+    },
+    {
+      "init": -1,
+      "kind": "inout",
+      "type": "i32"
+    },
+    {
+      "init": 2147483647,
+      "kind": "inout",
+      "type": "i32"
+    }
+  ],
+  "case": "2",
+  "fn": "browser_engine_get_proxy",
+  "fn_id": 1538165382,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

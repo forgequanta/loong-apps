@@ -1,0 +1,51 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": ""
+    },
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "a"
+    },
+    {
+      "kind": "value",
+      "type": "i32",
+      "value": 2147483647
+    },
+    {
+      "kind": "value",
+      "type": "i32",
+      "value": -2147483648
+    },
+    {
+      "kind": "value",
+      "type": "u32",
+      "value": 1234567890
+    },
+    {
+      "kind": "value",
+      "type": "bool",
+      "value": true
+    },
+    {
+      "init": 0,
+      "kind": "inout",
+      "type": "i64"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 3917526398,
+      "proto_name": "browserEngineFetchFileListCallback"
+    }
+  ],
+  "case": "0",
+  "fn": "browser_engine_backup_fetch_display_list",
+  "fn_id": 3520651408,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

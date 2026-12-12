@@ -1,0 +1,15 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "/tmp/目录 with space?x=1&y=%20&z=😀"
+    }
+  ],
+  "case": "2",
+  "fn": "browser_engine_set_sync_dir_blacklist",
+  "fn_id": 1462435589,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

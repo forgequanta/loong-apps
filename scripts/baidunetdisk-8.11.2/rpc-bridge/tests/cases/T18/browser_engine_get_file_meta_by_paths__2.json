@@ -1,0 +1,26 @@
+{
+  "args": [
+    {
+      "init": 0,
+      "kind": "inout",
+      "type": "i64"
+    },
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "😀𠀀 ümlaut"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 177858975,
+      "proto_name": "browserEngineGetFileMetasByPathsCallback"
+    }
+  ],
+  "case": "2",
+  "fn": "browser_engine_get_file_meta_by_paths",
+  "fn_id": 3103856103,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

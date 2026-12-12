@@ -1,0 +1,15 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "i64",
+      "value": 0
+    }
+  ],
+  "case": "2",
+  "fn": "browser_engine_seston_order_front",
+  "fn_id": 1705770674,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

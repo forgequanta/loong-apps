@@ -1,0 +1,21 @@
+{
+  "args": [
+    {
+      "init": 0,
+      "kind": "inout",
+      "type": "i64"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 1469914406,
+      "proto_name": "browserEngineOcrSearchStatusCallback"
+    }
+  ],
+  "case": "2",
+  "fn": "browser_engine_ocr_search_get_status",
+  "fn_id": 2053473068,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

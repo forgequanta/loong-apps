@@ -1,0 +1,15 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "i64",
+      "value": 0
+    }
+  ],
+  "case": "2",
+  "fn": "browser_engine_online_edit_unregister_callback",
+  "fn_id": 2374997098,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

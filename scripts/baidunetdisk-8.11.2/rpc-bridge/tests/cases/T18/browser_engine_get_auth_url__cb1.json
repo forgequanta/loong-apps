@@ -1,0 +1,23 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "/tmp/目录 with space?x=1&y=%20&z=😀"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 1477146825,
+      "proto_name": "browserEngineGetAuthUrlCallback"
+    }
+  ],
+  "callback_arg": 1,
+  "case": "cb1",
+  "fn": "browser_engine_get_auth_url",
+  "fn_id": 3927835846,
+  "focus": "callback",
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

@@ -1,0 +1,9 @@
+{
+  "args": [],
+  "case": "0",
+  "fn": "browser_engine_asr_stop_playback",
+  "fn_id": 3022782968,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

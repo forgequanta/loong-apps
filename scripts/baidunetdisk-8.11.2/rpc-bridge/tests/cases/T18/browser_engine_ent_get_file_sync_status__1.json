@@ -1,0 +1,31 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "中文-UTF-8-测试/路径"
+    },
+    {
+      "kind": "value",
+      "type": "bool",
+      "value": false
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 3858015191,
+      "proto_name": "browserEngineGetFileSyncStatusCallback"
+    },
+    {
+      "init": 0,
+      "kind": "inout",
+      "type": "i64"
+    }
+  ],
+  "case": "1",
+  "fn": "browser_engine_ent_get_file_sync_status",
+  "fn_id": 3121398791,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

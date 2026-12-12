@@ -1,0 +1,15 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": ""
+    }
+  ],
+  "case": "0",
+  "fn": "browser_engine_local_move_to_sync",
+  "fn_id": 909420752,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

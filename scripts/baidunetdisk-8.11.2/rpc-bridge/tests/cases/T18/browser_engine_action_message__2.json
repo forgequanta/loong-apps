@@ -1,0 +1,20 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "u32",
+      "value": 1
+    },
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "😀𠀀 ümlaut"
+    }
+  ],
+  "case": "2",
+  "fn": "browser_engine_action_message",
+  "fn_id": 1374384645,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

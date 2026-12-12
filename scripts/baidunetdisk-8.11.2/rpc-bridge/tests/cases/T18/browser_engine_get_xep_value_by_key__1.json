@@ -1,0 +1,20 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "string",
+      "value": "中文-UTF-8-测试/路径"
+    },
+    {
+      "init": 42,
+      "kind": "inout",
+      "type": "i32"
+    }
+  ],
+  "case": "1",
+  "fn": "browser_engine_get_xep_value_by_key",
+  "fn_id": 3262799383,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

@@ -1,0 +1,15 @@
+{
+  "args": [
+    {
+      "kind": "value",
+      "type": "u32",
+      "value": 0
+    }
+  ],
+  "case": "0",
+  "fn": "browser_engine_backup_get_setting",
+  "fn_id": 193695085,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

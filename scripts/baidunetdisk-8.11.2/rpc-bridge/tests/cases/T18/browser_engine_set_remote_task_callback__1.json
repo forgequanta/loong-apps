@@ -1,0 +1,34 @@
+{
+  "args": [
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 1941225121,
+      "proto_name": "BrowserEngineRemoteTaskStartCallback"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 3974839202,
+      "proto_name": "BrowserEngineRemoteTaskProgressCallback"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 3439511380,
+      "proto_name": "BrowserEngineRemoteTaskEndCallback"
+    },
+    {
+      "invoke": true,
+      "kind": "callback",
+      "proto": 3489094804,
+      "proto_name": "BrowserEngineRefreshRemoteTaskCallback"
+    }
+  ],
+  "case": "1",
+  "fn": "browser_engine_set_remote_task_callback",
+  "fn_id": 1294483806,
+  "generator": "tools/gen_cases.py",
+  "kind": "function",
+  "schema": 1
+}

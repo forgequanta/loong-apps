@@ -1,0 +1,9 @@
+{
+  "args": [],
+  "case": "0",
+  "generator": "tools/gen_cases.py",
+  "kind": "callback_proto",
+  "proto": 2722396787,
+  "proto_name": "browserEngineRefreshListCallback",
+  "schema": 1
+}
