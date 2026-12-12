@@ -70,7 +70,10 @@ def test_stale_recovery(probe_bin, root):
         pid = int(kv["pid"])
         assert kv["spawns"] == "1" and kv["attached"] == "0", kv
         assert lc.pid_alive(pid)
-        assert os.lstat(path).st_ino != old_ino, "stale inode was not replaced"
+        # The inode number is not a reliable marker: after unlink+bind the
+        # filesystem may reuse the just-freed inode.  "A freshly spawned server
+        # answers on this path" is the property that matters (spawns/attached
+        # above already prove it did not attach to the stale listener).
         assert lc.sock_mode(path) == 0o600
         assert lc.raw_ping(path), "new server does not answer on the path"
         p.ok("shutdown " + path)

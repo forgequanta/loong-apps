@@ -734,6 +734,11 @@ static int run_command(char *line) {
     }
     if (n == 0) return 0;
 
+    if (strcmp(tok[0], "sweep") == 0) {
+        int removed = be_socket_sweep_stale();
+        out("OK removed=%d", removed);
+        return 0;
+    }
     if (strcmp(tok[0], "paths") == 0) return cmd_paths();
     if (strcmp(tok[0], "sockpath") == 0) return cmd_sockpath();
     if (strcmp(tok[0], "spawns") == 0) {

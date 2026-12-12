@@ -117,8 +117,8 @@ tools/rpcprobe/rpcprobe suite --cases tests/cases/T18 --lib mock --out build/T18
 ## 6. 打包（T22）
 
 - `baidunetdisk_8.11.2+rpc1_loong64.deb`，`Architecture: loong64`，
-  `Installed-Size` 约 780 MiB，体积 226,109,864 B（216 MiB），
-  SHA256 `46599dff725a0b7c45321197af03707406a37d5512a52858bfcbf219adf55311`。
+  `Installed-Size` 约 780 MiB，体积 226,112,192 B（216 MiB），
+  SHA256 `b53d0f5fc2eaaa1f80d94db0e88d301102fee8c8a7f51dd05804555ea1d91b05`。
   包内 `be-server` SHA256 `fbdaaf3e…`、代理 `2fe99719…`，与 `build/T22` 逐字节一致。
 - 内包含：loong64 Electron 运行时、T07 重打包 `app.asar`（零 JS 改动）、
   `core.asar`/`video_player.asar`、loong64 代理、x86 真实库（改名）、

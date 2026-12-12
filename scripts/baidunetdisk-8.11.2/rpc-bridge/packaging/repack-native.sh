@@ -15,17 +15,18 @@
 # This script never modifies /opt/baidunetdisk or the LATX repack.sh.
 #
 # Usage:
-#   bash packaging/repack-native.sh --stage build/T22/stage --out packaging/build
+#   bash packaging/repack-native.sh            # zero-arg: auto deb + auto build
+#   bash packaging/repack-native.sh --deb ~/下载/baidunetdisk_8.11.2_amd64.deb
 #
 # Options:
 #   --stage DIR      staging / package root (default: build/T22/stage)
 #   --out DIR        output directory for the .deb (default: packaging/build)
 #   --app-dir DIR    install directory inside the package (default: /opt/baidunetdisk)
 #   --version SUFFIX version suffix appended to 8.11.2 (default: +rpc1)
-#   --deb FILE       原始 baidunetdisk_*_amd64.deb（默认自动查找 ~/下载、~/Downloads）
-  --app-src DIR    x86 Baidu Netdisk tree（默认 /opt 或从 --deb 自动解包）
-  --no-build       缺少构建产物时报错，不自动编译桥接/T07/Electron
-  --gtkmm-dir DIR  x86 gtkmm debs 缓存（默认 ~/.cache/loong-apps/baidunetdisk-gtkmm）
+#   --deb FILE       original baidunetdisk_*_amd64.deb (auto-found by default)
+#   --app-src DIR    x86 Baidu Netdisk tree (default: /opt or extracted --deb)
+#   --no-build       fail instead of auto-building bridge/T07/Electron
+#   --gtkmm-dir DIR  x86 gtkmm debs cache (default ~/.cache/loong-apps/baidunetdisk-gtkmm)
 #   --electron DIR   extracted loong64 Electron 22.3.27 (default: cache path)
 #   --bridge DIR     directory with libbrowserengine-proxy.so + be-server
 #                    (default: build/T22, else newest build/full*)
@@ -97,7 +98,10 @@ Options:
   --out DIR        output directory for the .deb (default: packaging/build)
   --app-dir DIR    install directory inside the package (default: /opt/baidunetdisk)
   --version SUFFIX version suffix appended to 8.11.2 (default: +rpc1)
-  --app-src DIR    x86 Baidu Netdisk tree (default: /opt/baidunetdisk)
+  --deb FILE       original baidunetdisk_*_amd64.deb (auto-found by default)
+  --app-src DIR    x86 Baidu Netdisk tree (default: /opt or extracted --deb)
+  --no-build       fail instead of auto-building bridge/T07/Electron
+  --gtkmm-dir DIR  x86 gtkmm debs cache
   --electron DIR   extracted loong64 Electron 22.3.27 (default: cache path)
   --bridge DIR     directory with libbrowserengine-proxy.so + be-server
                    (default: build/T22, else newest build/full*)
@@ -421,6 +425,14 @@ rm -f "$PKG_APP/resources/app.asar"
 rm -rf "$PKG_APP/resources/app.asar.unpacked"
 cp -a "$T07_DIR/app.asar" "$PKG_APP/resources/app.asar"
 cp -a "$T07_DIR/app.asar.unpacked" "$PKG_APP/resources/app.asar.unpacked"
+
+# --- 4b. window title ------------------------------------------------------
+# core.asar/index.html has no <title>, so Chromium falls back to the URL file
+# name and the taskbar shows "index.html".  Insert the product name (HTML only,
+# no JavaScript is changed); the app's own setTitle() calls still work.
+log "4b/7 patch core.asar window title"
+python3 "$HERE/patch-core-title.py" "$PKG_APP/resources/core.asar" || \
+  die "failed to patch core.asar window title"
 
 # --- 5. engine proxy / server ---------------------------------------------
 

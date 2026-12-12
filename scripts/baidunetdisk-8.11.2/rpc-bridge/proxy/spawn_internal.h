@@ -94,6 +94,10 @@ int be_socket_prepare_path(const char *path, char *err, size_t errcap);
  * kernel reports SO_ACCEPTCON for the path we do not even connect. */
 int be_socket_probe(const char *path, int *state, char *err, size_t errcap);
 
+/* Remove provably dead be-*.sock files (see spawn.c).  Returns the number of
+ * entries removed; never touches live listeners or other users' files. */
+int be_socket_sweep_stale(void);
+
 /* 1 = listening, 0 = not listening, -1 = /proc/net/unix unavailable. */
 int be_socket_listening(const char *path);
 

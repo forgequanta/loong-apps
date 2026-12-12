@@ -70,8 +70,8 @@ scripts/baidunetdisk-8.11.2/rpc-bridge/packaging/build/
 实测：
 
 ```text
-size    : 226,109,864 B（约 216 MiB）
-sha256  : 46599dff725a0b7c45321197af03707406a37d5512a52858bfcbf219adf55311
+size    : 226,112,192 B（约 216 MiB）
+sha256  : b53d0f5fc2eaaa1f80d94db0e88d301102fee8c8a7f51dd05804555ea1d91b05
 Package : baidunetdisk
 Version : 8.11.2+rpc1
 Arch    : loong64
