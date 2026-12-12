@@ -4,9 +4,13 @@
 完整过程。结论先行：**已成功**。不依赖 LATX 运行主程序，界面、在线内容加载、
 登录与歌曲播放均已验证通过。
 
-> 版本说明：`+loong64.1` 能启动和登录，但点播放无声；`+loong64.2`
-> 增加了 webview `ipcRenderer` 桥和登录 Cookie 的 `SameSite=None` 迁移，
-> 播放已正常出声。请使用 `.2`。
+## 下载
+
+- [qqmusic_1.1.8+loong64.2_loong64.deb](https://github.com/forgequanta/loong-apps/releases/download/qqmusic-1.1.8-loong64/qqmusic_1.1.8%2Bloong64.2_loong64.deb)
+- [SHA256 校验文件](https://github.com/forgequanta/loong-apps/releases/download/qqmusic-1.1.8-loong64/qq-deb.sha256)
+- [GitHub Release 页面](https://github.com/forgequanta/loong-apps/releases/tag/qqmusic-1.1.8-loong64)
+
+安装方法见第 8 节。
 
 ---
 
