@@ -22,5 +22,4 @@
 - [百度网盘 8.11.2（loong64：原生 RPC 桥 / LATX 两种方案）](docs/baidunetdisk-8.11.2-loong64.md)
 - [百度网盘 8.11.2：使用 Weft 同进程加载 x86 引擎（loong64）](docs/baidunetdisk-8.11.2-weft.md)
 - [百度网盘 8.11.2：使用龙芯 NBL 替代 RPC 进程桥的可行性研究（历史）](docs/baidunetdisk-8.11.2-nbl-research.md)
-- [Weft（基于 box64 自研通用 NBL 替代品，方案 A）：设计与实施步骤](docs/nbl-generic-replacement-plan.md)
 - [通用方法：把 x86 Electron 应用迁移到 loong64](docs/x86-electron-to-loong64-migration.md)
