@@ -19,7 +19,7 @@ cd "$ROOT"
 
 OUT="build/weft"
 SHIM_ONLY=0
-WEFT_DIR=${WEFT_DIR:-https://github.com/forgequanta/weft}
+WEFT_DIR=${WEFT_DIR:-$(realpath -m "$HERE/../../../../weft")}
 WEFT_BUILD_DIR=${WEFT_BUILD_DIR:-$WEFT_DIR/build}
 
 while [[ $# -gt 0 ]]; do

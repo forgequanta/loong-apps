@@ -115,8 +115,8 @@ GDB 检查还确认：
 
 ### 4.1 已添加的 `la64_next.S` 修改
 
-已修改
-`https://github.com/forgequanta/weft/third_party/box64/src/dynarec/la64/la64_next.S`：
+已修改 Weft 仓库中的
+`third_party/box64/src/dynarec/la64/la64_next.S`：
 在 `la64_next` 与 `la64_next_invalid` 调用 C 代码前，把完整 guest GPR
 （RAX..R15）、Flags、RIP 写回 `Emu`，目的是避免信号在 `LinkNext` /
 `LinkNextInvalid` 期间到达时从 stale `Emu` 重建信号帧。
@@ -184,7 +184,7 @@ GDB 检查还确认：
 基本启动方式（Xvfb 下）：
 
 ```sh
-DISPLAY=:80 HOME=/home/<user> \
+DISPLAY=:80 HOME="$HOME" \
   BE_WEFT_LOG=1 BE_WEFT_DYNAREC=1 BE_WEFT_EXIT_POLICY=park \
   <stage>/baidunetdisk --no-sandbox --disable-gpu
 ```

@@ -60,9 +60,9 @@ bash packaging/repack-weft.sh \
 bash tests/smoke.sh build/stage/opt/baidunetdisk
 ```
 
-- `build.sh` 默认从 `https://github.com/forgequanta/weft/build` 取 `libweft.so`、
-  `libweft-engine.so` 和 `weft-exec`（可用 `WEFT_DIR` / `WEFT_BUILD_DIR`
-  覆盖），复制到 `build/weft/weft/` 后执行 strip。
+- `build.sh` 默认从同级 Weft 仓库（`https://github.com/forgequanta/weft`）的
+  `build/` 取 `libweft.so`、`libweft-engine.so` 和 `weft-exec`（可用 `WEFT_DIR` /
+  `WEFT_BUILD_DIR` 覆盖），复制到 `build/weft/weft/` 后执行 strip。
 - 结果：`baidunetdisk_8.11.2+weft1_loong64.deb`（约 218 MiB），
   sha256 见 `build/deb/*.sha256`。
 - 打包 16 项校验通过：385 导出、shim NEEDED libweft + RUNPATH `$ORIGIN/weft`、
@@ -83,7 +83,7 @@ bash tests/smoke.sh build/stage/opt/baidunetdisk
 ### 3.2 真实自动登录 HOME
 
 - 临时 HOME 默认配置运行 45s：稳定，窗口正常，`at_trche` 生成。
-- 真实 `/home/<user>`（保留自动登录配置）在 `BE_WEFT_DYNAREC=1` +
+- 真实 `$HOME`（保留自动登录配置）在 `BE_WEFT_DYNAREC=1` +
   `BE_WEFT_EXIT_POLICY=park` 下连续运行 65s：无 guest fatal signal/SIGSEGV，
   不再在原先约 12–18s 的 `libkernel.so+0xd21270` 处崩溃。
 - bridge 默认值已恢复为 `cfg.dynarec = 1`、`cfg.exit_policy =

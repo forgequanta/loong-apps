@@ -1,7 +1,7 @@
 # Baidu Netdisk 8.11.2 — in-process Weft bridge (loong64)
 
 Replaces the RPC process bridge and the NBL-based bridge with **Weft**
-(`https://github.com/forgequanta/weft`): the loong64 Electron process loads the x86_64
+(<https://github.com/forgequanta/weft>): the loong64 Electron process loads the x86_64
 `libbrowserengine.so` engine into its own address space through Weft and calls
 it with generated wrapper stubs.  No NBL binaries are loaded, linked or shipped.
 
@@ -24,7 +24,8 @@ it with generated wrapper stubs.  No NBL binaries are loaded, linked or shipped.
 ## Build
 
 ```sh
-# requires a built Weft tree at https://github.com/forgequanta/weft (override WEFT_DIR)
+# requires a built Weft tree (https://github.com/forgequanta/weft);
+# default is the sibling ../../../../weft directory, override with WEFT_DIR
 cd scripts/baidunetdisk-8.11.2/weft-bridge
 ./build.sh
 
